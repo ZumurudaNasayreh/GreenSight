@@ -1,0 +1,19 @@
+===== Classification Report =====
+                               precision    recall  f1-score   support
+
+           Apple___Apple_scab       1.00      0.75      0.86       163
+              Apple___healthy       0.97      0.91      0.94       329
+              Cabbage Healthy       1.00      1.00      1.00        28
+Cucumber Downy mildew disease       1.00      0.97      0.98        29
+             Cucumber Healthy       1.00      1.00      1.00        26
+ Grape___Esca_(Black_Measles)       1.00      0.99      1.00       277
+              Grape___healthy       0.68      1.00      0.81       143
+       Tomato  Blight disease       0.94      0.98      0.96        52
+               Tomato Healthy       0.97      0.97      0.97        39
+      Tomato___Bacterial_spot       1.00      0.99      0.99       426
+lettuce Leaf miners  diseases       1.00      1.00      1.00         8
+              lettuce healthy       1.00      1.00      1.00        10
+
+                     accuracy                           0.95      1530
+                    macro avg       0.96      0.96      0.96      1530
+                 weighted avg       0.96      0.95      0.95      1530
