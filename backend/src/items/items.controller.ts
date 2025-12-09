@@ -11,7 +11,7 @@ import {
   Query,
   Patch,
   SetMetadata,
-  Delete, // 👈 نضيف هذا
+  Delete, 
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import * as multer from 'multer';
@@ -136,21 +136,19 @@ export class ItemsController {
     return false;
   }
 
-  @UseGuards(AuthRolesGuard)
-  @Post('save')
-  async Save(
-    @Req() req, @Body() dto: SaveItemDto
-  ) {
-    const user = req[CURRENT_USER_KEY]; 
-    return this.itemsService.save(user, dto.itemId, dto.itemType);
-  }
+ @UseGuards(AuthRolesGuard)
+@Post('save')
+async Save(@Body() body: SaveItemDto) {
+  return this.itemsService.save(body.userId, body.itemId, body.itemType);
+}
+
 
   @UseGuards(AuthRolesGuard)
   @Delete('unsave')
-async unSave(@Req() req, @Body() dto: SaveItemDto): Promise<boolean> {
-  const user = req[CURRENT_USER_KEY];
-  return this.itemsService.unSave(user, dto.itemId, dto.itemType);
+async unSave(@Body() body: SaveItemDto): Promise<boolean> {
+  return this.itemsService.unSave(body.userId, body.itemId, body.itemType);
 }
+
 
 
 
@@ -187,11 +185,11 @@ async unSave(@Req() req, @Body() dto: SaveItemDto): Promise<boolean> {
       last_updated: latest,
     };
   }
-  @UseGuards(AuthRolesGuard)
-@Get('my-items')
-async getMySavedItems(@Req() req) {
-  const user = req[CURRENT_USER_KEY]; 
-  return this.itemsService.getUserSavedItemsByUser(user.id);
+@UseGuards(AuthRolesGuard)
+@Post('myItems')
+async getMySavedItems(@Body('userId') userId: number) {
+  return this.itemsService.getUserSavedItemsByUser(userId);
 }
+
 }
 

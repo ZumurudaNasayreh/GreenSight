@@ -129,26 +129,26 @@ export class ItemsService {
       { isDeleted: false },
     );
   }
-  async save(user: User, itemId: number, itemType: ItemType): Promise<SaveItem> {
-    
+ async save(userId: number, itemId: number, itemType: ItemType) {
+  const saveItem = this.saveItemRepo.create({
+    user: { id: userId },   
+    item_id: itemId,
+    item_type: itemType,
+  });
 
-    const saveItem = this.saveItemRepo.create({
-      user,
-      item_id: itemId,
-      item_type: itemType,
-    });
+  return await this.saveItemRepo.save(saveItem);
+}
 
-    return await this.saveItemRepo.save(saveItem);
-  }
- async unSave(user: User, itemId: number, itemType: ItemType): Promise<boolean> {
-    const deleteResult = await this.saveItemRepo.delete({
-      user: { id: user.id },
-      item_id: itemId,
-      item_type: itemType,
-    });
+ async unSave(userId: number, itemId: number, itemType: ItemType): Promise<boolean> {
+  const deleteResult = await this.saveItemRepo.delete({
+    user: { id: userId },
+    item_id: itemId,
+    item_type: itemType,
+  });
 
-    return (deleteResult.affected ?? 0) > 0;
-  }
+  return (deleteResult.affected ?? 0) > 0;
+}
+
 
   async findAllDelete(type: String) {
     if (type === 'fertilizers')
