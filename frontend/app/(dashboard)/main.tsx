@@ -2,12 +2,10 @@ import {
   StyleSheet,
   View,
   Image,
-  useColorScheme,
   Pressable,
   Dimensions,
   Animated,
   Easing,
-  Text,
   ScrollView,
 } from "react-native";
 import {
@@ -19,18 +17,17 @@ import { UserContext } from "../../services/auth/auth";
 import { useRouter } from "expo-router";
 import Spacer from "../../components/Spacer";
 import { Colors } from "../../constants/Colors";
-import ThemedView from "../../components/ThemedView";
 import { translation } from "../../services/translateService";
+import { ThemeContext } from "../../services/theme/theme";
 const { width, height } = Dimensions.get("window");
 
 const Main = () => {
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const insets = useSafeAreaInsets();
-  const userCtx = useContext(UserContext);
   const router = useRouter();
 
-  const screenHeight = Dimensions.get("window").height - 60;
+  const screenHeight = Dimensions.get("window").height - 200;
 
   const tips = [
     translation("g.tip_one"),
@@ -99,25 +96,22 @@ const Main = () => {
           { backgroundColor: theme.backgroundColor },
         ]}
       >
-        <ThemedView style={[styles.container, { height: screenHeight }]}>
-
-
-
-          <ThemedView style={{ alignItems: "center" }}>
+        <View style={[styles.container, { height: screenHeight }]}>
+          <View style={{ alignItems: "center" }}>
             <Image
               source={require("../../assets/home/homePlant.jpg")}
-              style={{ borderRadius: 28, height: 140, width: width - 50 }}
+              style={{ borderRadius: 28, height: 200, width: width - 50 }}
             />
             <Image
               source={require("../../assets/home/homeShadow.png")}
               style={{
                 position: "absolute",
-                height: 140,
+                height: 200,
                 borderRadius: 28,
                 width: width - 50,
               }}
             />
-            <ThemedView style={styles.overlay}>
+            <View style={styles.overlay}>
               <Animated.Text
                 style={[
                   {
@@ -128,15 +122,14 @@ const Main = () => {
               >
                 {tips[index]}
               </Animated.Text>
-            </ThemedView>
-          </ThemedView>
+            </View>
+          </View>
 
-          <Spacer height={30} />
+          <Spacer height={height * 0.05} />
 
-
-          <ThemedView style={styles.contentContainer}>
+          <View style={styles.contentContainer}>
             <Pressable onPress={goToAI}>
-               {colorScheme == "dark" ? (
+              {colorScheme == "dark" ? (
                 <Image
                   source={require("../../assets/home/homeAIDark.png")}
                   style={styles.img}
@@ -150,7 +143,7 @@ const Main = () => {
             </Pressable>
 
             <Pressable onPress={goToFertilizers}>
-               {colorScheme == "dark" ? (
+              {colorScheme == "dark" ? (
                 <Image
                   source={require("../../assets/home/homeFertilizersDark.png")}
                   style={styles.img}
@@ -180,7 +173,7 @@ const Main = () => {
             </Pressable>
 
             <Pressable onPress={goToPlants}>
-               {colorScheme == "dark" ? (
+              {colorScheme == "dark" ? (
                 <Image
                   source={require("../../assets/home/homeHelpDark.png")}
                   style={styles.img}
@@ -192,8 +185,8 @@ const Main = () => {
                 />
               )}
             </Pressable>
-          </ThemedView>
-        </ThemedView>
+          </View>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -218,15 +211,16 @@ const styles = StyleSheet.create({
   },
   overlay: {
     position: "absolute",
-    bottom: 46,
-    width: "80%",
+    width: "75%",
     alignItems: "center",
     overflow: "hidden",
-    backgroundColor: "transparent"
+    height: "100%",
+    textAlign:"center",
+    justifyContent: 'center'
   },
   tipText: {
     color: "#fff",
-    fontSize: width * 0.04,
+    fontSize: width * 0.05,
     fontWeight: "600",
     textShadowColor: "rgba(0,0,0,0.4)",
     textShadowOffset: { width: 1, height: 1 },
@@ -239,6 +233,6 @@ const styles = StyleSheet.create({
   },
   img: {
     width: 160,
-    height: 160
-  }
+    height: 160,
+  },
 });

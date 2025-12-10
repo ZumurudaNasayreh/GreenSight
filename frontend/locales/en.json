@@ -40,6 +40,8 @@
     "yes": "Yes",
     "no": "No",
     "ok": "Ok",
+    "Oops": "Oops!",
+    "502": "We're sorry. A temporary server connection error occurred. We're fixing it now. Please try again soon.",
     "": ""
   },
   "login": {

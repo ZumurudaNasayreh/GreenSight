@@ -11,7 +11,7 @@ import {
   Query,
   Patch,
   SetMetadata,
-  Delete, 
+  Delete,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import * as multer from 'multer';
@@ -21,7 +21,7 @@ import { ItemsService } from './items.service';
 import { User } from 'src/users/user.entity';
 import { AuthRolesGuard } from '../guards/auth-roles.guard';
 import { Roles } from '../users/decorators/user-role.decorator';
-import {CURRENT_USER_KEY} from "../utils/constants"
+import { CURRENT_USER_KEY } from "../utils/constants"
 import { SaveItem, ItemType } from './SaveItems.entity';
 import { SaveItemDto } from './dtos/SaveItem.dto';
 @Controller('api/items')
@@ -77,13 +77,13 @@ export class ItemsController {
   }
 
 
-  @UseGuards(AuthRolesGuard)
+  // @UseGuards(AuthRolesGuard)
   @Get('plants')
   async getPlants(@Query('since') since?: string) {
     const lastUpdated = since ? new Date(since) : null;
 
     const plants = lastUpdated
-      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'plants')
+      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'plants', 4)
       : await this.itemsService.findAllPlants();
 
     const latest = await this.itemsService.findLatestUpdateTime('plants');
@@ -93,14 +93,14 @@ export class ItemsController {
     };
   }
 
-  @UseGuards(AuthRolesGuard)
+  // @UseGuards(AuthRolesGuard)
   @Get('fertilizers')
   async getFertilizers(@Query('since') since?: string) {
     const lastUpdated = since ? new Date(since) : null;
 
 
     const fertilizers = lastUpdated
-      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'fertilizers')
+      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'fertilizers', 4)
       : await this.itemsService.findAllFertilizers();
 
     const latest = await this.itemsService.findLatestUpdateTime('fertilizers');
@@ -136,18 +136,18 @@ export class ItemsController {
     return false;
   }
 
- @UseGuards(AuthRolesGuard)
-@Post('save')
-async Save(@Body() body: SaveItemDto) {
-  return this.itemsService.save(body.userId, body.itemId, body.itemType);
-}
+  @UseGuards(AuthRolesGuard)
+  @Post('save')
+  async Save(@Body() body: SaveItemDto) {
+    return this.itemsService.save(body.userId, body.itemId, body.itemType);
+  }
 
 
   @UseGuards(AuthRolesGuard)
   @Delete('unsave')
-async unSave(@Body() body: SaveItemDto): Promise<boolean> {
-  return this.itemsService.unSave(body.userId, body.itemId, body.itemType);
-}
+  async unSave(@Body() body: SaveItemDto): Promise<boolean> {
+    return this.itemsService.unSave(body.userId, body.itemId, body.itemType);
+  }
 
 
 
@@ -185,11 +185,11 @@ async unSave(@Body() body: SaveItemDto): Promise<boolean> {
       last_updated: latest,
     };
   }
-@UseGuards(AuthRolesGuard)
-@Post('myItems')
-async getMySavedItems(@Body('userId') userId: number) {
-  return this.itemsService.getUserSavedItemsByUser(userId);
-}
+  @UseGuards(AuthRolesGuard)
+  @Post('myItems')
+  async getMySavedItems(@Body('userId') userId: number) {
+    return this.itemsService.getUserSavedItemsByUser(userId);
+  }
 
 }
 

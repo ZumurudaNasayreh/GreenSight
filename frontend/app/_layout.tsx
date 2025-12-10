@@ -6,6 +6,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFonts } from "expo-font";
 import { useEffect } from "react";
 import { Asset } from "expo-asset";
+import { ThemeProvider } from "../services/theme/theme";
 
 export const frames = [
   require("../assets/items/loading/frame1.png"),
@@ -35,24 +36,12 @@ export default function RootLayout() {
     "PlayfairDisplay-Bold": require("../assets/font/PlayfairDisplay-ExtraBold.ttf"),
   });
 
-  
-
-  useEffect(() => {
-    const preload = async () => {
-      try {
-        const promises = frames.map((src) =>
-          Asset.fromModule(src).downloadAsync()
-        );
-        await Promise.all(promises);
-      } catch (err) {}
-    };
-    preload();
-  }, []);
-
   return (
-    <UserProvider>
-      <Slot />
-      <Toast />
-    </UserProvider>
+    <ThemeProvider>
+      <UserProvider>
+        <Slot />
+        <Toast />
+      </UserProvider>
+    </ThemeProvider>
   );
 }

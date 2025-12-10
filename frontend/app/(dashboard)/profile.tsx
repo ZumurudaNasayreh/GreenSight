@@ -21,7 +21,7 @@
 // import { Colors } from "../../constants/Colors";
 // import Spacer from "../../components/Spacer";
 // import { LinearGradient } from "expo-linear-gradient";
-// import ThemedText from "../../components/ThemedText";
+// import Text from "../../components/Text";
 // import { SafeAreaView } from "react-native-safe-area-context";
 // const { width, height } = Dimensions.get("window");
 
@@ -159,20 +159,20 @@
 //               <Image source={require("../../assets/profile/Icon-Cam.png")} />
 //             </TouchableOpacity>
 //           </View>
-//           <ThemedText style={styles.username}>
+//           <Text style={styles.username}>
 //             {translation("g.user")}
-//           </ThemedText>
+//           </Text>
 //         </View>
 
-//         <ThemedText style={styles.sectionTitle}>
+//         <Text style={styles.sectionTitle}>
 //           {translation("g.account_settings")}
-//         </ThemedText>
+//         </Text>
 
 //         <Spacer height={30} />
 //         <View style={styles.inputContainer}>
-//           <ThemedText style={styles.label}>
+//           <Text style={styles.label}>
 //             {translation("g.user-Name")}
-//           </ThemedText>
+//           </Text>
 //           <Spacer height={10} />
 //           <TextInput
 //             style={[
@@ -186,7 +186,7 @@
 //           />
 //           <Spacer height={10} />
 
-//           <ThemedText style={styles.label}>{translation("g.email")}</ThemedText>
+//           <Text style={styles.label}>{translation("g.email")}</Text>
 //           <Spacer height={10} />
 //           <TextInput
 //             style={[
@@ -201,9 +201,9 @@
 //           />
 //           <Spacer height={10} />
 
-//           <ThemedText style={styles.label}>
+//           <Text style={styles.label}>
 //             {translation("g.current_password")}
-//           </ThemedText>
+//           </Text>
 //           <Spacer height={10} />
 //           <TextInput
 //             style={[
@@ -218,9 +218,9 @@
 //           />
 //           <Spacer height={10} />
 
-//           <ThemedText style={styles.label}>
+//           <Text style={styles.label}>
 //             {translation("g.new_password")}
-//           </ThemedText>
+//           </Text>
 //           <Spacer height={10} />
 //           <TextInput
 //             style={[
@@ -235,9 +235,9 @@
 //           />
 //           <Spacer height={10} />
 
-//           <ThemedText style={styles.label}>
+//           <Text style={styles.label}>
 //             {translation("g.confirm_new_password")}
-//           </ThemedText>
+//           </Text>
 //           <Spacer height={10} />
 //           <TextInput
 //             style={[
@@ -254,9 +254,9 @@
 //           <Spacer height={40} />
 
 //           <View style={styles.toggleRow}>
-//             <ThemedText style={styles.toggleLabel}>
+//             <Text style={styles.toggleLabel}>
 //               {translation("g.dark_theme")}
-//             </ThemedText>
+//             </Text>
 //             <TouchableOpacity onPress={toggleHandler}>
 //               <Animated.View style={[styles.toggle, { backgroundColor }]}>
 //                 <Animated.View
@@ -448,16 +448,16 @@ import * as ImagePicker from "expo-image-picker";
 import { Colors } from "../../constants/Colors";
 import Spacer from "../../components/Spacer";
 import { LinearGradient } from "expo-linear-gradient";
-import ThemedText from "../../components/ThemedText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import ConfirmModal from "../../components/ConfirmModal";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Loading from "../../components/loading";
+import { ThemeContext } from "../../services/theme/theme";
 
 const { width, height } = Dimensions.get("window");
 
 export default function Profile() {
-  const colorScheme = useColorScheme();
+  const { colorScheme, toggleTheme, active } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const router = useRouter();
   const userCtx: any = useContext(UserContext);
@@ -471,7 +471,7 @@ export default function Profile() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [isActive, setIsActive] = useState(false);
+  const [isActive, setIsActive] = useState(active);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -507,13 +507,16 @@ export default function Profile() {
     outputRange: [Colors.tatalogOffBackgroundColor, "#4CAF50"],
   });
 
-  const toggleHandler = () => setIsActive((prev) => !prev);
+  const toggleHandler = () => {
+    setIsActive((prev) => !prev)
+    toggleTheme()
+  };
 
   // --- هنا نملأ الحقول عند تحميل الصفحة من الـ UserContext ---
   useEffect(() => {
     if (userCtx?.user) {
       const u = userCtx.user;
-      setUsername(u.username ?? u.name ?? "");
+      setUsername(u.userName);
       setEmail(u.email ?? "");
       // إذا الـ user يحتوي على avatarUrl أو photo
       if (u.avatarUrl) setImage(u.avatarUrl);
@@ -677,10 +680,10 @@ export default function Profile() {
       style={[styles.safeArea, { backgroundColor: theme.backgroundColor }]}
     >
       <ScrollView
-        contentContainerStyle={{ paddingBottom: 100 }}
+        // contentContainerStyle={{ paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        style={{ flex: 1, backgroundColor: theme.primaryBackgroundColor }}
+        style={[{ flex: 1, backgroundColor: theme.primaryBackgroundColor }]}
       >
         <View
           style={[
@@ -737,21 +740,21 @@ export default function Profile() {
               </TouchableOpacity>
             </View>
 
-            <ThemedText style={styles.username}>
+            <Text style={styles.username}>
               {username || translation("g.user")}
-            </ThemedText>
+            </Text>
           </View>
 
-          <ThemedText style={styles.sectionTitle}>
+          <Text style={styles.sectionTitle}>
             {translation("g.account_settings")}
-          </ThemedText>
+          </Text>
 
           <Spacer height={30} />
 
           <View style={styles.inputContainer}>
-            <ThemedText style={styles.label}>
+            <Text style={styles.label}>
               {translation("g.user-Name")}
-            </ThemedText>
+            </Text>
             <Spacer height={10} />
             <TextInput
               style={[
@@ -769,9 +772,9 @@ export default function Profile() {
             />
 
             <Spacer height={10} />
-            <ThemedText style={styles.label}>
+            <Text style={styles.label}>
               {translation("g.email")}
-            </ThemedText>
+            </Text>
             <Spacer height={10} />
             <TextInput
               style={[
@@ -790,9 +793,9 @@ export default function Profile() {
             />
 
             <Spacer height={10} />
-            <ThemedText style={styles.label}>
+            <Text style={styles.label}>
               {translation("g.current_password")}
-            </ThemedText>
+            </Text>
             <Spacer height={10} />
             <TextInput
               style={[
@@ -810,9 +813,9 @@ export default function Profile() {
             />
 
             <Spacer height={10} />
-            <ThemedText style={styles.label}>
+            <Text style={styles.label}>
               {translation("g.new_password")}
-            </ThemedText>
+            </Text>
             <Spacer height={10} />
             <TextInput
               style={[
@@ -830,9 +833,9 @@ export default function Profile() {
             />
 
             <Spacer height={10} />
-            <ThemedText style={styles.label}>
+            <Text style={styles.label}>
               {translation("g.confirm_new_password")}
-            </ThemedText>
+            </Text>
             <Spacer height={10} />
             <TextInput
               style={[
@@ -852,9 +855,9 @@ export default function Profile() {
             <Spacer height={40} />
 
             <View style={styles.toggleRow}>
-              <ThemedText style={styles.toggleLabel}>
+              <Text style={styles.toggleLabel}>
                 {translation("g.dark_theme")}
-              </ThemedText>
+              </Text>
               <TouchableOpacity onPress={toggleHandler}>
                 <Animated.View style={[styles.toggle, { backgroundColor }]}>
                   <Animated.View
@@ -926,6 +929,7 @@ const styles = StyleSheet.create({
     padding: 20,
     borderTopRightRadius: 70,
     borderTopLeftRadius: 70,
+    paddingBottom: 100
   },
   title: {
     color: "white",

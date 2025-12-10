@@ -15,22 +15,22 @@ import { useRouter } from "expo-router";
 import { UserContext } from "../../services/auth/auth";
 import { useTranslation } from "react-i18next";
 import { translation } from "../../services/translateService";
-import ThemedText from "../../components/ThemedText";
+// import Text from "../../components/Text";
 import { LinearGradient } from "expo-linear-gradient";
 import { Colors } from "../../constants/Colors";
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import ThemedView from "../../components/ThemedView";
 import { ToastMessages } from "../../services/ToastService";
 import Loading from "../../components/loading";
+import { ThemeContext } from "../../services/theme/theme";
 
 const { width, height } = Dimensions.get("window");
 
 export default function RegisterScreen() {
-  const ColorScheme = useColorScheme();
-  const theme = Colors[ColorScheme] ?? Colors.light;
+  const { colorScheme } = useContext(ThemeContext);
+  const theme = Colors[colorScheme] ?? Colors.light;
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const userCtx = useContext(UserContext);
@@ -78,7 +78,7 @@ export default function RegisterScreen() {
           { backgroundColor: theme.backgroundColor },
         ]}
       >
-        <ThemedView style={styles.container}>
+        <View style={styles.container}>
           <Text
             style={[
               styles.welcome,
@@ -100,7 +100,7 @@ export default function RegisterScreen() {
             {translation("register.register-form")}
           </Text>
 
-          <ThemedView
+          <View
             style={[styles.inputContainer, { marginTop: height * 0.005 }]}
           >
             <TextInput
@@ -126,9 +126,9 @@ export default function RegisterScreen() {
                 { height: 18, width: 14, tintColor: theme.inputImgColor },
               ]}
             />
-          </ThemedView>
+          </View>
 
-          <ThemedView
+          <View
             style={[styles.inputContainer, { marginTop: height * 0.005 }]}
           >
             <TextInput
@@ -155,9 +155,9 @@ export default function RegisterScreen() {
                 { height: 17, tintColor: theme.inputImgColor },
               ]}
             />
-          </ThemedView>
+          </View>
 
-          <ThemedView
+          <View
             style={[styles.inputContainer, { marginTop: height * 0.005 }]}
           >
             <TextInput
@@ -184,9 +184,9 @@ export default function RegisterScreen() {
                 { height: 18, tintColor: theme.inputImgColor },
               ]}
             />
-          </ThemedView>
+          </View>
 
-          <ThemedView
+          <View
             style={[styles.inputContainer, { marginTop: height * 0.005 }]}
           >
             <TextInput
@@ -213,7 +213,7 @@ export default function RegisterScreen() {
                 { height: 18, tintColor: theme.inputImgColor },
               ]}
             />
-          </ThemedView>
+          </View>
 
           <LinearGradient
             colors={[
@@ -234,20 +234,20 @@ export default function RegisterScreen() {
             </TouchableOpacity>
           </LinearGradient>
 
-          <ThemedView style={styles.orContainer}>
-            <ThemedView style={styles.line} />
+          <View style={styles.orContainer}>
+            <View style={styles.line} />
             <Text style={styles.orText}>{translation("g.continue")}</Text>
-            <ThemedView style={styles.line} />
-          </ThemedView>
+            <View style={styles.line} />
+          </View>
 
-          <ThemedView
+          <View
             style={[styles.socialContainer, { marginTop: height * 0.005 }]}
           >
             <Image source={require("../../assets/auth/Frame_9.png")} />
-          </ThemedView>
+          </View>
 
-          <ThemedView style={{ marginTop: height * 0.005 }}>
-            <ThemedText
+          <View style={{ marginTop: height * 0.005 }}>
+            <Text
               style={{
                 textAlign: "center",
                 color: Colors.primaryColor,
@@ -255,15 +255,15 @@ export default function RegisterScreen() {
               }}
             >
               {translation("register.have-account")}
-              <ThemedText
+              <Text
                 onPress={handleLogin}
                 style={{ fontWeight: "bold", marginBottom: insets.bottom }}
               >
                 {translation("register.login-here")}
-              </ThemedText>
-            </ThemedText>
-          </ThemedView>
-        </ThemedView>
+              </Text>
+            </Text>
+          </View>
+        </View>
       </ScrollView>
       <Loading text={"GreenSight"} visible={loading} />
     </SafeAreaView>

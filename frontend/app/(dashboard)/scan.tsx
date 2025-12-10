@@ -14,14 +14,15 @@ import {
 } from "react-native-safe-area-context";
 const { width, height } = Dimensions.get("window");
 
-import React from "react";
+import React, { useContext } from "react";
 import { Colors } from "../../constants/Colors";
 import { translation } from "../../services/translateService";
 import { router } from "expo-router";
+import { ThemeContext } from "../../services/theme/theme";
 
 const scan = () => {
   const insets = useSafeAreaInsets();
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
 
   const handleBack = () => {

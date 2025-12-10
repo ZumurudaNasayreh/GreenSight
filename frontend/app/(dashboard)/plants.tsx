@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -18,6 +18,7 @@ import {
   SafeAreaView,
 } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ThemeContext } from "../../services/theme/theme";
 const { width, height } = Dimensions.get("window");
 const PLANTS_KEY = "plants_cache";
 const UPDATED_KEY = "plants_last_updated";
@@ -26,7 +27,7 @@ export default function ProductList() {
   const [plants, setPlants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const insets = useSafeAreaInsets();
   useEffect(() => {

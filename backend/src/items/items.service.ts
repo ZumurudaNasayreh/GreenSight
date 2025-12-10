@@ -33,7 +33,7 @@ export class ItemsService {
       indications: data.indications,
       application: data.application,
       symptoms: data.symptoms,
-      
+
       isDeleted: false,
     });
 
@@ -53,7 +53,7 @@ export class ItemsService {
       humidity: data.humidity,
       profit: data.profit,
       catagory: data.catagory,
-      
+
       isDeleted: false,
     });
 
@@ -61,26 +61,123 @@ export class ItemsService {
   }
 
   async findAllFertilizers(): Promise<Fertilizer[]> {
-    return this.fertilizersRepo.find({ order: { id: 'ASC' } });
+    // return this.fertilizersRepo.find({ order: { id: 'ASC' } });
+    return await this.fertilizersRepo
+      .createQueryBuilder('f')
+      .leftJoin(
+        'save_item',
+        's',
+        's.item_id = f.id AND s.user_id = :uid AND s.item_type = :type',
+        { uid: 4, type: "fertilizer" }
+      )
+      .select(
+        [
+          'f.id AS id',
+          'f.name AS name',
+          'f.symptoms AS symptoms',
+          'f.chemical_formula AS chemical_formula',
+          'f.approximate_proportions AS approximate_proportions',
+          'f.solubility AS solubility',
+          'f.common_form AS common_form',
+          'f.indications AS indications',
+          'f.updatedAt AS updatedAt',
+          'f.application AS application',
+          'f.img AS img',
+          'f.catagory AS catagory',
+          'f.isDeleted AS isDeleted',
+          'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
+        ])
+      .getRawMany();
   }
 
-  async findAllPlants(): Promise<Plant[]> {
-    return this.plantsRepo.find({ order: { id: 'ASC' } });
+  async findAllPlants(): Promise<any[]> {
+    // return this.plantsRepo.find({ order: { id: 'ASC' } });
+    return await this.plantsRepo
+      .createQueryBuilder('p')
+      .leftJoin(
+        'save_item',
+        's',
+        's.item_id = p.id AND s.user_id = :uid AND s.item_type = :type',
+        { uid: 4, type: "plant" }
+      )
+      .select(
+        [
+          'p.id AS id',
+          'p.name AS name',
+          'p.age AS age',
+          'p.climate AS climate',
+          'p.substrate AS substrate',
+          'p.temperatures AS temperatures',
+          'p.productionTime AS productionTime',
+          'p.profit AS profit',
+          'p.updatedAt AS updatedAt',
+          'p.humidity AS humidity',
+          'p.img AS img',
+          'p.catagory AS catagory',
+          'p.isDeleted AS isDeleted',
+          'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
+        ])
+      .getRawMany();
+  }
+  async findUpdatedAfter(date: Date, type: string, userId: number) {
+
+    if (type === 'fertilizers') {
+      return await this.fertilizersRepo
+        .createQueryBuilder('f')
+        .leftJoin(
+          'save_item',
+          's',
+          's.item_id = f.id AND s.user_id = :uid AND s.item_type = :type',
+          { uid: userId, type: 'fertilizer' }
+        )
+        .where('f.updatedAt > :date OR f.isDeleted = true', { date })
+        .select([
+          'f.id AS id',
+          'f.name AS name',
+          'f.catagory AS catagory',
+          'f.img AS img',
+          'f.chemical_formula AS chemical_formula',
+          'f.approximate_proportions AS approximate_proportions',
+          'f.solubility AS solubility',
+          'f.common_form AS common_form',
+          'f.indications AS indications',
+          'f.application AS application',
+          'f.symptoms AS symptoms',
+          'f.updatedAt AS updatedAt',
+          'f.isDeleted AS isDeleted',
+          'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
+        ])
+        .getRawMany();
+    }
+
+    return await this.plantsRepo
+      .createQueryBuilder('p')
+      .leftJoin(
+        'save_item',
+        's',
+        's.item_id = p.id AND s.user_id = :uid AND s.item_type = :type',
+        { uid: userId, type: 'plant' }
+      )
+      .where('p.updatedAt > :date OR p.isDeleted = true', { date })
+      .select([
+        'p.id AS id',
+        'p.name AS name',
+        'p.age AS age',
+        'p.climate AS climate',
+        'p.substrate AS substrate',
+        'p.img AS img',
+        'p.temperatures AS temperatures',
+        'p.productionTime AS productionTime',
+        'p.humidity AS humidity',
+        'p.profit AS profit',
+        'p.catagory AS catagory',
+        'p.updatedAt AS updatedAt',
+        'p.isDeleted AS isDeleted',
+        'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
+      ])
+      .getRawMany();
   }
 
-  async findUpdatedAfter(date: Date, type: string) {
-    if (type === 'fertilizers')
-      return this.fertilizersRepo.find({
-        where: [{ updatedAt: MoreThan(date) },
-        { isDeleted: true },
-        ],
-      });
-    return this.plantsRepo.find({
-      where: [{ updatedAt: MoreThan(date) },
-      { isDeleted: true },
-      ],
-    });
-  }
 
   async findLatestUpdateTime(type: String) {
     const latest = type == "fertilizers" ?
@@ -112,6 +209,8 @@ export class ItemsService {
       { isDeleted: true },
     );
   }
+
+
   async unDelete(
     ids: number[],
     type: 'fertilizer' | 'plant'
@@ -129,25 +228,25 @@ export class ItemsService {
       { isDeleted: false },
     );
   }
- async save(userId: number, itemId: number, itemType: ItemType) {
-  const saveItem = this.saveItemRepo.create({
-    user: { id: userId },   
-    item_id: itemId,
-    item_type: itemType,
-  });
+  async save(userId: number, itemId: number, itemType: ItemType) {
+    const saveItem = this.saveItemRepo.create({
+      user: { id: userId },
+      item_id: itemId,
+      item_type: itemType,
+    });
 
-  return await this.saveItemRepo.save(saveItem);
-}
+    return await this.saveItemRepo.save(saveItem);
+  }
 
- async unSave(userId: number, itemId: number, itemType: ItemType): Promise<boolean> {
-  const deleteResult = await this.saveItemRepo.delete({
-    user: { id: userId },
-    item_id: itemId,
-    item_type: itemType,
-  });
+  async unSave(userId: number, itemId: number, itemType: ItemType): Promise<boolean> {
+    const deleteResult = await this.saveItemRepo.delete({
+      user: { id: userId },
+      item_id: itemId,
+      item_type: itemType,
+    });
 
-  return (deleteResult.affected ?? 0) > 0;
-}
+    return (deleteResult.affected ?? 0) > 0;
+  }
 
 
   async findAllDelete(type: String) {
@@ -172,7 +271,7 @@ export class ItemsService {
       ],
     });
   }
-   async getUserSavedItemsByUser(userId: number) {
+  async getUserSavedItemsByUser(userId: number) {
     return await this.saveItemRepo.query(
       `
       SELECT *
@@ -184,7 +283,7 @@ export class ItemsService {
       [userId],
     );
   }
-  }
+}
 
 
 

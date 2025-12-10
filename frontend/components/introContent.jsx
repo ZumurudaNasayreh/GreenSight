@@ -11,6 +11,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Colors } from "../constants/Colors";
 import Spacer from "./Spacer";
 import i18n, { isAppRTL } from "../services/translateService";
+import { ThemeContext } from "../services/theme/theme";
+import { useContext } from "react";
 
 const { width, height } = Dimensions.get("window");
 
@@ -30,7 +32,7 @@ const IntroContent = ({
   lineHeight = 28,
   isTextLeft = false,
 }) => {
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const isRTL = i18n.language == "ar";
   return (

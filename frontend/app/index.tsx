@@ -5,10 +5,11 @@ import { View, ActivityIndicator, useColorScheme } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import StartPhoto from "../components/startPhoto";
 import { Colors } from "../constants/Colors";
+import { ThemeContext } from "../services/theme/theme";
 
 export default function Index() {
-  const ColorScheme = useColorScheme();
-  const theme = Colors[ColorScheme] ?? Colors.light;
+  const { colorScheme } = useContext(ThemeContext);
+  const theme = Colors[colorScheme] ?? Colors.light;
   const userCtx = useContext(UserContext);
   const router = useRouter();
   const rootNavigationState = useRootNavigationState();

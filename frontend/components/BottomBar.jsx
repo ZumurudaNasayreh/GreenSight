@@ -11,12 +11,13 @@ import { usePathname, useRouter } from "expo-router";
 import { Colors } from "../constants/Colors";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { UserContext } from "../services/auth/auth";
+import { ThemeContext } from "../services/theme/theme";
 
 const BottomBar = () => {
   const router = useRouter();
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const { user } = useContext(UserContext);
 
@@ -37,7 +38,7 @@ const BottomBar = () => {
   useEffect(() => {
     animateIcon(homeLift, pathname === "/main");
     animateIcon(scanLift, pathname === "/scan");
-    animateIcon(saveLift, pathname === "/plants");
+    animateIcon(saveLift, pathname === "/save");
     animateIcon(addLift, pathname === "/add");
     animateIcon(profileLift, pathname === "/profile");
   }, [pathname]);
@@ -51,8 +52,8 @@ const BottomBar = () => {
   const handleAddPress = () => {
     if (pathname !== "/add") router.push("/(dashboard)/add");
   };
-  const handlePlantsPress = () => {
-    if (pathname !== "/plants") router.push("/(dashboard)/plants");
+  const handleSavePress = () => {
+    if (pathname !== "/save") router.push("/(dashboard)/save");
   };
   const handleProfilePress = () => {
     if (pathname !== "/profile") router.push("/(dashboard)/profile");
@@ -117,8 +118,8 @@ const BottomBar = () => {
         </Pressable>
       )}
 
-      <Pressable onPress={handlePlantsPress} style={styles.iconContainer}>
-        {pathname === "/plants" && <View style={styles.activeCircle} />}
+      <Pressable onPress={handleSavePress} style={styles.iconContainer}>
+        {pathname === "/save" && <View style={styles.activeCircle} />}
         <Animated.Image
           source={require("../assets/home/saveIcon.png")}
           style={[

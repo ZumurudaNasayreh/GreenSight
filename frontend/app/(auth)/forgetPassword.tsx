@@ -7,10 +7,8 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  useColorScheme,
   View,
   Modal,
-  ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { translation } from "../../services/translateService";
@@ -27,8 +25,8 @@ import {
 import { UserContext } from "../../services/auth/auth";
 import { BlurView } from "expo-blur";
 import { ToastMessages } from "../../services/ToastService";
-import LoadingProgressBar from "../../components/LoadingProgressBar";
 import Loading from "../../components/loading";
+import { ThemeContext } from "../../services/theme/theme";
 
 const { width, height } = Dimensions.get("window");
 const CELL_COUNT = 6;
@@ -37,8 +35,8 @@ let passwordToken = "";
 function forgetPassword() {
   const router = useRouter();
   const { sendEmail, verifyResetCode, resetPassword } = useContext(UserContext);
-  const ColorScheme = useColorScheme();
-  const theme = Colors[ColorScheme] ?? Colors.light;
+  const { colorScheme } = useContext(ThemeContext);
+  const theme = Colors[colorScheme] ?? Colors.light;
   const [situation, setSituation] = useState("emailSituation");
   const [email, setEmail] = useState("");
   const [isEmailFocused, setIsEmailFocused] = useState(false);

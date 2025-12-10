@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import {
   Modal,
   View,
@@ -12,10 +12,11 @@ import {
 import { BlurView } from "expo-blur";
 import { translation } from "../services/translateService";
 import { Colors } from "../constants/Colors";
+import { ThemeContext } from "../services/theme/theme";
 const { width, height } = Dimensions.get("window");
 
 export default function ErrorModal({ visible, onConfirm }) {
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   return (
     <Modal

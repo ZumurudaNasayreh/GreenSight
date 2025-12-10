@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Modal, View, Text, TouchableOpacity, StyleSheet, useColorScheme } from "react-native";
 import { BlurView } from "expo-blur";
 import { translation } from "../services/translateService";
 import { Colors } from "../constants/Colors";
+import { ThemeContext } from "../services/theme/theme";
 
 export default function ConfirmModal({
   visible,
@@ -10,7 +11,7 @@ export default function ConfirmModal({
   onConfirm,
   onCancel,
 }) {
-    const colorScheme = useColorScheme();
+    const { colorScheme } = useContext(ThemeContext);
     const theme = Colors[colorScheme] ?? Colors.light;
   return (
     <Modal
@@ -20,7 +21,7 @@ export default function ConfirmModal({
       statusBarTranslucent={true}
     >
       <View style={styles.overlay}>
-        <BlurView intensity={50} tint={colorScheme} style={styles.blur}>
+        <BlurView intensity={50} tint={colorScheme as "light" | "dark"} style={styles.blur}>
           <View style={[styles.container, {backgroundColor: theme.confirmBackgroundColor, outlineColor: theme.confirmOutLine}]}>
             <Text style={[styles.title, {color: theme.confirmTextColor}]}>{translation("g.please_wait")}</Text>
             <Text style={[styles.message, {color: theme.confirmTextColor}]}>{message}</Text>

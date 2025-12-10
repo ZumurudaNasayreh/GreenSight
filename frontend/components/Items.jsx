@@ -20,6 +20,7 @@ import { translation } from "../services/translateService";
 import { LinearGradient } from "expo-linear-gradient";
 import ConfirmModal from "./ConfirmModal";
 import { UserContext } from "../services/auth/auth";
+import { ThemeContext } from "../services/theme/theme";
 
 const { width, height } = Dimensions.get("window");
 
@@ -39,12 +40,13 @@ const Items = ({ data, catagory, type, title }) => {
   const [selectedItem, setSelectedItem] = useState(null);
   const { i18n } = useTranslation();
   const isRTL = i18n.language === "ar";
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const insets = useSafeAreaInsets();
   const [showModal, setShowModal] = useState(false);
   const { user } = useContext(UserContext);
-  const [selectedIds, setSelectedIds] = useState([]);
+  const [selectedDeleteIds, setSelecteDeletedIds] = useState([]);
+  const [selectedSaveIds, setSelectedSaveIds] = useState([]);
 
   const handleBack = () => {
     if (selectedItem) {
@@ -58,12 +60,21 @@ const Items = ({ data, catagory, type, title }) => {
     }
   };
 
-  const handlePress = (id) => {
-    setSelectedIds(
+  const handledelete = (id) => {
+    setSelecteDeletedIds(
       (prev) =>
         prev.includes(id)
-          ? prev.filter((x) => x !== id) // إذا كان موجود وشلت الضغط → يشطب
-          : [...prev, id] // إذا مش موجود → ينضاف
+          ? prev.filter((x) => x !== id)
+          : [...prev, id]
+    );
+  };
+
+  const handleSave = (id) => {
+    setSelectedSaveIds(
+      (prev) =>
+        prev.includes(id)
+          ? prev.filter((x) => x !== id)
+          : [...prev, id]
     );
   };
 
@@ -77,7 +88,9 @@ const Items = ({ data, catagory, type, title }) => {
             onPress={handleBack}
             style={{
               flexDirection: isRTL ? "row-reverse" : "row",
+              height: "50",
               alignSelf: "flex-start",
+              alignItems: "center",
             }}
           >
             <Text style={[styles.back]}>
@@ -100,7 +113,7 @@ const Items = ({ data, catagory, type, title }) => {
             keyboardShouldPersistTaps="handled"
             style={{
               flex: 1,
-              backgroundColor: theme.secondaryBackgroundColor,
+              backgroundColor: theme.backgroundColor,
               paddingTop: height * 0.03,
             }}
           >
@@ -394,14 +407,16 @@ const Items = ({ data, catagory, type, title }) => {
 
     return (
       <>
-        <View style={{ justifyContent: "space-between", flexDirection: "row" }}>
-          <TouchableOpacity
-            onPress={handleBack}
-            style={{
-              // flexDirection: isRTL ? "row-reverse" : "row",
-              alignSelf: "flex-start",
-            }}
-          >
+        <View
+          style={{
+            justifyContent: "space-between",
+            flexDirection: "row",
+            height: "50",
+            alignItems: "center",
+            width: width,
+          }}
+        >
+          <TouchableOpacity onPress={handleBack}>
             <Text style={[styles.back]}>
               <Image
                 source={require("../assets/items/arrow_en.png")}
@@ -413,14 +428,14 @@ const Items = ({ data, catagory, type, title }) => {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            disabled={selectedIds.length === 0}
+            disabled={selectedDeleteIds.length === 0}
             onPress={() => {
-              if (selectedIds.length) setShowModal(true);
+              if (selectedDeleteIds.length) setShowModal(true);
             }}
           >
             <Image
               source={require("../assets/items/deleteIcon.png")}
-              style={[styles.deleteIcon, selectedIds.length && styles.delete]}
+              style={[styles.deleteIcon, selectedDeleteIds.length && styles.delete]}
             />
           </TouchableOpacity>
         </View>
@@ -435,7 +450,7 @@ const Items = ({ data, catagory, type, title }) => {
           keyboardShouldPersistTaps="handled"
           style={{
             flex: 1,
-            backgroundColor: theme.secondaryBackgroundColor,
+            backgroundColor: theme.backgroundColor,
             paddingLeft: width * 0.01,
             paddingRight: width * 0.01,
           }}
@@ -456,26 +471,53 @@ const Items = ({ data, catagory, type, title }) => {
                     <TouchableOpacity
                       style={styles.deleteCornerWrapper}
                       onPress={() => {
-                        handlePress(item.id);
+                        handledelete(item.id);
                       }}
                     >
                       <View
                         style={[
                           styles.deleteCornerSquare,
-                          selectedIds.includes(item.id) && { opacity: 1 },
+                          selectedDeleteIds.includes(item.id) && { opacity: 1 },
                         ]}
                       >
                         <Image
                           source={require("../assets/items/deleteIcon.png")}
                           style={[
                             styles.deleteIconImage,
-                            selectedIds.includes(item.id) &&
+                            selectedDeleteIds.includes(item.id) &&
                               styles.selectedItem,
                           ]}
                         />
                       </View>
                     </TouchableOpacity>
                   )}
+
+
+
+                  <TouchableOpacity
+                    style={styles.saveCornerWrapper}
+                    onPress={() => {
+                      handleSave(item.id);
+                    }}
+                  >
+                    <View
+                      style={[
+                        styles.saveCornerSquare,
+                        selectedSaveIds.includes(item.id) && { opacity: 1 },
+                      ]}
+                    >
+                      <Image
+                        source={require("../assets/items/saveIcon.png")}
+                        style={[
+                          styles.saveIconImage,
+                          selectedSaveIds.includes(item.id) && styles.selectedItem,
+                        ]}
+                      />
+                    </View>
+                  </TouchableOpacity>
+
+
+
                   <View style={styles.overlay}>
                     <Image
                       source={require("../assets/items/wave_1.png")}
@@ -515,7 +557,7 @@ const Items = ({ data, catagory, type, title }) => {
             onCancel={() => setShowModal(false)}
             onConfirm={() => {
               setShowModal(false);
-              console.log(selectedIds);
+              console.log(selectedDeleteIds);
             }}
           />
         </ScrollView>
@@ -528,7 +570,9 @@ const Items = ({ data, catagory, type, title }) => {
         onPress={handleBack}
         style={{
           flexDirection: isRTL ? "row-reverse" : "row",
+          height: "50",
           alignSelf: "flex-start",
+          alignItems: "center",
         }}
       >
         <Text style={[styles.back]}>
@@ -546,7 +590,7 @@ const Items = ({ data, catagory, type, title }) => {
         keyboardShouldPersistTaps="handled"
         style={{
           flex: 1,
-          backgroundColor: theme.secondaryBackgroundColor,
+          backgroundColor: theme.backgroundColor,
           paddingLeft: width * 0.01,
           paddingRight: width * 0.01,
         }}
@@ -757,5 +801,43 @@ const styles = StyleSheet.create({
   },
   selectedItem: {
     tintColor: Colors.deleteIconColor,
+  },
+  saveCornerWrapper: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: 90,
+    height: 90,
+    overflow: "hidden",
+    borderTopLeftRadius: 10,
+  },
+  saveCornerSquare: {
+    backgroundColor: 'green',
+    width: "100%",
+    height: "100%",
+    justifyContent: "flex-end",
+    alignItems: "flex-end",
+    transform: [{ rotate: "-45deg" }],
+    position: "absolute",
+    top: -45,
+    left: -45,
+    opacity: 0.8,
+  },
+  saveIcon: {
+    width: 30,
+    height: 30,
+    left: width * 0.05,
+    tintColor: Colors.primaryColor,
+    opacity: 0.5,
+  },
+  saveIconImage: {
+    width: 15,
+    height: 17,
+    tintColor: "black",
+    transform: [{ rotate: "45deg" }],
+    top: "70%",
+    left: "40%",
+    position: "absolute",
+    // backgroundColor: 'red'
   },
 });

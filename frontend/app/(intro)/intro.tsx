@@ -9,7 +9,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { isAppRTL, translation } from "../../services/translateService";
 import IntroContent from "../../components/introContent";
 import { Colors } from "../../constants/Colors";
@@ -18,9 +18,10 @@ import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
+import { ThemeContext } from "../../services/theme/theme";
 
 export default function Intro() {
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const router = useRouter();
   const { i18n } = useTranslation();

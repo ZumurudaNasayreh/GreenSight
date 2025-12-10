@@ -25,11 +25,12 @@ import DropList from "../../components/dropList";
 import * as ImagePicker from "expo-image-picker";
 import { LinearGradient } from "expo-linear-gradient";
 import { UserContext } from "../../services/auth/auth";
+import { ThemeContext } from "../../services/theme/theme";
 
 const add = () => {
   const { refreshToken, token, logout, user } = useContext(UserContext);
   const insets = useSafeAreaInsets();
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const [fertilizersName, setFertilizersName] = useState("");
   const [isFertilizersNameFocused, setIsFertilizersNameFocused] =

@@ -18,9 +18,7 @@ import {
   SafeAreaView,
 } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import LoadingProgressBar from "../../components/LoadingProgressBar";
 import { UserContext } from "../../services/auth/auth";
-import LoginScreen from "../(auth)/login";
 import Loading from "../../components/loading";
 const { width, height } = Dimensions.get("window");
 const FERTILIZERS_KEY = "fertilizers_cache";
@@ -28,12 +26,14 @@ const UPDATED_KEY = "fertilizers_last_updated";
 import { getAllFertilizers } from "../../services/items/itemsService";
 import { BlurView } from "expo-blur";
 import ErrorModal from "../../components/errorModal";
+import { ThemeContext } from "../../services/theme/theme";
+import Spacer from "../../components/Spacer";
 
 export default function ProductList() {
   const [fertilizers, setFertilizers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const colorScheme = useColorScheme();
+  const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const insets = useSafeAreaInsets();
   const { refreshToken, token, logout, user } = useContext(UserContext);
@@ -140,15 +140,39 @@ export default function ProductList() {
           <View
             style={{
               flex: 1,
-              justifyContent: "center",
+              // justifyContent: "center",
               alignItems: "center",
             }}
           >
-            {/* {error === "TIMEOUT" ? ( */}
-            {/* <Image source={require("../../assets/items/error/504.png")} /> */}
-            {/* ) : ( */}
-            <Image source={require("../../assets/items/error/502.png")} />
-            {/* )} */}
+            {colorScheme === "dark" ? (
+              <Image
+                source={require("../../assets/items/error/502_dark.png")}
+              />
+            ) : (
+              <Image source={require("../../assets/items/error/502.png")} />
+            )}
+            <View style={{ justifyContent: "center", alignItems: "center", top: -height * 0.05 }}>
+              <Text
+                style={{
+                  fontSize: width * 0.1,
+                  fontFamily: Colors.primaryFontBold,
+                  color: Colors.primaryColor,
+                }}
+              >
+                {translation("g.Oops")}
+              </Text>
+              <Spacer height={25} />
+              <Text
+                style={{
+                  fontSize: width * 0.05,
+                  fontFamily: Colors.primaryFontBold,
+                  color: Colors.primaryColor,
+                  textAlign: "center",
+                }}
+              >
+                {translation("g.502")}
+              </Text>
+            </View>
           </View>
         </>
       )}

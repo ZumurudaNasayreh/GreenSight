@@ -46,6 +46,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     loadUser();
   }, []);
 
+
   async function login(email: string, password: string) {
     const data = await loginUser(email, password);
     if (!data.success || !data.user) {

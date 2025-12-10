@@ -17,8 +17,8 @@ import { useTranslation } from "react-i18next";
 import { translation } from "../../services/translateService";
 import { Colors } from "../../constants/Colors";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ThemedView from "../../components/ThemedView";
 import Loading from "../../components/loading";
+import { ThemeContext } from "../../services/theme/theme";
 
 const { width, height } = Dimensions.get("window");
 
@@ -29,8 +29,8 @@ export default function LoginScreen() {
   const [password, setPassword] = useState("");
   const { i18n } = useTranslation();
   const isRTL = i18n.language === "ar";
-  const ColorScheme = useColorScheme();
-  const theme = Colors[ColorScheme] ?? Colors.light;
+  const { colorScheme } = useContext(ThemeContext);
+  const theme = Colors[colorScheme] ?? Colors.light;
   const [isEmailFocused, setIsEmailFocused] = useState(false);
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -63,13 +63,13 @@ export default function LoginScreen() {
         style={[styles.safeArea, { backgroundColor: theme.backgroundColor }]}
       >
         <ScrollView contentContainerStyle={styles.scrollContainer}>
-          <ThemedView style={styles.container}>
+          <View style={styles.container}>
             <Text style={styles.welcome}>{translation("g.welcome")}</Text>
             <Text style={styles.subtitle}>
               {translation("login.login-form")}
             </Text>
 
-            <ThemedView
+            <View
               style={[styles.inputContainer, { marginTop: height * 0.02 }]}
             >
               <TextInput
@@ -96,9 +96,9 @@ export default function LoginScreen() {
                   { height: 17, tintColor: theme.inputImgColor },
                 ]}
               />
-            </ThemedView>
+            </View>
 
-            <ThemedView
+            <View
               style={[styles.inputContainer, { marginTop: height * 0.02 }]}
             >
               <TextInput
@@ -125,15 +125,15 @@ export default function LoginScreen() {
                   { height: 18, tintColor: theme.inputImgColor },
                 ]}
               />
-            </ThemedView>
+            </View>
 
-            <ThemedView style={{ width: "100%", alignItems: "flex-end" }}>
+            <View style={{ width: "100%", alignItems: "flex-end" }}>
               <TouchableOpacity onPress={handleForgetPassword}>
                 <Text style={styles.forgetPassword}>
                   {translation("login.forget-password")}
                 </Text>
               </TouchableOpacity>
-            </ThemedView>
+            </View>
             <LinearGradient
               colors={[
                 theme.linearGradientColorOne,
@@ -151,15 +151,15 @@ export default function LoginScreen() {
               </TouchableOpacity>
             </LinearGradient>
 
-            <ThemedView style={styles.orContainer}>
-              <ThemedView style={styles.line} />
+            <View style={styles.orContainer}>
+              <View style={styles.line} />
               <Text style={styles.orText}>{translation("g.continue")}</Text>
-              <ThemedView style={styles.line} />
-            </ThemedView>
+              <View style={styles.line} />
+            </View>
 
-            <ThemedView style={styles.socialContainer}>
+            <View style={styles.socialContainer}>
               <Image source={require("../../assets/auth/Frame_9.png")} />
-            </ThemedView>
+            </View>
 
             <Text style={styles.registerText}>
               {translation("login.no-account")}{" "}
@@ -167,7 +167,7 @@ export default function LoginScreen() {
                 {translation("login.register-here")}
               </Text>
             </Text>
-          </ThemedView>
+          </View>
         </ScrollView>
         <Loading text={"GreenSight"} visible={loading} />
       </SafeAreaView>
