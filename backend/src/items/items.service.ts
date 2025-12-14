@@ -7,6 +7,10 @@ import { User } from 'src/users/user.entity';
 import { AddFertilizersDto } from './dtos/add-Fertilizers.dto';
 import { AddPlantsDto } from "./dtos/add-Plants.dto";
 import { SaveItem, ItemType } from './SaveItems.entity';
+import FormData from 'form-data';
+
+import axios from 'axios';
+
 
 @Injectable()
 export class ItemsService {
@@ -283,7 +287,25 @@ export class ItemsService {
       [userId],
     );
   }
+  async identifyPlant(file: Express.Multer.File): Promise<any> {
+    if (!file) throw new BadRequestException('الصورة مطلوبة');
+
+    const formData = new FormData();
+    formData.append('image', file.buffer, {
+      filename: file.originalname,
+      contentType: file.mimetype,
+    });
+
+    try {
+      const response = await axios.post('http://localhost:8000/predict', formData, {
+        headers: {
+          ...formData.getHeaders(),
+        },
+      });
+      return response.data;
+    } catch (error) {
+      throw new BadRequestException('خطأ في التعرف على النبات');
+    }
+  }
+  
 }
-
-
-

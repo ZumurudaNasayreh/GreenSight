@@ -24,6 +24,12 @@ import { Roles } from '../users/decorators/user-role.decorator';
 import { CURRENT_USER_KEY } from "../utils/constants"
 import { SaveItem, ItemType } from './SaveItems.entity';
 import { SaveItemDto } from './dtos/SaveItem.dto';
+import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiConsumes, ApiBody, ApiQuery, } from '@nestjs/swagger';
+
+
+
+
+
 @Controller('api/items')
 export class ItemsController {
   constructor(private readonly itemsService: ItemsService,
@@ -190,6 +196,50 @@ export class ItemsController {
   async getMySavedItems(@Body('userId') userId: number) {
     return this.itemsService.getUserSavedItemsByUser(userId);
   }
+
+@ApiOperation({ summary: 'Upload a plant image' })
+@ApiConsumes('multipart/form-data')
+@ApiBody({
+  schema: {
+    type: 'object',
+    properties: {
+      img: {
+        type: 'string',
+        format: 'binary',
+        description: 'Item image',
+      }
+    },
+    required: ['img'],
+  },
+})
+@ApiOperation({ summary: 'Upload a plant image for identification' })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        img: { type: 'string', format: 'binary', description: 'Plant image' },
+      },
+      required: ['img'],
+    },
+  })
+  @UseInterceptors(
+    FileInterceptor('img', {
+      storage: multer.memoryStorage(),
+      fileFilter: (req, file, cb) => {
+        if (!file.mimetype.match(/\/(jpg|jpeg|png|gif)$/)) {
+          return cb(new BadRequestException('الملف يجب أن يكون صورة'), false);
+        }
+        cb(null, true);
+      },
+      limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+    }),
+  )
+  @Post('identify-plant')
+  async identifyPlant(@UploadedFile() file: Express.Multer.File, @Body() body: any) {
+    return this.itemsService.identifyPlant(file);
+  }
+
 
 }
 

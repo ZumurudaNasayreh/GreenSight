@@ -66,7 +66,7 @@ def load_trained_model(weights_path, num_classes=12):
 # ==========================================================
 # منطقة التشغيل
 # ==========================================================
-weights_path = r"C:\Users\user\Desktop\newPro\Planet_project\Model\theModel\plant_disease_final_master.pt"
+weights_path = r"..\..\theModel\plant_disease_final_master.pt"
 
 try:
     model = load_trained_model(weights_path, num_classes=12)

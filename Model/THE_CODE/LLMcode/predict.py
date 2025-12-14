@@ -13,7 +13,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # 📂 مسار الموديل و Dataset
 # ============================================================
 data_dir = r"C:\Users\user\Desktop\newPro\The final plant dataset\The final plant dataset"
-model_path = r"C:\Users\user\Desktop\newPro\Planet_project\Model\theModel\plant_disease_final_master.pt"
+model_path = r"..\..\theModel\plant_disease_final_master.pt"
 
 # ترتيب الكلاسات
 class_order = [
@@ -32,9 +32,6 @@ class_order = [
 ]
 
 dataset = datasets.ImageFolder(data_dir)
-dataset = datasets.ImageFolder(data_dir)
-class_names = dataset.classes
-
 class_names = dataset.classes
 print("✅ Loaded class order:", class_names)
 
@@ -88,6 +85,8 @@ def single_prediction(image_path, save_path=None):
                 for i in range(3):
                     f.write(f"   {i+1}. {class_names[top3.indices[i]]} — {top3.values[i]*100:.2f}%\n")
                 f.write("─" * 60 + "\n\n")
+
+        return class_names[top3.indices[0]]
 
     except Exception as e:
         print(f"❌ Error with {image_path}: {e}")

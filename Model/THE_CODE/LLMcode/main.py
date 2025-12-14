@@ -1,12 +1,25 @@
-from predict import single_prediction
+import os
+import uuid
+from fastapi import FastAPI, File, UploadFile
+import uvicorn
+#from predict import single_prediction
+
+app = FastAPI()
 
 
+@app.post("/predict")
+async def predict(image: UploadFile = File(...)):
+    img_bytes = await image.read()
+    request_id = str(uuid.uuid4())
+    #check if data-api exists or create
+    os.makedirs("data-api", exist_ok=True)
+    with open(f"data-api/temp_image_{request_id}.jpg", "wb") as f:
+        f.write(img_bytes)
+
+   # output = single_prediction(f"temp_image_{request_id}.jpg")
+    return {"output": "output"}
+
+
+# https://localhost:8000/predict
 if __name__ == "__main__":
-    print("\n🌿 Testing model prediction...\n")    
-    single_prediction(r"C:\Users\user\Desktop\newPro\Planet_project\Model\testDataset\Tomato___Bacterial_spot\image 14.jpg" )
-    single_prediction(r"C:\Users\user\Desktop\newPro\Planet_project\Model\testDataset\Grape___Esca_(Black_Measles)\image 18.jpg") 
-    single_prediction(r"C:\Users\user\Desktop\newPro\Planet_project\Model\testDataset\Cucumber Downy mildew disease\Cucumber diseases (6).jpg")
-    single_prediction(r"C:\Users\user\Desktop\newPro\Planet_project\Model\testDataset\Tomato___Bacterial_spot\image 122.jpg")
-    single_prediction(r"C:\Users\user\Desktop\newPro\Planet_project\Model\testDataset\Tomato  Blight disease\Tomato  Diseases  (158).jpg")
-    single_prediction(r"C:\Users\user\Desktop\newPro\Planet_project\Model\testDataset\Tomato  Blight disease\Tomato  Diseases  (25).jpg")
-    
+    uvicorn.run(app, host="localhost", port=8001)
