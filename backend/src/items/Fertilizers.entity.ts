@@ -30,6 +30,6 @@ updatedAt: Date;
 @Column({ default: false })
 isDeleted:boolean;
 @Column({ default: 'fertilizer' })
-fieldType: string;
+type: string;
 
 }

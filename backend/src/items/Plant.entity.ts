@@ -30,5 +30,5 @@ updatedAt: Date;
 @Column({ default: false })
 isDeleted:boolean;
 @Column({ default: 'plant' })
-fieldType: string;
+type: string;
 }
