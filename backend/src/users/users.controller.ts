@@ -104,7 +104,6 @@ export class AuthController {
 }
 
   @Post('auth/logout')
-  // @SetMetadata('isAdmin', true)
   async logout(@Body() body: { refreshToken: string }) {
     return this.usersService.logout(body.refreshToken);
   }

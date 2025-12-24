@@ -85,12 +85,12 @@ export class ItemsController {
 
   // @UseGuards(AuthRolesGuard)
   @Get('plants')
-  async getPlants(@Query('since') since?: string) {
+  async getPlants(@Query('user_id') userId: number, @Query('since') since?: string) {
     const lastUpdated = since ? new Date(since) : null;
 
     const plants = lastUpdated
-      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'plants', 4)
-      : await this.itemsService.findAllPlants();
+      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'plants', userId)
+      : await this.itemsService.findAllPlants(userId);
 
     const latest = await this.itemsService.findLatestUpdateTime('plants');
     return {
@@ -99,17 +99,18 @@ export class ItemsController {
     };
   }
 
-  // @UseGuards(AuthRolesGuard)
+  @UseGuards(AuthRolesGuard)
   @Get('fertilizers')
-  async getFertilizers(@Query('since') since?: string) {
+  async getFertilizers(@Query('user_id') userId: number, @Query('since') since?: string) {
     const lastUpdated = since ? new Date(since) : null;
 
 
     const fertilizers = lastUpdated
-      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'fertilizers', 4)
-      : await this.itemsService.findAllFertilizers();
+      ? await this.itemsService.findUpdatedAfter(lastUpdated, 'fertilizers', userId)
+      : await this.itemsService.findAllFertilizers(userId);
 
     const latest = await this.itemsService.findLatestUpdateTime('fertilizers');
+
     return {
       fertilizers,
       last_updated: latest,
@@ -150,9 +151,9 @@ export class ItemsController {
 
 
   @UseGuards(AuthRolesGuard)
-  @Delete('unsave')
-  async unSave(@Body() body: SaveItemDto): Promise<boolean> {
-    return this.itemsService.unSave(body.userId, body.itemId, body.itemType);
+  @Post('unSave')
+  async unSave(@Body() body): Promise<boolean> {
+    return this.itemsService.unSave(body.userId, body.itemId);
   }
 
 
@@ -191,28 +192,32 @@ export class ItemsController {
       last_updated: latest,
     };
   }
+
+
   @UseGuards(AuthRolesGuard)
-  @Post('myItems')
-  async getMySavedItems(@Body('userId') userId: number) {
-    return this.itemsService.getUserSavedItemsByUser(userId);
+  @Get('myItems')
+  async getMySavedItems(@Query('user_id') userId: number) {
+    const myItems = await this.itemsService.getUserSavedItems(userId);
+
+    return { myItems }
   }
 
-@ApiOperation({ summary: 'Upload a plant image' })
-@ApiConsumes('multipart/form-data')
-@ApiBody({
-  schema: {
-    type: 'object',
-    properties: {
-      img: {
-        type: 'string',
-        format: 'binary',
-        description: 'Item image',
-      }
+  @ApiOperation({ summary: 'Upload a plant image' })
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        img: {
+          type: 'string',
+          format: 'binary',
+          description: 'Item image',
+        }
+      },
+      required: ['img'],
     },
-    required: ['img'],
-  },
-})
-@ApiOperation({ summary: 'Upload a plant image for identification' })
+  })
+  @ApiOperation({ summary: 'Upload a plant image for identification' })
   @ApiConsumes('multipart/form-data')
   @ApiBody({
     schema: {

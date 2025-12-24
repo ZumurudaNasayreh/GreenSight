@@ -64,7 +64,7 @@ export class ItemsService {
     return await this.plantsRepo.save(plant);
   }
 
-  async findAllFertilizers(): Promise<Fertilizer[]> {
+  async findAllFertilizers(user_id): Promise<Fertilizer[]> {
     // return this.fertilizersRepo.find({ order: { id: 'ASC' } });
     return await this.fertilizersRepo
       .createQueryBuilder('f')
@@ -72,7 +72,7 @@ export class ItemsService {
         'save_item',
         's',
         's.item_id = f.id AND s.user_id = :uid AND s.item_type = :type',
-        { uid: 4, type: "fertilizer" }
+        { uid: user_id, type: "fertilizer" }
       )
       .select(
         [
@@ -94,7 +94,7 @@ export class ItemsService {
       .getRawMany();
   }
 
-  async findAllPlants(): Promise<any[]> {
+  async findAllPlants(user_id): Promise<any[]> {
     // return this.plantsRepo.find({ order: { id: 'ASC' } });
     return await this.plantsRepo
       .createQueryBuilder('p')
@@ -102,7 +102,7 @@ export class ItemsService {
         'save_item',
         's',
         's.item_id = p.id AND s.user_id = :uid AND s.item_type = :type',
-        { uid: 4, type: "plant" }
+        { uid: user_id, type: "plant" }
       )
       .select(
         [
@@ -123,8 +123,9 @@ export class ItemsService {
         ])
       .getRawMany();
   }
-  async findUpdatedAfter(date: Date, type: string, userId: number) {
 
+  async findUpdatedAfter(date: Date, type: string, userId: number) {
+    console.log("call");
     if (type === 'fertilizers') {
       return await this.fertilizersRepo
         .createQueryBuilder('f')
@@ -152,7 +153,9 @@ export class ItemsService {
           'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
         ])
         .getRawMany();
+      // console.log(d);
     }
+
 
     return await this.plantsRepo
       .createQueryBuilder('p')
@@ -214,7 +217,6 @@ export class ItemsService {
     );
   }
 
-
   async unDelete(
     ids: number[],
     type: 'fertilizer' | 'plant'
@@ -232,6 +234,7 @@ export class ItemsService {
       { isDeleted: false },
     );
   }
+
   async save(userId: number, itemId: number, itemType: ItemType) {
     const saveItem = this.saveItemRepo.create({
       user: { id: userId },
@@ -242,11 +245,10 @@ export class ItemsService {
     return await this.saveItemRepo.save(saveItem);
   }
 
-  async unSave(userId: number, itemId: number, itemType: ItemType): Promise<boolean> {
+  async unSave(userId: number, itemId: number): Promise<boolean> {
     const deleteResult = await this.saveItemRepo.delete({
       user: { id: userId },
       item_id: itemId,
-      item_type: itemType,
     });
 
     return (deleteResult.affected ?? 0) > 0;
@@ -275,18 +277,68 @@ export class ItemsService {
       ],
     });
   }
-  async getUserSavedItemsByUser(userId: number) {
-    return await this.saveItemRepo.query(
+
+  async getUserSavedItems(userId: number): Promise<any[]> {
+    const result = await this.saveItemRepo.query(
       `
-      SELECT *
-      FROM save_item si
-      LEFT JOIN plants p ON (si.item_id = p.id AND si.item_type = 'plant')
-      LEFT JOIN fertilizers f ON (si.item_id = f.id AND si.item_type = 'fertilizer')
-      WHERE si.user_id = $1
-      `,
+    SELECT
+      si.item_type,
+      CASE 
+        WHEN si.item_type = 'plant' THEN json_build_object(
+          'id', p.id,
+          'name', p.name,
+          'age', p.age,
+          'climate', p.climate,
+          'substrate', p.substrate,
+          'temperatures', p.temperatures,
+          'productiontime', p."productionTime",
+          'profit', p.profit,
+          'humidity', p.humidity,
+          'img', p.img,
+          'catagory', p.catagory,
+          'isdeleted', p."isDeleted",
+          'updatedat', p."updatedAt"
+        )
+        WHEN si.item_type = 'fertilizer' THEN json_build_object(
+          'id', f.id,
+          'name', f.name,
+          'symptoms', f.symptoms,
+          'chemical_formula', f.chemical_formula,
+          'approximate_proportions', f.approximate_proportions,
+          'solubility', f.solubility,
+          'common_form', f.common_form,
+          'indications', f.indications,
+          'application', f.application,
+          'img', f.img,
+          'catagory', f.catagory,
+          'isdeleted', f."isDeleted",
+          'updatedat', f."updatedAt"
+        )
+      END AS item
+    FROM save_item si
+    LEFT JOIN plants p
+      ON si.item_id = p.id AND si.item_type = 'plant'
+    LEFT JOIN fertilizers f
+      ON si.item_id = f.id AND si.item_type = 'fertilizer'
+    WHERE si.user_id = $1
+    ORDER BY si.id DESC
+    `,
       [userId],
     );
+
+
+    return result.map((row: any) => {
+      return {
+        ...row.item,
+        is_saved: true,
+      };
+    });
   }
+
+
+
+
+
   async identifyPlant(file: Express.Multer.File): Promise<any> {
     if (!file) throw new BadRequestException('الصورة مطلوبة');
 
@@ -307,5 +359,5 @@ export class ItemsService {
       throw new BadRequestException('خطأ في التعرف على النبات');
     }
   }
-  
+
 }

@@ -25,7 +25,6 @@ indications:string;
 application:string;
 @Column()
 symptoms:string;
-
 @UpdateDateColumn({ type: 'timestamptz', precision: 3 })
 updatedAt: Date;
 @Column({ default: false })
