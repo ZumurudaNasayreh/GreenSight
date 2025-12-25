@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   View,
@@ -7,22 +7,29 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  useColorScheme,
   Dimensions,
   Image,
 } from "react-native";
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Colors } from "../constants/Colors";
 import { translation } from "../services/translateService";
 import { LinearGradient } from "expo-linear-gradient";
 import ConfirmModal from "./ConfirmModal";
 import { UserContext } from "../services/auth/auth";
 import { ThemeContext } from "../services/theme/theme";
+import {
+  saveItem,
+  unSaveItem,
+  updateCachedItem,
+  deletItems,
+  unDeletItem,
+} from "../services/items/itemsService";
+import Loading from "./loading";
+import { ToastMessages } from "../services/ToastService";
 
 const { width, height } = Dimensions.get("window");
+const FERTILIZERS_KEY = "fertilizers_cache";
+const PLANTS_KEY = "plants_cache";
 
 const images = {
   nitrogen: require("../assets/items/nitrogenFertilize.png"),
@@ -35,7 +42,13 @@ const images = {
   herbs: require("../assets/items/herbs.png"),
 };
 
-const Items = ({ data, catagory, type, title }) => {
+const Items = ({
+  data,
+  catagory,
+  title,
+  isSaveItem = false,
+  isDeletedItem = false,
+}) => {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
   const { i18n } = useTranslation();
@@ -44,63 +57,137 @@ const Items = ({ data, catagory, type, title }) => {
   const theme = Colors[colorScheme] ?? Colors.light;
   const insets = useSafeAreaInsets();
   const [showModal, setShowModal] = useState(false);
-  const { user } = useContext(UserContext);
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const { user, refreshToken, token } = useContext(UserContext);
   const [selectedDeleteIds, setSelecteDeletedIds] = useState([]);
-  const [selectedSaveIds, setSelectedSaveIds] = useState([]);
+  const [items, setItems] = useState(data);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setItems(data);
+  }, [data]);
 
   const handleBack = () => {
     if (selectedItem) {
       setSelectedItem(null);
     } else if (selectedCategory) {
       setSelectedCategory(null);
-      setSelectedIds([]);
+      setSelecteDeletedIds([]);
     } else {
       router.replace("/main");
       setSelectedCategory(null);
     }
   };
 
-  const handledelete = (id) => {
-    setSelecteDeletedIds(
-      (prev) =>
-        prev.includes(id)
-          ? prev.filter((x) => x !== id)
-          : [...prev, id]
-    );
+  const handledelete = async (ids) => {
+    if (!ids.length) return;
+
+    setLoading(true);
+
+    const itemType = items.find((item) => item.id === ids[0])?.type;
+
+    if (!itemType) {
+      setLoading(false);
+      ToastMessages.error(translation("items.deleted_error"));
+      return;
+    }
+
+    const data = isDeletedItem
+      ? await unDeletItem(token, refreshToken, ids, itemType)
+      : await deletItems(token, refreshToken, ids, itemType);
+
+    if (data) {
+      isDeletedItem
+        ? ToastMessages.success(translation("items.un_deleted_successfully"))
+        : ToastMessages.success(translation("items.deleted_successfully"));
+
+      setItems((prev) => prev.filter((item) => !ids.includes(item.id)));
+      setSelecteDeletedIds([]);
+    }
+
+    setLoading(false);
   };
 
-  const handleSave = (id) => {
-    setSelectedSaveIds(
-      (prev) =>
-        prev.includes(id)
-          ? prev.filter((x) => x !== id)
-          : [...prev, id]
-    );
+  const handleSave = async (subItem) => {
+    setLoading(true);
+    const data = subItem.is_saved
+      ? await unSaveItem(token, refreshToken, subItem.id, subItem.type, user.id)
+      : await saveItem(token, refreshToken, subItem.id, subItem.type, user.id);
+    if (data.success) {
+      const newValue = !subItem.is_saved;
+
+      setItems((prev) =>
+        prev.map((item) =>
+          item.id === subItem.id ? { ...item, is_saved: newValue } : item
+        )
+      );
+
+      const key = subItem.type === "fertilizer" ? FERTILIZERS_KEY : PLANTS_KEY;
+
+      await updateCachedItem(key, subItem.id, newValue);
+
+      if (isSaveItem) {
+        setItems((prev) => prev.filter((item) => item.id !== subItem.id));
+        setSelectedItem(null);
+      }
+    }
+    setLoading(false);
+    setShowSaveModal(false);
   };
 
   if (selectedCategory) {
     if (selectedItem) {
-      const subItem = data.find((item) => item.name === selectedItem);
+      const subItem = items.find((item) => item.name === selectedItem);
+
+      if (!subItem) {
+        setSelectedItem(null);
+        return null;
+      }
 
       return (
         <>
-          <TouchableOpacity
-            onPress={handleBack}
+          <View
             style={{
-              flexDirection: isRTL ? "row-reverse" : "row",
-              height: "50",
-              alignSelf: "flex-start",
-              alignItems: "center",
+              justifyContent: "space-between",
+              flexDirection: "row",
+              height: height * 0.05,
             }}
           >
-            <Text style={[styles.back]}>
-              <Image
-                source={require("../assets/items/arrow_en.png")}
-                style={styles.image}
-              />
-              {selectedItem}
-            </Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              onPress={handleBack}
+              style={{
+                flexDirection: isRTL ? "row-reverse" : "row",
+                height: "50",
+                alignSelf: "flex-start",
+                alignItems: "center",
+              }}
+            >
+              <Text style={[styles.back]}>
+                <Image
+                  source={require("../assets/items/arrow_en.png")}
+                  style={styles.image}
+                />
+                {selectedItem}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                setShowSaveModal(true);
+              }}
+            >
+              <View style={{ width: 30, height: "90%", right: width * 0.02 }}>
+                <Image
+                  source={
+                    subItem.is_saved
+                      ? require("../assets/items/saveIcon.png")
+                      : require("../assets/items/unSaveIcon.png")
+                  }
+                  style={{ width: "100%", height: "100%" }}
+                  resizeMode="contain"
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
           <View
             style={[
               styles.line,
@@ -158,7 +245,7 @@ const Items = ({ data, catagory, type, title }) => {
                 {subItem.name} {translation("items.overview")}:
               </Text>
 
-              {type == "plants" && (
+              {subItem.type == "plants" && (
                 <View style={{ marginBottom: height * 0.01 }}>
                   <Text style={styles.detailsLabel}>
                     {translation("items.age")}
@@ -185,7 +272,7 @@ const Items = ({ data, catagory, type, title }) => {
               )}
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text style={styles.detailsLabel}>
-                  {type === "fertilizer"
+                  {subItem.type === "fertilizer"
                     ? translation("items.chemical_formula")
                     : translation("items.climate")}
                 </Text>
@@ -204,7 +291,7 @@ const Items = ({ data, catagory, type, title }) => {
                       { color: theme.valueTextColor },
                     ]}
                   >
-                    {type === "fertilizer"
+                    {subItem.type === "fertilizer"
                       ? subItem.chemical_formula
                       : subItem.climate}
                   </Text>
@@ -212,7 +299,7 @@ const Items = ({ data, catagory, type, title }) => {
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text style={styles.detailsLabel}>
-                  {type === "fertilizer"
+                  {subItem.type === "fertilizer"
                     ? translation("items.common_form")
                     : translation("items.substrate")}
                 </Text>
@@ -231,7 +318,7 @@ const Items = ({ data, catagory, type, title }) => {
                       { color: theme.valueTextColor },
                     ]}
                   >
-                    {type === "fertilizer"
+                    {subItem.type === "fertilizer"
                       ? subItem.common_form
                       : subItem.substrate}
                   </Text>
@@ -239,7 +326,7 @@ const Items = ({ data, catagory, type, title }) => {
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text style={styles.detailsLabel}>
-                  {type === "fertilizer"
+                  {subItem.type === "fertilizer"
                     ? translation("items.approximate_proportions")
                     : translation("items.temperatures")}
                 </Text>
@@ -258,14 +345,14 @@ const Items = ({ data, catagory, type, title }) => {
                       { color: theme.valueTextColor },
                     ]}
                   >
-                    {type === "fertilizer"
+                    {subItem.type === "fertilizer"
                       ? subItem.approximate_proportions
                       : subItem.temperatures}
                   </Text>
                 </LinearGradient>
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
-                {type === "fertilizer" && (
+                {subItem.type === "fertilizer" && (
                   <>
                     <Text style={styles.detailsLabel}>
                       {translation("items.symptoms")}
@@ -293,7 +380,7 @@ const Items = ({ data, catagory, type, title }) => {
                 )}
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
-                {type === "fertilizer" && subItem.solubility ? (
+                {subItem.type === "fertilizer" && subItem.solubility ? (
                   <>
                     <Text style={styles.detailsLabel}>
                       {translation("items.solubility")}
@@ -318,7 +405,7 @@ const Items = ({ data, catagory, type, title }) => {
                       </Text>
                     </LinearGradient>
                   </>
-                ) : type !== "fertilizer" ? (
+                ) : subItem.type !== "fertilizer" ? (
                   <>
                     <Text style={styles.detailsLabel}>
                       {translation("items.production_time")}
@@ -339,7 +426,7 @@ const Items = ({ data, catagory, type, title }) => {
                           { color: theme.valueTextColor },
                         ]}
                       >
-                        {subItem.productionTime}
+                        {subItem.productiontime}
                       </Text>
                     </LinearGradient>
                   </>
@@ -347,7 +434,7 @@ const Items = ({ data, catagory, type, title }) => {
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text style={styles.detailsLabel}>
-                  {type === "fertilizer"
+                  {subItem.type === "fertilizer"
                     ? translation("items.indications")
                     : translation("items.humidity")}
                 </Text>
@@ -366,7 +453,7 @@ const Items = ({ data, catagory, type, title }) => {
                       { color: theme.valueTextColor },
                     ]}
                   >
-                    {type === "fertilizer"
+                    {subItem.type === "fertilizer"
                       ? subItem.indications
                       : subItem.humidity}
                   </Text>
@@ -374,7 +461,7 @@ const Items = ({ data, catagory, type, title }) => {
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text style={styles.detailsLabel}>
-                  {type === "fertilizer"
+                  {subItem.type === "fertilizer"
                     ? translation("items.application")
                     : translation("items.profit")}
                 </Text>
@@ -393,17 +480,36 @@ const Items = ({ data, catagory, type, title }) => {
                       { color: theme.valueTextColor },
                     ]}
                   >
-                    {type === "fertilizer"
+                    {subItem.type === "fertilizer"
                       ? subItem.application
                       : subItem.profit}
                   </Text>
                 </LinearGradient>
               </View>
             </View>
+            <ConfirmModal
+              visible={showSaveModal}
+              message={translation("g.sure", {
+                Action: subItem.is_saved
+                  ? translation("g.unsave")
+                  : translation("g.save"),
+              })}
+              onCancel={() => setShowSaveModal(false)}
+              onConfirm={() => {
+                handleSave(subItem);
+              }}
+            />
+            <Loading text={"GreenSight"} visible={loading} />
           </ScrollView>
         </>
       );
     }
+
+    const filteredItems = items.filter((item) =>
+      selectedCategory
+        ? translation(`items.${item.catagory}`) === selectedCategory
+        : true
+    );
 
     return (
       <>
@@ -422,7 +528,11 @@ const Items = ({ data, catagory, type, title }) => {
                 source={require("../assets/items/arrow_en.png")}
                 style={styles.image}
               />
-              {type === "fertilizer"
+              {isSaveItem
+                ? translation("items.save")
+                : isDeletedItem
+                ? translation("items.deleted")
+                : filteredItems[0]?.type === "fertilizer"
                 ? translation("items.fertilizers")
                 : translation("items.plants")}
             </Text>
@@ -433,17 +543,30 @@ const Items = ({ data, catagory, type, title }) => {
               if (selectedDeleteIds.length) setShowModal(true);
             }}
           >
-            <Image
-              source={require("../assets/items/deleteIcon.png")}
-              style={[styles.deleteIcon, selectedDeleteIds.length && styles.delete]}
-            />
+            {isDeletedItem ? (
+              <Image
+                source={require("../assets/items/unDeleteIcon.png")}
+                style={[
+                  styles.deleteIcon,
+                  selectedDeleteIds.length && styles.delete,
+                ]}
+              />
+            ) : (
+              <Image
+                source={require("../assets/items/deleteIcon.png")}
+                style={[
+                  styles.deleteIcon,
+                  selectedDeleteIds.length && styles.delete,
+                ]}
+              />
+            )}
           </TouchableOpacity>
         </View>
         <View
           style={[styles.line, { backgroundColor: theme.lineBackgroundColor }]}
         ></View>
-        <Text style={[styles.header]}>{selectedCategory}</Text>
 
+        <Text style={[styles.header]}>{selectedCategory}</Text>
         <ScrollView
           contentContainerStyle={{ paddingBottom: 100 }}
           showsVerticalScrollIndicator={false}
@@ -458,21 +581,41 @@ const Items = ({ data, catagory, type, title }) => {
           <View
             style={[styles.imgContainer, { paddingBottom: insets.bottom + 20 }]}
           >
-            {data
-              .filter((item) =>
-                selectedCategory
-                  ? translation(`items.${item.catagory}`) === selectedCategory
-                  : true
-              )
-              .map((item, index) => (
+            {filteredItems.length === 0 ? (
+              <View
+                style={{
+                  width: "100%",
+                  height: height * 0.4,
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: width * 0.1,
+                    fontFamily: Colors.primaryFontBold,
+                    color: Colors.primaryColor,
+                    opacity: 0.7,
+                  }}
+                >
+                  {translation("g.no_items")}
+                </Text>
+              </View>
+            ) : (
+              filteredItems.map((item, index) => (
                 <View style={styles.dataContainer} key={index}>
                   <Image source={{ uri: item.img }} style={styles.mainImage} />
+
                   {user?.isAdmin && (
                     <TouchableOpacity
                       style={styles.deleteCornerWrapper}
-                      onPress={() => {
-                        handledelete(item.id);
-                      }}
+                      onPress={() =>
+                        setSelecteDeletedIds((prev) =>
+                          prev.includes(item.id)
+                            ? prev.filter((x) => x !== item.id)
+                            : [...prev, item.id]
+                        )
+                      }
                     >
                       <View
                         style={[
@@ -480,43 +623,28 @@ const Items = ({ data, catagory, type, title }) => {
                           selectedDeleteIds.includes(item.id) && { opacity: 1 },
                         ]}
                       >
-                        <Image
-                          source={require("../assets/items/deleteIcon.png")}
-                          style={[
-                            styles.deleteIconImage,
-                            selectedDeleteIds.includes(item.id) &&
-                              styles.selectedItem,
-                          ]}
-                        />
+                        {isDeletedItem ? (
+                          <Image
+                            source={require("../assets/items/unDeleteIcon.png")}
+                            style={[
+                              styles.deleteIconImage,
+                              selectedDeleteIds.includes(item.id) &&
+                                styles.selectedItem,
+                            ]}
+                          />
+                        ) : (
+                          <Image
+                            source={require("../assets/items/deleteIcon.png")}
+                            style={[
+                              styles.deleteIconImage,
+                              selectedDeleteIds.includes(item.id) &&
+                                styles.selectedItem,
+                            ]}
+                          />
+                        )}
                       </View>
                     </TouchableOpacity>
                   )}
-
-
-
-                  <TouchableOpacity
-                    style={styles.saveCornerWrapper}
-                    onPress={() => {
-                      handleSave(item.id);
-                    }}
-                  >
-                    <View
-                      style={[
-                        styles.saveCornerSquare,
-                        selectedSaveIds.includes(item.id) && { opacity: 1 },
-                      ]}
-                    >
-                      <Image
-                        source={require("../assets/items/saveIcon.png")}
-                        style={[
-                          styles.saveIconImage,
-                          selectedSaveIds.includes(item.id) && styles.selectedItem,
-                        ]}
-                      />
-                    </View>
-                  </TouchableOpacity>
-
-
 
                   <View style={styles.overlay}>
                     <Image
@@ -530,6 +658,7 @@ const Items = ({ data, catagory, type, title }) => {
                     <Text style={[styles.title, { color: theme.nameText }]}>
                       {item.name}
                     </Text>
+
                     <TouchableOpacity
                       style={styles.button}
                       onPress={() => setSelectedItem(item.name)}
@@ -547,20 +676,24 @@ const Items = ({ data, catagory, type, title }) => {
                     </TouchableOpacity>
                   </View>
                 </View>
-              ))}
+              ))
+            )}
           </View>
           <ConfirmModal
             visible={showModal}
             message={translation("g.sure", {
-              Action: "delete",
+              Action: isDeletedItem
+                ? translation("g.un_delete")
+                : translation("g.delete"),
             })}
             onCancel={() => setShowModal(false)}
             onConfirm={() => {
               setShowModal(false);
-              console.log(selectedDeleteIds);
+              handledelete(selectedDeleteIds);
             }}
           />
         </ScrollView>
+        <Loading text={"GreenSight"} visible={loading} />
       </>
     );
   }
@@ -812,7 +945,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
   },
   saveCornerSquare: {
-    backgroundColor: 'green',
+    backgroundColor: "green",
     width: "100%",
     height: "100%",
     justifyContent: "flex-end",
@@ -824,20 +957,21 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   saveIcon: {
-    width: 30,
-    height: 30,
-    left: width * 0.05,
-    tintColor: Colors.primaryColor,
-    opacity: 0.5,
+    // width: 30,
+    // height: 30,
+    // left: width * 0.05,
+    // tintColor: Colors.primaryColor,
+    // opacity: 0.5,
   },
   saveIconImage: {
-    width: 15,
-    height: 17,
-    tintColor: "black",
-    transform: [{ rotate: "45deg" }],
-    top: "70%",
-    left: "40%",
-    position: "absolute",
-    // backgroundColor: 'red'
+    // width: 25,
+    height: 50,
+    // tintColor: "black",
+    // transform: [{ rotate: "45deg" }],
+    // top: "70%",
+    right: width * 0.05,
+    // position: "absolute",
+    // backgroundColor: "red",
+    backgroundColor: "black",
   },
 });

@@ -27,7 +27,7 @@ const Main = () => {
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
-  const screenHeight = Dimensions.get("window").height - 200;
+  const screenHeight = Dimensions.get("window").height - 50;
 
   const tips = [
     translation("g.tip_one"),
@@ -83,7 +83,7 @@ const Main = () => {
       style={[
         styles.safeArea,
         {
-          paddingTop: insets.top,
+          // paddingTop: insets.top,
           paddingBottom: insets.bottom,
           backgroundColor: theme.backgroundColor,
         },
@@ -100,13 +100,13 @@ const Main = () => {
           <View style={{ alignItems: "center" }}>
             <Image
               source={require("../../assets/home/homePlant.jpg")}
-              style={{ borderRadius: 28, height: 200, width: width - 50 }}
+              style={{ borderRadius: 28, height: 150, width: width - 50 }}
             />
             <Image
               source={require("../../assets/home/homeShadow.png")}
               style={{
                 position: "absolute",
-                height: 200,
+                height: 150,
                 borderRadius: 28,
                 width: width - 50,
               }}
@@ -156,7 +156,7 @@ const Main = () => {
               )}
             </Pressable>
 
-            <Spacer height={20} />
+            <Spacer height={height * 0.05} />
 
             <Pressable onPress={goToPlants}>
               {colorScheme == "dark" ? (

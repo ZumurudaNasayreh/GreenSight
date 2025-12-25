@@ -2,7 +2,6 @@ export const Colors = {
   primaryColor: "#1CA739",
   primaryFont: "PlayfairDisplay",
   primaryFontBold: "PlayfairDisplay-Bold",
-
   tatalogOffBackgroundColor: "#B6E2BC",
   deleteIconColor: "white",
   deleteIconBackgroundColor: "#e74c3c",

@@ -34,7 +34,6 @@ export default function Index() {
       if (!hasSeenIntro) {
         router.replace("/(intro)/intro");
       } else {
-        console.log(userCtx);
         if (userCtx.user && userCtx.token && userCtx.refreshToken) {
           router.replace("/(dashboard)/main");
         } else {

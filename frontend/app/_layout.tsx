@@ -4,24 +4,51 @@ import { UserProvider } from "../services/auth/auth";
 import Toast from "react-native-toast-message";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFonts } from "expo-font";
-import { useEffect } from "react";
-import { Asset } from "expo-asset";
+import { useEffect, useContext, useState } from "react";
 import { ThemeProvider } from "../services/theme/theme";
+import {
+  InternetProvider,
+  InternetContext,
+} from "../services/internet/internet";
+import NoInternet from "../components/NoInternet";
+import Loading from "../components/loading";
 
-export const frames = [
-  require("../assets/items/loading/frame1.png"),
-  require("../assets/items/loading/frame2.png"),
-  require("../assets/items/loading/frame3.png"),
-  require("../assets/items/loading/frame4.png"),
-  require("../assets/items/loading/frame5.png"),
-  require("../assets/items/loading/frame6.png"),
-  require("../assets/items/loading/frame7.png"),
-  require("../assets/items/loading/frame8.png"),
-  require("../assets/items/loading/frame9.png"),
-  require("../assets/items/loading/frame10.png"),
-  require("../assets/items/loading/frame11.png"),
-  require("../assets/items/loading/frame12.png"),
-];
+function RootContent() {
+  const { isConnected } = useContext(InternetContext);
+
+  const [showNoInternet, setShowNoInternet] = useState(false);
+  const [loadingInternetCheck, setLoadingInternetCheck] = useState(false);
+
+  useEffect(() => {
+    if (!isConnected) {
+      setLoadingInternetCheck(true);
+      setTimeout(() => {
+        setLoadingInternetCheck(false);
+        setShowNoInternet(true);
+      }, 3000);
+    } else {
+      if (showNoInternet) {
+        setLoadingInternetCheck(true);
+        setTimeout(() => {
+          setLoadingInternetCheck(false);
+          setShowNoInternet(false);
+        }, 3000);
+      }
+    }
+  }, [isConnected]);
+
+  return (
+    <>
+      <Slot />
+
+      <Loading visible={loadingInternetCheck} text={"GreenSight"} />
+
+      {showNoInternet && !isConnected && <NoInternet onRetry={() => {}} />}
+
+      <Toast />
+    </>
+  );
+}
 
 export default function RootLayout() {
   useEffect(() => {
@@ -30,6 +57,7 @@ export default function RootLayout() {
     };
     setIntroSeen();
   }, []);
+
   const [fontsLoaded] = useFonts({
     PlayfairDisplay: require("../assets/font/PlayfairDisplay-VariableFont_wght.ttf"),
     "PlayfairDisplay-Italic": require("../assets/font/PlayfairDisplay-Italic-VariableFont_wght.ttf"),
@@ -39,8 +67,9 @@ export default function RootLayout() {
   return (
     <ThemeProvider>
       <UserProvider>
-        <Slot />
-        <Toast />
+        <InternetProvider>
+          <RootContent />
+        </InternetProvider>
       </UserProvider>
     </ThemeProvider>
   );

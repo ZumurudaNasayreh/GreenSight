@@ -24,6 +24,11 @@
     "update_profile": "Update Profile",
     "details": "Details",
     "home": "Home",
+    "save": "save",
+    "unsave": "unsave",
+    "delete": "delete",
+    "un_delete": "restore",
+    "no_items": "No Items",
     "tip_one": "Towards a greener Jordan, from north to south",
     "tip_two": "Farming got smarter. Our app is your ultimate plant care guide",
     "tip_three": "Don't guess! Diagnose diseases with AI precision in seconds",
@@ -40,7 +45,7 @@
     "yes": "Yes",
     "no": "No",
     "ok": "Ok",
-    "Oops": "Oops!",
+    "oops": "Oops!",
     "502": "We're sorry. A temporary server connection error occurred. We're fixing it now. Please try again soon.",
     "": ""
   },
@@ -78,8 +83,12 @@
   "items": {
     "fertilizers": "Fertilizers",
     "plants": "Plants",
+    "save": "Save Items",
+    "deleted": "Deleted Items",
     "fertilizers_type": "Fertilizers Type",
     "plant_type": "Plant Type",
+    "save_item": "Save Items",
+    "deleted_item": "Deleted Items",
     "nitrogen_fertilizers": "Nitrogen Fertilizers",
     "micrinurent_fertilizers": "Micrinurent Fertilizers",
     "potassium_fertilizers": "Potassium Fertilizers",
@@ -103,6 +112,9 @@
     "humidity": "Humidity:",
     "profit": "Profit:",
     "age": "Age:",
+    "deleted_successfully": "Deleted successfully",
+    "un_deleted_successfully": "Restore successfully",
+    "deleted_error": "Error in Deleted",
     "": ""
   },
   "add": {
@@ -125,7 +137,14 @@
   },
   "errors": {
     "server_error": "Server error, please try again later",
-    "LOGOUT_REQUIRED": "The session has ended, Pleace login again",
+    "logout_required": "The session has ended, Pleace login again",
+    "": ""
+  },
+  "noInternet": {
+    "oops": "Oops!",
+    "no_internet_connection": "No Internet Connection",
+    "check_your_connection_and_try_again": "check your connection and try again",
+    "try_again": "Try Again",
     "": ""
   }
 }

@@ -26,6 +26,7 @@ const BottomBar = () => {
   const saveLift = useRef(new Animated.Value(0)).current;
   const addLift = useRef(new Animated.Value(0)).current;
   const profileLift = useRef(new Animated.Value(0)).current;
+  const deleteLift = useRef(new Animated.Value(0)).current;
 
   const animateIcon = (animatedValue, isActive) => {
     Animated.spring(animatedValue, {
@@ -41,10 +42,14 @@ const BottomBar = () => {
     animateIcon(saveLift, pathname === "/save");
     animateIcon(addLift, pathname === "/add");
     animateIcon(profileLift, pathname === "/profile");
+    animateIcon(deleteLift, pathname === "/delete");
   }, [pathname]);
 
   const handleHomePress = () => {
     if (pathname !== "/main") router.push("/(dashboard)/main");
+  };
+  const handleDeletePress = () => {
+    if (pathname !== "/delete") router.push("/(dashboard)/delete");
   };
   const handleScanPress = () => {
     if (pathname !== "/scan") router.push("/(dashboard)/scan");
@@ -100,6 +105,25 @@ const BottomBar = () => {
           ]}
         />
       </Pressable>
+
+      {user?.isAdmin && (
+        <Pressable onPress={handleDeletePress} style={styles.iconContainer}>
+          {pathname === "/delete" && <View style={styles.activeCircle} />}
+          <Animated.Image
+            source={require("../assets/home/deleteIcon.png")}
+            style={[
+              styles.icon,
+              {
+                width: 36,
+                height: 34,
+                transform: [{ translateY: deleteLift }],
+                tintColor: theme.iconBar,
+              },
+            ]}
+          />
+        </Pressable>
+      )}
+
       {user?.isAdmin && (
         <Pressable onPress={handleAddPress} style={styles.iconContainer}>
           {pathname === "/add" && <View style={styles.activeCircle} />}

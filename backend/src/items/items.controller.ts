@@ -158,27 +158,15 @@ export class ItemsController {
   }
 
 
-
-
  @UseGuards(AuthRolesGuard)
   @SetMetadata('isAdmin', true)
-  @Post('deletedItems')
+  @Get('deletedItems')
   async deletedItems(
-    @Body('itemType') itemType: 'fertilizers' | 'plants',
-    @Body('since') since?: string
+    @Query('user_id') userId: number,
   ) {
-   const lastUpdated = since ? new Date(since) : null;
-
-    
-    const items = lastUpdated
-      ? await this.itemsService.findUpdatedAfterDelete(lastUpdated, itemType)
-      : await this.itemsService.findAllDelete(itemType);
-
-    const latest = await this.itemsService.findLatestUpdateTime(itemType);
-
+      const deletedItems = await this.itemsService.findAllDeletedItems(userId);
     return {
-      [itemType]: items, 
-      last_updated: latest,
+      deletedItems, 
     };
   }
   
@@ -188,9 +176,6 @@ export class ItemsController {
   @Get('myItems')
   async getMySavedItems(@Query('user_id') userId: number) {
     const myItems = await this.itemsService.getUserSavedItems(userId);
-    console.log("###############################");
-    console.log(myItems);
-    console.log("###############################");
     return { myItems }
   }
 

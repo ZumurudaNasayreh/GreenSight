@@ -253,23 +253,82 @@ export class ItemsService {
     return (deleteResult.affected ?? 0) > 0;
   }
 
-  async findAllDelete(type: String) {
-    if (type === 'fertilizers')
-      return this.fertilizersRepo.find({
-        where: { isDeleted: true },
-      });
-    return this.plantsRepo.find({
-      where: { isDeleted: true },
-    });
-  }
 
-  async findUpdatedAfterDelete(date: Date, type: String) {
-    if (type === 'fertilizers')
-      return this.fertilizersRepo.find({
-        where: [{ updatedAt: MoreThan(date) },
-        { isDeleted: false },
-        ],
-      });
+
+
+
+async findAllDeletedItems(user_id: number) {
+  const [fertilizers, plants] = await Promise.all([
+    this.fertilizersRepo
+      .createQueryBuilder('f')
+      .leftJoin(
+        'save_item',
+        's',
+        's.item_id = f.id AND s.user_id = :uid AND s.item_type = :type',
+        { uid: user_id, type: 'fertilizer' }
+      )
+      .where('f.isDeleted = :isDeleted', { isDeleted: true })
+      .select([
+        'f.id AS id',
+        'f.name AS name',
+        'f.symptoms AS symptoms',
+        'f.chemical_formula AS chemical_formula',
+        'f.approximate_proportions AS approximate_proportions',
+        'f.solubility AS solubility',
+        'f.common_form AS common_form',
+        'f.indications AS indications',
+        'f.updatedAt AS updatedAt',
+        'f.application AS application',
+        'f.img AS img',
+        'f.catagory AS catagory',
+        'f.isDeleted AS isDeleted',
+        'f.type AS type',
+        'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
+      ])
+      .getRawMany(),
+
+    this.plantsRepo
+      .createQueryBuilder('p')
+      .leftJoin(
+        'save_item',
+        's',
+        's.item_id = p.id AND s.user_id = :uid AND s.item_type = :type',
+        { uid: user_id, type: 'plant' }
+      )
+      .where('p.isDeleted = :isDeleted', { isDeleted: true })
+      .select([
+        'p.id AS id',
+        'p.name AS name',
+        'p.age AS age',
+        'p.climate AS climate',
+        'p.substrate AS substrate',
+        'p.temperatures AS temperatures',
+        'p.productionTime AS productionTime',
+        'p.profit AS profit',
+        'p.updatedAt AS updatedAt',
+        'p.humidity AS humidity',
+        'p.img AS img',
+        'p.catagory AS catagory',
+        'p.isDeleted AS isDeleted',
+        'p.type AS type',
+        'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
+      ])
+      .getRawMany(),
+  ]);
+
+  return [...fertilizers, ...plants];
+}
+
+
+
+
+
+  async findUpdatedAfterDelete(date: Date) {
+    return this.fertilizersRepo.find({
+      where: [{ updatedAt: MoreThan(date) },
+      { isDeleted: false },
+      ],
+    });
     return this.plantsRepo.find({
       where: [{ updatedAt: MoreThan(date) },
       { isDeleted: false },

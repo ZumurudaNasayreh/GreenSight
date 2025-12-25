@@ -24,7 +24,7 @@ interface UserContextType {
   sendEmail: (email: string) => Promise<boolean>;
   verifyResetCode: (email: string, code: string) => Promise<any>;
   resetPassword: (token: string, newPassord: string) => Promise<boolean>;
-  logout: (token: string, refreshToken: string) => Promise<string>;
+  logout: (token: string, refreshToken: string) => Promise<boolean>;
 }
 
 export const UserContext = createContext<UserContextType | null>(null);
@@ -45,7 +45,6 @@ export function UserProvider({ children }: { children: ReactNode }) {
     };
     loadUser();
   }, []);
-
 
   async function login(email: string, password: string) {
     const data = await loginUser(email, password);
@@ -107,13 +106,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }
 
   async function logout(token: string, refreshToken: string) {
-    router.replace("/login");
     const data = await logoutUser(token, refreshToken);
     if (!data.success) {
       ToastMessages.error(data.message);
-      return data;
+      return false;
     }
-    ToastMessages.success(data.message);
     setUser(null);
     setToken(null);
     setRefreshToken(null);
@@ -126,7 +123,10 @@ export function UserProvider({ children }: { children: ReactNode }) {
       "fertilizers_last_updated",
       "plants_last_updated",
       "plants_cache",
+      "saveItems_KEY",
+      "deletedItems_cache",
     ]);
+    ToastMessages.success(data.message);
     return true;
   }
 
