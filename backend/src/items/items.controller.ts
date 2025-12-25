@@ -160,39 +160,28 @@ export class ItemsController {
 
 
 
-  @UseGuards(AuthRolesGuard)
+ @UseGuards(AuthRolesGuard)
   @SetMetadata('isAdmin', true)
-  @Get('deletedFertilizers')
-  async getFertilizersDelete(@Query('since') since?: string) {
-    const lastUpdated = since ? new Date(since) : null;
+  @Post('deletedItems')
+  async deletedItems(
+    @Body('itemType') itemType: 'fertilizers' | 'plants',
+    @Body('since') since?: string
+  ) {
+   const lastUpdated = since ? new Date(since) : null;
 
-    const fertilizers = lastUpdated
-      ? await this.itemsService.findUpdatedAfterDelete(lastUpdated, 'fertilizers')
-      : await this.itemsService.findAllDelete('fertilizers');
+    
+    const items = lastUpdated
+      ? await this.itemsService.findUpdatedAfterDelete(lastUpdated, itemType)
+      : await this.itemsService.findAllDelete(itemType);
 
-    const latest = await this.itemsService.findLatestUpdateTime('fertilizers');
+    const latest = await this.itemsService.findLatestUpdateTime(itemType);
+
     return {
-      fertilizers,
+      [itemType]: items, 
       last_updated: latest,
     };
   }
-
-  @UseGuards(AuthRolesGuard)
-  @SetMetadata('isAdmin', true)
-  @Get('deletedPlants')
-  async getPlantsDelete(@Query('since') since?: string) {
-    const lastUpdated = since ? new Date(since) : null;
-
-    const fertilizers = lastUpdated
-      ? await this.itemsService.findUpdatedAfterDelete(lastUpdated, 'plants')
-      : await this.itemsService.findAllDelete('plants');
-
-    const latest = await this.itemsService.findLatestUpdateTime('plants');
-    return {
-      fertilizers,
-      last_updated: latest,
-    };
-  }
+  
 
 
   @UseGuards(AuthRolesGuard)
