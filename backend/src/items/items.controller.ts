@@ -110,7 +110,8 @@ export class ItemsController {
       : await this.itemsService.findAllFertilizers(userId);
 
     const latest = await this.itemsService.findLatestUpdateTime('fertilizers');
-
+    console.log(fertilizers);
+    console.log(lastUpdated);
     return {
       fertilizers,
       last_updated: latest,
@@ -119,26 +120,26 @@ export class ItemsController {
 
   @UseGuards(AuthRolesGuard)
   @SetMetadata('isAdmin', true)
-  @Patch('delete')
+  @Post('delete')
   async istDelete(
-    @Body('ids') ids: number[],
-    @Body('type') type: 'fertilizer' | 'plant'
+    @Body('itemIds') itemIds: number[],
+    @Body('itemType') itemType: 'fertilizer' | 'plant'
   ) {
-    if (ids) {
-      return this.itemsService.Delete(ids, type);
+    if (itemIds) {
+      return this.itemsService.Delete(itemIds, itemType);
     }
     return false;
   }
 
   @UseGuards(AuthRolesGuard)
   @SetMetadata('isAdmin', true)
-  @Patch('unDelete')
+  @Post('unDelete')
   async unDelete(
-    @Body('ids') ids: number[],
-    @Body('type') type: 'fertilizer' | 'plant'
+    @Body('itemIds') itemIds: number[],
+    @Body('itemType') itemType: 'fertilizer' | 'plant'
   ) {
-    if (ids) {
-      return this.itemsService.unDelete(ids, type);
+    if (itemIds) {
+      return this.itemsService.unDelete(itemIds, itemType);
     }
     return false;
   }
@@ -198,7 +199,9 @@ export class ItemsController {
   @Get('myItems')
   async getMySavedItems(@Query('user_id') userId: number) {
     const myItems = await this.itemsService.getUserSavedItems(userId);
-
+    console.log("###############################");
+    console.log(myItems);
+    console.log("###############################");
     return { myItems }
   }
 

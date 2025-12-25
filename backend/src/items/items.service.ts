@@ -65,7 +65,6 @@ export class ItemsService {
   }
 
   async findAllFertilizers(user_id): Promise<Fertilizer[]> {
-    // return this.fertilizersRepo.find({ order: { id: 'ASC' } });
     return await this.fertilizersRepo
       .createQueryBuilder('f')
       .leftJoin(
@@ -89,13 +88,13 @@ export class ItemsService {
           'f.img AS img',
           'f.catagory AS catagory',
           'f.isDeleted AS isDeleted',
+          'f.type AS type',
           'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
         ])
       .getRawMany();
   }
 
   async findAllPlants(user_id): Promise<any[]> {
-    // return this.plantsRepo.find({ order: { id: 'ASC' } });
     return await this.plantsRepo
       .createQueryBuilder('p')
       .leftJoin(
@@ -119,13 +118,13 @@ export class ItemsService {
           'p.img AS img',
           'p.catagory AS catagory',
           'p.isDeleted AS isDeleted',
+          'p.type AS type',
           'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
         ])
       .getRawMany();
   }
 
   async findUpdatedAfter(date: Date, type: string, userId: number) {
-    console.log("call");
     if (type === 'fertilizers') {
       return await this.fertilizersRepo
         .createQueryBuilder('f')
@@ -135,7 +134,7 @@ export class ItemsService {
           's.item_id = f.id AND s.user_id = :uid AND s.item_type = :type',
           { uid: userId, type: 'fertilizer' }
         )
-        .where('f.updatedAt > :date OR f.isDeleted = true', { date })
+        .where('f.updatedAt > :date', { date })
         .select([
           'f.id AS id',
           'f.name AS name',
@@ -150,12 +149,11 @@ export class ItemsService {
           'f.symptoms AS symptoms',
           'f.updatedAt AS updatedAt',
           'f.isDeleted AS isDeleted',
+          'f.type AS type',
           'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
         ])
         .getRawMany();
-      // console.log(d);
     }
-
 
     return await this.plantsRepo
       .createQueryBuilder('p')
@@ -165,7 +163,7 @@ export class ItemsService {
         's.item_id = p.id AND s.user_id = :uid AND s.item_type = :type',
         { uid: userId, type: 'plant' }
       )
-      .where('p.updatedAt > :date OR p.isDeleted = true', { date })
+      .where('p.updatedAt > :date', { date })
       .select([
         'p.id AS id',
         'p.name AS name',
@@ -180,6 +178,7 @@ export class ItemsService {
         'p.catagory AS catagory',
         'p.updatedAt AS updatedAt',
         'p.isDeleted AS isDeleted',
+        'p.type AS type',
         'CASE WHEN s.id IS NULL THEN false ELSE true END AS is_saved',
       ])
       .getRawMany();
@@ -207,7 +206,7 @@ export class ItemsService {
 
     if (type === 'fertilizer') {
       repo = this.fertilizersRepo;
-    } else if (type === 'plant') {
+    } else {
       repo = this.plantsRepo;
     }
 
@@ -254,7 +253,6 @@ export class ItemsService {
     return (deleteResult.affected ?? 0) > 0;
   }
 
-
   async findAllDelete(type: String) {
     if (type === 'fertilizers')
       return this.fertilizersRepo.find({
@@ -264,6 +262,7 @@ export class ItemsService {
       where: { isDeleted: true },
     });
   }
+
   async findUpdatedAfterDelete(date: Date, type: String) {
     if (type === 'fertilizers')
       return this.fertilizersRepo.find({
@@ -281,59 +280,64 @@ export class ItemsService {
   async getUserSavedItems(userId: number): Promise<any[]> {
     const result = await this.saveItemRepo.query(
       `
-    SELECT
-      si.item_type,
-      CASE 
-        WHEN si.item_type = 'plant' THEN json_build_object(
-          'id', p.id,
-          'name', p.name,
-          'age', p.age,
-          'climate', p.climate,
-          'substrate', p.substrate,
-          'temperatures', p.temperatures,
-          'productiontime', p."productionTime",
-          'profit', p.profit,
-          'humidity', p.humidity,
-          'img', p.img,
-          'catagory', p.catagory,
-          'isdeleted', p."isDeleted",
-          'updatedat', p."updatedAt"
-        )
-        WHEN si.item_type = 'fertilizer' THEN json_build_object(
-          'id', f.id,
-          'name', f.name,
-          'symptoms', f.symptoms,
-          'chemical_formula', f.chemical_formula,
-          'approximate_proportions', f.approximate_proportions,
-          'solubility', f.solubility,
-          'common_form', f.common_form,
-          'indications', f.indications,
-          'application', f.application,
-          'img', f.img,
-          'catagory', f.catagory,
-          'isdeleted', f."isDeleted",
-          'updatedat', f."updatedAt"
-        )
-      END AS item
-    FROM save_item si
-    LEFT JOIN plants p
-      ON si.item_id = p.id AND si.item_type = 'plant'
-    LEFT JOIN fertilizers f
-      ON si.item_id = f.id AND si.item_type = 'fertilizer'
-    WHERE si.user_id = $1
-    ORDER BY si.id DESC
+   SELECT
+  si.item_type,
+  CASE 
+    WHEN si.item_type = 'plant' THEN json_build_object(
+      'id', p.id,
+      'name', p.name,
+      'age', p.age,
+      'climate', p.climate,
+      'substrate', p.substrate,
+      'temperatures', p.temperatures,
+      'productiontime', p."productionTime",
+      'profit', p.profit,
+      'humidity', p.humidity,
+      'img', p.img,
+      'catagory', p.catagory,
+      'isdeleted', p."isDeleted",
+      'updatedat', p."updatedAt",
+      'type', p.type
+    )
+    WHEN si.item_type = 'fertilizer' THEN json_build_object(
+      'id', f.id,
+      'name', f.name,
+      'symptoms', f.symptoms,
+      'chemical_formula', f.chemical_formula,
+      'approximate_proportions', f.approximate_proportions,
+      'solubility', f.solubility,
+      'common_form', f.common_form,
+      'indications', f.indications,
+      'application', f.application,
+      'img', f.img,
+      'catagory', f.catagory,
+      'isdeleted', f."isDeleted",
+      'updatedat', f."updatedAt",
+      'type', f.type
+    )
+  END AS item
+FROM save_item si
+LEFT JOIN plants p
+  ON si.item_id = p.id AND si.item_type = 'plant'
+LEFT JOIN fertilizers f
+  ON si.item_id = f.id AND si.item_type = 'fertilizer'
+WHERE si.user_id = $1
+  AND (
+    (si.item_type = 'plant' AND p."isDeleted" = false)
+    OR
+    (si.item_type = 'fertilizer' AND f."isDeleted" = false)
+  )
+ORDER BY si.id DESC;
     `,
       [userId],
     );
 
-
-    return result.map((row: any) => {
-      return {
-        ...row.item,
-        is_saved: true,
-      };
-    });
+    return result.map((row: any) => ({
+      ...row.item,
+      is_saved: true,
+    }));
   }
+
 
 
 
