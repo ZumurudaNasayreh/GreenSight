@@ -12,7 +12,8 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # ============================================================
 # 📂 مسار الموديل و Dataset
 # ============================================================
-data_dir = r"C:\Users\user\Desktop\newPro\The final plant dataset\The final plant dataset"
+data_dir = r"C:\Users\Mustafa-Sameer\Desktop\The final plant dataset-20251226T132547Z-1-001\The final plant dataset"
+
 model_path = r"..\..\theModel\plant_disease_final_master.pt"
 
 # ترتيب الكلاسات

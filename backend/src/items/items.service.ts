@@ -10,6 +10,9 @@ import { SaveItem, ItemType } from './SaveItems.entity';
 import FormData from 'form-data';
 
 import axios from 'axios';
+ import { plant_diseases } from '../items/plant_diseases.json';
+ import { normalizeDiseaseName } from '../utils/normalize-disease-name';
+
 
 
 @Injectable()
@@ -402,25 +405,81 @@ ORDER BY si.id DESC;
 
 
 
+  
+
+
+  
   async identifyPlant(file: Express.Multer.File): Promise<any> {
     if (!file) throw new BadRequestException('الصورة مطلوبة');
 
-    const formData = new FormData();
-    formData.append('image', file.buffer, {
-      filename: file.originalname,
-      contentType: file.mimetype,
-    });
-
     try {
-      const response = await axios.post('http://localhost:8000/predict', formData, {
-        headers: {
-          ...formData.getHeaders(),
-        },
+      // 1️⃣ تجهيز البيانات لإرسالها
+      const formData = new FormData();
+      formData.append('image', file.buffer, {
+        filename: file.originalname,
+        contentType: file.mimetype,
       });
-      return response.data;
+
+      // 2️⃣ إرسال الطلب إلى FastAPI
+      const response = await axios.post(
+        'http://localhost:8001/predict',
+        formData,
+        {
+          headers: formData.getHeaders(),
+          responseType: 'json', // نطلب من Axios محاولة التحويل لـ JSON تلقائياً
+        }
+      );
+
+      // 3️⃣ معالجة الرد (Handling String or Object)
+      let rawData = response.data;
+      
+      // إذا كان الرد الكلي عبارة عن String قم بتحويله
+      if (typeof rawData === 'string') {
+        try {
+          rawData = JSON.parse(rawData);
+        } catch (e) {
+          throw new BadRequestException('فشل في تحليل رد سيرفر الذكاء الاصطناعي');
+        }
+      }
+
+      // استخراج الـ output
+      let aiResult = rawData.output;
+
+      // إذا كان الـ output نفسه بداخل الـ JSON عبارة عن String
+      if (typeof aiResult === 'string') {
+        try {
+          aiResult = JSON.parse(aiResult);
+        } catch (e) {
+          // إذا فشل التحويل، ربما هو نص عادي، نتركه كما هو
+        }
+      }
+
+      
+
+      // 4️⃣ التأكد من وجود البيانات المطلوبة قبل التشغيل
+      if (!aiResult || typeof aiResult !== 'object' || !aiResult.disease) {
+        throw new BadRequestException('لم يتم استلام تفاصيل المرض بشكل صحيح من النموذج');
+      }
+
+      // 5️⃣ تحويل اسم المرض لـ Key (استخدام normalizeDiseaseName)
+      const diseaseKey = normalizeDiseaseName(aiResult.disease);
+
+
+      // 6️⃣ جلب تفاصيل المرض من الملف المحلي (افترضنا وجود plant_diseases)
+      const diseaseInfo = plant_diseases[diseaseKey];
+
+   // نستخدم اسم المرض كـ "مفتاح" ديناميكي للـ Object
+return {
+  data: diseaseInfo ? { ...diseaseInfo } : null
+};
+
     } catch (error) {
-      throw new BadRequestException('خطأ في التعرف على النبات');
+      console.error('Error identifying plant:', error.response?.data || error.message);
+      throw new BadRequestException('حدث خطأ أثناء التواصل مع نموذج الذكاء الاصطناعي');
     }
   }
 
+ 
 }
+
+
