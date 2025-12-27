@@ -767,7 +767,8 @@ const Items = ({
         }}
       >
         <Text style={[styles.back, { color: theme.primaryColor }]}>
-          <Image source={require("../assets/items/arrow_en.png")} />
+          <Image source={require("../assets/items/arrow_en.png")}
+           style={{ tintColor: theme.primaryColor }} />
           {translation("g.home")}
         </Text>
       </TouchableOpacity>

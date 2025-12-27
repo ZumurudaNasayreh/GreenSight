@@ -32,6 +32,9 @@ const add = () => {
   const insets = useSafeAreaInsets();
   const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
+  const [kindOpen, setKindOpen] = useState(false);
+  const [fertilizerCatOpen, setFertilizerCatOpen] = useState(false);
+  const [plantCatOpen, setPlantCatOpen] = useState(false);
   const [fertilizersName, setFertilizersName] = useState("");
   const [isFertilizersNameFocused, setIsFertilizersNameFocused] =
     useState(false);
@@ -43,16 +46,12 @@ const add = () => {
     useState(false);
   const [solubility, setSolubility] = useState("");
   const [isSolubilityFocused, setIsSolubilityFocused] = useState(false);
-  const [
-    symptomsOfNitrogenDeficiencyAndTreatment,
-    setSymptomsOfNitrogenDeficiencyAndTreatment,
-  ] = useState("");
-  const [
-    isSymptomsOfNitrogenDeficiencyAndTreatmentFocused,
-    setIsSymptomsOfNitrogenDeficiencyAndTreatmentFocused,
-  ] = useState(false);
+  const [symptoms, setSymptoms] = useState("");
+  const [isSymptoms, setIsSymptoms] = useState(false);
   const [indications, setIndications] = useState("");
   const [isIndicationsFocused, setIsIndicationsFocused] = useState(false);
+  const [commonForm, setCommonForm] = useState("");
+  const [isCommonFormFocused, setIsCommonFormFocused] = useState(false);
   const [application, setApplication] = useState("");
   const [isApplicationFocused, setIsApplicationFocused] = useState(false);
   const [image, setImage] = useState<string | null>(null);
@@ -88,24 +87,24 @@ const add = () => {
   };
 
   const handleUpload = async () => {
-const form = new FormData();
+    const form = new FormData();
 
-form.append("type", "fertilizer");
-form.append("name", "name");
-form.append("catagory", "catagory");
-form.append("chemical_formula", "chemicalFormula");
-form.append("approximate_proportions", "approximate");
-form.append("solubility", solubility);
-form.append("common_form", "commonForm");
-form.append("indications", "indications");
-form.append("application", "application");
-form.append("symptoms", "symptoms");
+    form.append("type", kindValue);
+    form.append("name", fertilizersName);
+    form.append("catagory", fertilizerCatagoryValue);
+    form.append("chemical_formula", chemicalFormula);
+    form.append("approximate_proportions", approximateProportions);
+    form.append("solubility", solubility);
+    form.append("common_form", commonForm);
+    form.append("indications", indications);
+    form.append("application", application);
+    form.append("symptoms", symptoms);
 
-// form.append("img", {
-//   uri: image,
-//   type: "image/jpeg",
-//   name: "photo.jpg",
-// } as any);
+    // form.append("img", {
+    //   uri: image,
+    //   type: "image/jpeg",
+    //   name: "photo.jpg",
+    // } as any);
     const response = await fetch("http://10.100.12.229:5000/api/items/upload", {
       method: "POST",
       headers: {
@@ -181,6 +180,8 @@ form.append("symptoms", "symptoms");
               items={kind}
               value={kindValue}
               setValue={setKindValue}
+              open={kindOpen}
+              setOpen={setKindOpen}
               theme={theme}
               Colors={Colors}
             />
@@ -220,74 +221,19 @@ form.append("symptoms", "symptoms");
                     items={fertilizerCatagory}
                     value={fertilizerCatagoryValue}
                     setValue={setFertilizerCatagoryValue}
+                    open={fertilizerCatOpen}
+                    setOpen={setFertilizerCatOpen}
                     theme={theme}
                     Colors={Colors}
                   />
                 </View>
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isFertilizersNameFocused
-                      ? ""
-                      : translation("add.fertilizers_name")
+                <View
+                  pointerEvents={
+                    kindOpen || fertilizerCatOpen || plantCatOpen
+                      ? "none"
+                      : "auto"
                   }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={fertilizersName}
-                  onChangeText={setFertilizersName}
-                  multiline={true}
-                  onFocus={() => setIsFertilizersNameFocused(true)}
-                  onBlur={() => setIsFertilizersNameFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isChemicalFormulaFocused
-                      ? ""
-                      : translation("add.chemical_formula")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={chemicalFormula}
-                  onChangeText={setchemiCalFormula}
-                  multiline={true}
-                  onFocus={() => setIsChemicalFormulaFocused(true)}
-                  onBlur={() => setIsChemicalFormulaFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isApproximateProportionsFocused
-                      ? ""
-                      : translation("add.approximate_proportions")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={approximateProportions}
-                  onChangeText={setApproximateProportions}
-                  multiline={true}
-                  onFocus={() => setIsApproximateProportionsFocused(true)}
-                  onBlur={() => setIsApproximateProportionsFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                {fertilizerCatagoryValue != "micrinurent_fertilizers" && (
+                >
                   <TextInput
                     style={[
                       styles.input,
@@ -297,82 +243,166 @@ form.append("symptoms", "symptoms");
                       },
                     ]}
                     placeholder={
-                      isSolubilityFocused ? "" : translation("add.solubility")
+                      isFertilizersNameFocused
+                        ? ""
+                        : translation("add.fertilizers_name")
                     }
                     placeholderTextColor={theme.inputTextColor}
-                    value={solubility}
-                    onChangeText={setSolubility}
+                    value={fertilizersName}
+                    onChangeText={setFertilizersName}
                     multiline={true}
-                    onFocus={() => setIsSolubilityFocused(true)}
-                    onBlur={() => setIsSolubilityFocused(false)}
+                    onFocus={() => setIsFertilizersNameFocused(true)}
+                    onBlur={() => setIsFertilizersNameFocused(false)}
                     // textAlign={isRTL ? "right" : "left"}
                   />
-                )}
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isSymptomsOfNitrogenDeficiencyAndTreatmentFocused
-                      ? ""
-                      : translation(
-                          "add.symptoms_of_nitrogen_deficiency_and_treatment"
-                        )
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={symptomsOfNitrogenDeficiencyAndTreatment}
-                  onChangeText={setSymptomsOfNitrogenDeficiencyAndTreatment}
-                  multiline={true}
-                  onFocus={() =>
-                    setIsSymptomsOfNitrogenDeficiencyAndTreatmentFocused(true)
-                  }
-                  onBlur={() =>
-                    setIsSymptomsOfNitrogenDeficiencyAndTreatmentFocused(false)
-                  }
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isIndicationsFocused ? "" : translation("add.indications")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={indications}
-                  onChangeText={setIndications}
-                  multiline={true}
-                  onFocus={() => setIsIndicationsFocused(true)}
-                  onBlur={() => setIsIndicationsFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isApplicationFocused ? "" : translation("add.application")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={application}
-                  onChangeText={setApplication}
-                  multiline={true}
-                  onFocus={() => setIsApplicationFocused(true)}
-                  onBlur={() => setIsApplicationFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isChemicalFormulaFocused
+                        ? ""
+                        : translation("add.chemical_formula")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={chemicalFormula}
+                    onChangeText={setchemiCalFormula}
+                    multiline={true}
+                    onFocus={() => setIsChemicalFormulaFocused(true)}
+                    onBlur={() => setIsChemicalFormulaFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isApproximateProportionsFocused
+                        ? ""
+                        : translation("add.approximate_proportions")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={approximateProportions}
+                    onChangeText={setApproximateProportions}
+                    multiline={true}
+                    onFocus={() => setIsApproximateProportionsFocused(true)}
+                    onBlur={() => setIsApproximateProportionsFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  {fertilizerCatagoryValue != "micrinurent_fertilizers" && (
+                    <TextInput
+                      style={[
+                        styles.input,
+                        {
+                          backgroundColor: theme.inputBackgroundColor,
+                          color: theme.inputTextColor,
+                        },
+                      ]}
+                      placeholder={
+                        isSolubilityFocused ? "" : translation("add.solubility")
+                      }
+                      placeholderTextColor={theme.inputTextColor}
+                      value={solubility}
+                      onChangeText={setSolubility}
+                      multiline={true}
+                      onFocus={() => setIsSolubilityFocused(true)}
+                      onBlur={() => setIsSolubilityFocused(false)}
+                      // textAlign={isRTL ? "right" : "left"}
+                    />
+                  )}
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isSymptoms
+                        ? ""
+                        : translation(
+                            "add.symptoms_of_nitrogen_deficiency_and_treatment"
+                          )
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={symptoms}
+                    onChangeText={setSymptoms}
+                    multiline={true}
+                    onFocus={() => setIsSymptoms(true)}
+                    onBlur={() => setIsSymptoms(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isCommonFormFocused
+                        ? ""
+                        : translation(
+                            "add.symptoms_of_nitrogen_deficiency_and_treatment"
+                          )
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={commonForm}
+                    onChangeText={setCommonForm}
+                    multiline={true}
+                    onFocus={() => setIsCommonFormFocused(true)}
+                    onBlur={() => setIsCommonFormFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isIndicationsFocused ? "" : translation("add.indications")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={indications}
+                    onChangeText={setIndications}
+                    multiline={true}
+                    onFocus={() => setIsIndicationsFocused(true)}
+                    onBlur={() => setIsIndicationsFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isApplicationFocused ? "" : translation("add.application")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={application}
+                    onChangeText={setApplication}
+                    multiline={true}
+                    onFocus={() => setIsApplicationFocused(true)}
+                    onBlur={() => setIsApplicationFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                </View>
               </View>
             </View>
           ) : (
@@ -403,157 +433,163 @@ form.append("symptoms", "symptoms");
                     items={plantCatagory}
                     value={plantCatagoryValue}
                     setValue={setPlantCatagoryValue}
+                    open={plantCatOpen}
+                    setOpen={setPlantCatOpen}
                     theme={theme}
                     Colors={Colors}
                   />
                 </View>
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isFertilizersNameFocused
-                      ? ""
-                      : translation("add.fertilizers_name")
+                <View
+                  pointerEvents={
+                    kindOpen || fertilizerCatOpen || plantCatOpen
+                      ? "none"
+                      : "auto"
                   }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={fertilizersName}
-                  onChangeText={setFertilizersName}
-                  multiline={true}
-                  onFocus={() => setIsFertilizersNameFocused(true)}
-                  onBlur={() => setIsFertilizersNameFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isChemicalFormulaFocused
-                      ? ""
-                      : translation("add.chemical_formula")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={chemicalFormula}
-                  onChangeText={setchemiCalFormula}
-                  multiline={true}
-                  onFocus={() => setIsChemicalFormulaFocused(true)}
-                  onBlur={() => setIsChemicalFormulaFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isApproximateProportionsFocused
-                      ? ""
-                      : translation("add.approximate_proportions")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={approximateProportions}
-                  onChangeText={setApproximateProportions}
-                  multiline={true}
-                  onFocus={() => setIsApproximateProportionsFocused(true)}
-                  onBlur={() => setIsApproximateProportionsFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isSolubilityFocused ? "" : translation("add.solubility")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={solubility}
-                  onChangeText={setSolubility}
-                  multiline={true}
-                  onFocus={() => setIsSolubilityFocused(true)}
-                  onBlur={() => setIsSolubilityFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isSymptomsOfNitrogenDeficiencyAndTreatmentFocused
-                      ? ""
-                      : translation(
-                          "add.symptoms_of_nitrogen_deficiency_and_treatment"
-                        )
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={symptomsOfNitrogenDeficiencyAndTreatment}
-                  onChangeText={setSymptomsOfNitrogenDeficiencyAndTreatment}
-                  multiline={true}
-                  onFocus={() =>
-                    setIsSymptomsOfNitrogenDeficiencyAndTreatmentFocused(true)
-                  }
-                  onBlur={() =>
-                    setIsSymptomsOfNitrogenDeficiencyAndTreatmentFocused(false)
-                  }
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isIndicationsFocused ? "" : translation("add.indications")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={indications}
-                  onChangeText={setIndications}
-                  multiline={true}
-                  onFocus={() => setIsIndicationsFocused(true)}
-                  onBlur={() => setIsIndicationsFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
-                <TextInput
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: theme.inputBackgroundColor,
-                      color: theme.inputTextColor,
-                    },
-                  ]}
-                  placeholder={
-                    isApplicationFocused ? "" : translation("add.application")
-                  }
-                  placeholderTextColor={theme.inputTextColor}
-                  value={application}
-                  onChangeText={setApplication}
-                  multiline={true}
-                  onFocus={() => setIsApplicationFocused(true)}
-                  onBlur={() => setIsApplicationFocused(false)}
-                  // textAlign={isRTL ? "right" : "left"}
-                />
+                >
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isFertilizersNameFocused
+                        ? ""
+                        : translation("add.fertilizers_name")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={fertilizersName}
+                    onChangeText={setFertilizersName}
+                    multiline={true}
+                    onFocus={() => setIsFertilizersNameFocused(true)}
+                    onBlur={() => setIsFertilizersNameFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isChemicalFormulaFocused
+                        ? ""
+                        : translation("add.chemical_formula")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={chemicalFormula}
+                    onChangeText={setchemiCalFormula}
+                    multiline={true}
+                    onFocus={() => setIsChemicalFormulaFocused(true)}
+                    onBlur={() => setIsChemicalFormulaFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isApproximateProportionsFocused
+                        ? ""
+                        : translation("add.approximate_proportions")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={approximateProportions}
+                    onChangeText={setApproximateProportions}
+                    multiline={true}
+                    onFocus={() => setIsApproximateProportionsFocused(true)}
+                    onBlur={() => setIsApproximateProportionsFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isSolubilityFocused ? "" : translation("add.solubility")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={solubility}
+                    onChangeText={setSolubility}
+                    multiline={true}
+                    onFocus={() => setIsSolubilityFocused(true)}
+                    onBlur={() => setIsSolubilityFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isSymptoms
+                        ? ""
+                        : translation(
+                            "add.symptoms_of_nitrogen_deficiency_and_treatment"
+                          )
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={symptoms}
+                    onChangeText={setSymptoms}
+                    multiline={true}
+                    onFocus={() => setIsSymptoms(true)}
+                    onBlur={() => setIsSymptoms(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isIndicationsFocused ? "" : translation("add.indications")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={indications}
+                    onChangeText={setIndications}
+                    multiline={true}
+                    onFocus={() => setIsIndicationsFocused(true)}
+                    onBlur={() => setIsIndicationsFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                      },
+                    ]}
+                    placeholder={
+                      isApplicationFocused ? "" : translation("add.application")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={application}
+                    onChangeText={setApplication}
+                    multiline={true}
+                    onFocus={() => setIsApplicationFocused(true)}
+                    onBlur={() => setIsApplicationFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                </View>
               </View>
             </View>
           )}

@@ -271,7 +271,7 @@ function forgetPassword() {
                 onPress={handleSendEmail}
                 style={{ width: "100%", alignItems: "center" }}
               >
-                <Text style={styles.btnText}>
+                <Text style={[styles.btnText, { color: theme.btnTextColor }]}>
                   {translation("forgetPassword.send")}
                 </Text>
               </TouchableOpacity>
@@ -480,7 +480,7 @@ function forgetPassword() {
                 onPress={handleSendNewPassword}
                 style={{ width: "100%", alignItems: "center" }}
               >
-                <Text style={styles.btnText}>
+                <Text style={[styles.btnText, { color: theme.btnTextColor }]}>
                   {translation("forgetPassword.send")}
                 </Text>
               </TouchableOpacity>
@@ -572,6 +572,7 @@ const styles = StyleSheet.create({
     fontSize: width * 0.045,
     fontWeight: "600",
     width: width * 0.8,
+    borderWidth: 2,
   },
   icon: {
     position: "absolute",
