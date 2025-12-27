@@ -54,6 +54,9 @@ const add = () => {
   const [isCommonFormFocused, setIsCommonFormFocused] = useState(false);
   const [application, setApplication] = useState("");
   const [isApplicationFocused, setIsApplicationFocused] = useState(false);
+  const [plantName, setPlantName] = useState("");
+  const [isPlantNameFocused, setIsPlantNameFocused] = useState(false);
+
   const [image, setImage] = useState<string | null>(null);
   const [imageChanged, setImageChanged] = useState(false);
 
@@ -100,11 +103,11 @@ const add = () => {
     form.append("application", application);
     form.append("symptoms", symptoms);
 
-    // form.append("img", {
-    //   uri: image,
-    //   type: "image/jpeg",
-    //   name: "photo.jpg",
-    // } as any);
+    form.append("img", {
+      uri: image,
+      type: "image/png",
+      name: "photo.png",
+    } as any);
     const response = await fetch("http://10.100.12.229:5000/api/items/upload", {
       method: "POST",
       headers: {
@@ -127,7 +130,7 @@ const add = () => {
     }
 
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: "images", // ✅ استخدم string مباشرة 'Images' أو 'Videos'
+      mediaTypes: "images",
       allowsEditing: true,
       aspect: [1, 1],
       quality: 0.8,
@@ -455,16 +458,16 @@ const add = () => {
                       },
                     ]}
                     placeholder={
-                      isFertilizersNameFocused
+                      isPlantNameFocused
                         ? ""
                         : translation("add.fertilizers_name")
                     }
                     placeholderTextColor={theme.inputTextColor}
-                    value={fertilizersName}
-                    onChangeText={setFertilizersName}
+                    value={plantName}
+                    onChangeText={setPlantName}
                     multiline={true}
-                    onFocus={() => setIsFertilizersNameFocused(true)}
-                    onBlur={() => setIsFertilizersNameFocused(false)}
+                    onFocus={() => setIsPlantNameFocused(true)}
+                    onBlur={() => setIsPlantNameFocused(false)}
                     // textAlign={isRTL ? "right" : "left"}
                   />
                   <TextInput

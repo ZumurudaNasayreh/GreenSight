@@ -266,7 +266,7 @@ const Items = ({
                 {subItem.name} {translation("items.overview")}:
               </Text>
 
-              {subItem.type == "plants" && (
+              {subItem.type == "plant" && (
                 <View style={{ marginBottom: height * 0.01 }}>
                   <Text
                     style={[styles.detailsLabel, { color: theme.primaryColor }]}
