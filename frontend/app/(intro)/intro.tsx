@@ -3,7 +3,6 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  useColorScheme,
   Dimensions,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -25,10 +24,7 @@ export default function Intro() {
   const theme = Colors[colorScheme] ?? Colors.light;
   const router = useRouter();
   const { i18n } = useTranslation();
-  const isRTL = i18n.language === "ar";
   const insets = useSafeAreaInsets();
-  const { width, height } = Dimensions.get("window");
-
   const [dot, setDot] = useState<string>("one");
 
   useEffect(() => {
@@ -57,16 +53,16 @@ export default function Intro() {
       case "one":
         return (
           <IntroContent
-            title={translation("g.title-one")}
-            about={translation("g.about-one")}
+            title={translation("g.title_one")}
+            about={translation("g.about_one")}
             img="flower"
           />
         );
       case "two":
         return (
           <IntroContent
-            title={translation("g.title-two")}
-            about={translation("g.about-two")}
+            title={translation("g.title_two")}
+            about={translation("g.about_two")}
             img="camera"
             isTextLeft={true}
           />
@@ -74,9 +70,9 @@ export default function Intro() {
       case "three":
         return (
           <IntroContent
-            title={translation("g.title-two")}
-            about={translation("g.about-three")}
-            secondTitle={translation("g.title-three")}
+            title={translation("g.title_two")}
+            about={translation("g.about_three")}
+            secondTitle={translation("g.title_three")}
             hasImg={false}
             isTextLeft={true}
           />
@@ -94,7 +90,6 @@ export default function Intro() {
       ]}
     >
       <View style={styles.content}>{renderView()}</View>
-
 
       <View style={[styles.footer, { paddingBottom: insets.bottom - 10 }]}>
         <View style={styles.dotsContainer}>
@@ -123,12 +118,15 @@ export default function Intro() {
           ]}
         >
           <LinearGradient
-            colors={[theme.linearGradientColorOne, theme.linearGradientColorTwo]}
+            colors={[
+              theme.linearGradientColorOne,
+              theme.linearGradientColorTwo,
+            ]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.button}
           >
-            <Text style={styles.buttonText}>
+            <Text style={[styles.buttonText, { color: theme.btnTextColor }]}>
               {dot === "three" ? translation("g.start") : translation("g.next")}
             </Text>
           </LinearGradient>
@@ -162,7 +160,6 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   buttonWrapper: {
-    // display: 'flex',
     alignSelf: "flex-end",
     paddingHorizontal: 20,
   },
@@ -172,7 +169,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   buttonText: {
-    color: "#fff",
     fontWeight: "bold",
     fontSize: 16,
     textAlign: "center",

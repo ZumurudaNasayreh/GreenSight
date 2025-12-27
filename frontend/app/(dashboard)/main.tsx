@@ -13,7 +13,6 @@ import {
   SafeAreaView,
 } from "react-native-safe-area-context";
 import React, { useContext, useEffect, useRef, useState } from "react";
-import { UserContext } from "../../services/auth/auth";
 import { useRouter } from "expo-router";
 import Spacer from "../../components/Spacer";
 import { Colors } from "../../constants/Colors";
@@ -83,7 +82,6 @@ const Main = () => {
       style={[
         styles.safeArea,
         {
-          // paddingTop: insets.top,
           paddingBottom: insets.bottom,
           backgroundColor: theme.backgroundColor,
         },

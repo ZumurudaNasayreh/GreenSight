@@ -123,8 +123,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
       "fertilizers_last_updated",
       "plants_last_updated",
       "plants_cache",
-      "saveItems_KEY",
+      "saveItems_cache",
       "deletedItems_cache",
+      "hasSeenIntro",
     ]);
     ToastMessages.success(data.message);
     return true;

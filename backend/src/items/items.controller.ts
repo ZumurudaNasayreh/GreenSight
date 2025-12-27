@@ -37,7 +37,8 @@ export class ItemsController {
   ) { }
 
   // @Roles(true)
-  // @UseGuards(AuthRolesGuard)
+  @UseGuards(AuthRolesGuard)
+  @SetMetadata('isAdmin', true)
   @UseInterceptors(FileInterceptor('img', { storage: multer.memoryStorage() }))
   @Post('upload')
   async uploadItem(
@@ -67,16 +68,15 @@ export class ItemsController {
     fs.writeFileSync(filePath, file.buffer);
 
     const imageUrl = `http://localhost:5000/assets/${type}/${fileName}`;
-    const admin: User = req.user;
 
     const data = { ...body, img: imageUrl };
 
     if (type === 'fertilizer') {
-      return this.itemsService.addFertilizer(data, admin);
+      return this.itemsService.addFertilizer(data);
     }
 
     if (type === 'plant') {
-      return this.itemsService.addPlant(data, admin);
+      return this.itemsService.addPlant(data);
     }
 
     throw new BadRequestException('نوع العنصر غير معروف');
@@ -158,18 +158,18 @@ export class ItemsController {
   }
 
 
- @UseGuards(AuthRolesGuard)
+  @UseGuards(AuthRolesGuard)
   @SetMetadata('isAdmin', true)
   @Get('deletedItems')
   async deletedItems(
     @Query('user_id') userId: number,
   ) {
-      const deletedItems = await this.itemsService.findAllDeletedItems(userId);
+    const deletedItems = await this.itemsService.findAllDeletedItems(userId);
     return {
-      deletedItems, 
+      deletedItems,
     };
   }
-  
+
 
 
   @UseGuards(AuthRolesGuard)

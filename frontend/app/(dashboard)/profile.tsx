@@ -324,7 +324,7 @@
 //           <Spacer height={30} />
 
 //           <View style={styles.inputContainer}>
-//             <Text style={styles.label}>{translation("g.user-Name")}</Text>
+//             <Text style={styles.label}>{translation("g.user_name")}</Text>
 //             <Spacer height={10} />
 //             <TextInput
 //               style={[
@@ -617,7 +617,6 @@
 //   },
 // });
 
-
 import React, { useContext, useEffect, useState } from "react";
 import {
   View,
@@ -676,8 +675,6 @@ export default function Profile() {
       const u = userCtx.user;
       setUsername(u.userName);
       setEmail(u.email ?? "");
-      console.log(Boolean(active));
-      console.log(colorScheme);
       setIsActive(Boolean(active));
       if (u.avatarUrl) setImage(u.avatarUrl);
       else if (u.photo) setImage(u.photo);
@@ -686,8 +683,7 @@ export default function Profile() {
 
   // pick image
   const pickImage = async () => {
-    const permission =
-      await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
 
     if (!permission.granted) {
       Alert.alert(translation("g.permission_needed"));
@@ -763,17 +759,14 @@ export default function Profile() {
 
       const token = userCtx?.token;
 
-      const res = await fetch(
-        "https://your-backend.example.com/api/users/me",
-        {
-          method: "PUT",
-          headers: {
-            Accept: "application/json",
-            Authorization: token ? `Bearer ${token}` : "",
-          },
-          body: formData,
-        }
-      );
+      const res = await fetch("https://your-backend.example.com/api/users/me", {
+        method: "PUT",
+        headers: {
+          Accept: "application/json",
+          Authorization: token ? `Bearer ${token}` : "",
+        },
+        body: formData,
+      });
 
       if (!res.ok) {
         const err = await res.json().catch(() => null);
@@ -789,10 +782,7 @@ export default function Profile() {
       setConfirmPassword("");
       setImageChanged(false);
     } catch (err: any) {
-      Alert.alert(
-        translation("g.update_failed"),
-        err.message || ""
-      );
+      Alert.alert(translation("g.update_failed"), err.message || "");
     } finally {
       setSaving(false);
       setShowModal(false);
@@ -802,7 +792,7 @@ export default function Profile() {
   const handleLogout = async () => {
     setLoading(true);
     const data = await userCtx.logout(userCtx.token, userCtx.refreshToken);
-    if(data){
+    if (data) {
       router.replace("/login");
     }
     setLoading(false);
@@ -857,10 +847,7 @@ export default function Profile() {
                 }
                 style={styles.image}
               />
-              <TouchableOpacity
-                onPress={pickImage}
-                style={styles.cameraButton}
-              >
+              <TouchableOpacity onPress={pickImage} style={styles.cameraButton}>
                 <Image
                   source={
                     colorScheme === "dark"
@@ -1066,6 +1053,6 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: height * -0.06,
     right: width * -0.47,
-    borderColor: 'transparent'
+    borderColor: "transparent",
   },
 });

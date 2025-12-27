@@ -1,10 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
 import { TouchableOpacity, Text } from "react-native";
 import DropDownPicker from "react-native-dropdown-picker";
 
-export default function DropList({ items, value, setValue, theme, Colors }) {
-  const [open, setOpen] = useState(false);
-
+export default function DropList({
+  items,
+  value,
+  setValue,
+  open,
+  setOpen,
+  theme,
+  Colors,
+}) {
   return (
     <DropDownPicker
       open={open}
