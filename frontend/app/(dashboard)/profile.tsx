@@ -704,9 +704,11 @@ export default function Profile() {
   };
 
   // toggle theme
-  const toggleHandler = () => {
+  const toggleHandler = async () => {
+    setLoading(true);
     setIsActive((prev) => !prev);
-    toggleTheme();
+    await toggleTheme();
+    setLoading(false);
   };
 
   // update profile
@@ -911,9 +913,10 @@ export default function Profile() {
               <Switch
                 value={isActive}
                 onValueChange={toggleHandler}
+                disabled={loading}
                 trackColor={{
                   false: theme.inputBackgroundColor,
-                  true: "#4CAF50",
+                  true: theme.primaryColor,
                 }}
                 thumbColor="#fff"
               />

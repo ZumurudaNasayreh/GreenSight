@@ -47,7 +47,7 @@ const add = () => {
   const [solubility, setSolubility] = useState("");
   const [isSolubilityFocused, setIsSolubilityFocused] = useState(false);
   const [symptoms, setSymptoms] = useState("");
-  const [isSymptoms, setIsSymptoms] = useState(false);
+  const [isSymptomsFocused, setIsSymptomsFocused] = useState(false);
   const [indications, setIndications] = useState("");
   const [isIndicationsFocused, setIsIndicationsFocused] = useState(false);
   const [commonForm, setCommonForm] = useState("");
@@ -56,6 +56,20 @@ const add = () => {
   const [isApplicationFocused, setIsApplicationFocused] = useState(false);
   const [plantName, setPlantName] = useState("");
   const [isPlantNameFocused, setIsPlantNameFocused] = useState(false);
+  const [age, setAge] = useState("");
+  const [isAgeFocused, setIsAgeFocused] = useState(false);
+  const [climate, setClimate] = useState("");
+  const [isClimateFocused, setIsClimateFocused] = useState(false);
+  const [substrate, setSubstrate] = useState("");
+  const [isSubstrateFocused, setIsSubstrateFocused] = useState(false);
+  const [temperatures, setTemperatures] = useState("");
+  const [isTemperaturesFocused, setIsTemperaturesFocused] = useState(false);
+  const [productionTime, setProductionTime] = useState("");
+  const [isProductionTimeFocused, setIsProductionTimeFocused] = useState(false);
+  const [humidity, setHumidity] = useState("");
+  const [isHumidityFocused, setIsHumidityFocused] = useState(false);
+  const [profit, setProfit] = useState("");
+  const [isProfitFocused, setIsProfitFocused] = useState(false);
 
   const [image, setImage] = useState<string | null>(null);
   const [imageChanged, setImageChanged] = useState(false);
@@ -201,7 +215,7 @@ const add = () => {
               <Text
                 style={{
                   fontSize: width * 0.09,
-                  color: Colors.primaryColor,
+                  color: theme.primaryColor,
                   fontFamily: Colors.primaryFontBold,
                 }}
               >
@@ -212,12 +226,12 @@ const add = () => {
                 <Text
                   style={{
                     fontSize: width * 0.04,
-                    color: Colors.primaryColor,
+                    color: theme.primaryColor,
                     fontFamily: Colors.primaryFontBold,
                     marginBottom: height * 0.01,
                   }}
                 >
-                  {translation("add.fertilizers_essentials")}
+                  {translation("add.fertilizer_essentials")}
                 </Text>
                 <View style={{ zIndex: 1000 }}>
                   <DropList
@@ -243,12 +257,13 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
                       isFertilizersNameFocused
                         ? ""
-                        : translation("add.fertilizers_name")
+                        : translation("add.fertilizer_name")
                     }
                     placeholderTextColor={theme.inputTextColor}
                     value={fertilizersName}
@@ -264,6 +279,7 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
@@ -285,6 +301,7 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
@@ -307,6 +324,7 @@ const add = () => {
                         {
                           backgroundColor: theme.inputBackgroundColor,
                           color: theme.inputTextColor,
+                          borderColor: theme.outlineColor,
                         },
                       ]}
                       placeholder={
@@ -327,21 +345,18 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
-                      isSymptoms
-                        ? ""
-                        : translation(
-                            "add.symptoms_of_nitrogen_deficiency_and_treatment"
-                          )
+                      isSymptomsFocused ? "" : translation("add.symptoms")
                     }
                     placeholderTextColor={theme.inputTextColor}
                     value={symptoms}
                     onChangeText={setSymptoms}
                     multiline={true}
-                    onFocus={() => setIsSymptoms(true)}
-                    onBlur={() => setIsSymptoms(false)}
+                    onFocus={() => setIsSymptomsFocused(true)}
+                    onBlur={() => setIsSymptomsFocused(false)}
                     // textAlign={isRTL ? "right" : "left"}
                   />
                   <TextInput
@@ -350,14 +365,11 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
-                      isCommonFormFocused
-                        ? ""
-                        : translation(
-                            "add.symptoms_of_nitrogen_deficiency_and_treatment"
-                          )
+                      isCommonFormFocused ? "" : translation("add.common_form")
                     }
                     placeholderTextColor={theme.inputTextColor}
                     value={commonForm}
@@ -373,6 +385,7 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
@@ -392,6 +405,7 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
@@ -413,7 +427,7 @@ const add = () => {
               <Text
                 style={{
                   fontSize: width * 0.08,
-                  color: Colors.primaryColor,
+                  color: theme.primaryColor,
                   fontFamily: Colors.primaryFontBold,
                 }}
               >
@@ -424,12 +438,12 @@ const add = () => {
                 <Text
                   style={{
                     fontSize: width * 0.04,
-                    color: Colors.primaryColor,
+                    color: theme.primaryColor,
                     fontFamily: Colors.primaryFontBold,
                     marginBottom: height * 0.01,
                   }}
                 >
-                  {translation("add.fertilizers_essentials")}
+                  {translation("add.plant_essentials")}
                 </Text>
                 <View style={{ zIndex: 1000 }}>
                   <DropList
@@ -455,12 +469,11 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
-                      isPlantNameFocused
-                        ? ""
-                        : translation("add.fertilizers_name")
+                      isPlantNameFocused ? "" : translation("add.plant_name")
                     }
                     placeholderTextColor={theme.inputTextColor}
                     value={plantName}
@@ -476,19 +489,78 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
+                      },
+                    ]}
+                    placeholder={isAgeFocused ? "" : translation("add.age")}
+                    placeholderTextColor={theme.inputTextColor}
+                    value={age}
+                    onChangeText={setAge}
+                    multiline={true}
+                    onFocus={() => setIsAgeFocused(true)}
+                    onBlur={() => setIsAgeFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
-                      isChemicalFormulaFocused
+                      isClimateFocused ? "" : translation("add.climate")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={climate}
+                    onChangeText={setClimate}
+                    multiline={true}
+                    onFocus={() => setIsClimateFocused(true)}
+                    onBlur={() => setIsClimateFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
+                      },
+                    ]}
+                    placeholder={
+                      isSubstrateFocused ? "" : translation("add.substrate")
+                    }
+                    placeholderTextColor={theme.inputTextColor}
+                    value={substrate}
+                    onChangeText={setSubstrate}
+                    multiline={true}
+                    onFocus={() => setIsSubstrateFocused(true)}
+                    onBlur={() => setIsSubstrateFocused(false)}
+                    // textAlign={isRTL ? "right" : "left"}
+                  />
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: theme.inputBackgroundColor,
+                        color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
+                      },
+                    ]}
+                    placeholder={
+                      isTemperaturesFocused
                         ? ""
-                        : translation("add.chemical_formula")
+                        : translation("add.temperatures")
                     }
                     placeholderTextColor={theme.inputTextColor}
-                    value={chemicalFormula}
-                    onChangeText={setchemiCalFormula}
+                    value={temperatures}
+                    onChangeText={setTemperatures}
                     multiline={true}
-                    onFocus={() => setIsChemicalFormulaFocused(true)}
-                    onBlur={() => setIsChemicalFormulaFocused(false)}
+                    onFocus={() => setIsTemperaturesFocused(true)}
+                    onBlur={() => setIsTemperaturesFocused(false)}
                     // textAlign={isRTL ? "right" : "left"}
                   />
                   <TextInput
@@ -497,19 +569,20 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
-                      isApproximateProportionsFocused
+                      isProductionTimeFocused
                         ? ""
-                        : translation("add.approximate_proportions")
+                        : translation("add.production_time")
                     }
                     placeholderTextColor={theme.inputTextColor}
-                    value={approximateProportions}
-                    onChangeText={setApproximateProportions}
+                    value={productionTime}
+                    onChangeText={setProductionTime}
                     multiline={true}
-                    onFocus={() => setIsApproximateProportionsFocused(true)}
-                    onBlur={() => setIsApproximateProportionsFocused(false)}
+                    onFocus={() => setIsProductionTimeFocused(true)}
+                    onBlur={() => setIsProductionTimeFocused(false)}
                     // textAlign={isRTL ? "right" : "left"}
                   />
                   <TextInput
@@ -518,17 +591,18 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
-                      isSolubilityFocused ? "" : translation("add.solubility")
+                      isHumidityFocused ? "" : translation("add.humidity")
                     }
                     placeholderTextColor={theme.inputTextColor}
-                    value={solubility}
-                    onChangeText={setSolubility}
+                    value={humidity}
+                    onChangeText={setHumidity}
                     multiline={true}
-                    onFocus={() => setIsSolubilityFocused(true)}
-                    onBlur={() => setIsSolubilityFocused(false)}
+                    onFocus={() => setIsHumidityFocused(true)}
+                    onBlur={() => setIsHumidityFocused(false)}
                     // textAlign={isRTL ? "right" : "left"}
                   />
                   <TextInput
@@ -537,59 +611,18 @@ const add = () => {
                       {
                         backgroundColor: theme.inputBackgroundColor,
                         color: theme.inputTextColor,
+                        borderColor: theme.outlineColor,
                       },
                     ]}
                     placeholder={
-                      isSymptoms
-                        ? ""
-                        : translation(
-                            "add.symptoms_of_nitrogen_deficiency_and_treatment"
-                          )
+                      isProfitFocused ? "" : translation("add.profit")
                     }
                     placeholderTextColor={theme.inputTextColor}
-                    value={symptoms}
-                    onChangeText={setSymptoms}
+                    value={profit}
+                    onChangeText={setProfit}
                     multiline={true}
-                    onFocus={() => setIsSymptoms(true)}
-                    onBlur={() => setIsSymptoms(false)}
-                    // textAlign={isRTL ? "right" : "left"}
-                  />
-                  <TextInput
-                    style={[
-                      styles.input,
-                      {
-                        backgroundColor: theme.inputBackgroundColor,
-                        color: theme.inputTextColor,
-                      },
-                    ]}
-                    placeholder={
-                      isIndicationsFocused ? "" : translation("add.indications")
-                    }
-                    placeholderTextColor={theme.inputTextColor}
-                    value={indications}
-                    onChangeText={setIndications}
-                    multiline={true}
-                    onFocus={() => setIsIndicationsFocused(true)}
-                    onBlur={() => setIsIndicationsFocused(false)}
-                    // textAlign={isRTL ? "right" : "left"}
-                  />
-                  <TextInput
-                    style={[
-                      styles.input,
-                      {
-                        backgroundColor: theme.inputBackgroundColor,
-                        color: theme.inputTextColor,
-                      },
-                    ]}
-                    placeholder={
-                      isApplicationFocused ? "" : translation("add.application")
-                    }
-                    placeholderTextColor={theme.inputTextColor}
-                    value={application}
-                    onChangeText={setApplication}
-                    multiline={true}
-                    onFocus={() => setIsApplicationFocused(true)}
-                    onBlur={() => setIsApplicationFocused(false)}
+                    onFocus={() => setIsProfitFocused(true)}
+                    onBlur={() => setIsProfitFocused(false)}
                     // textAlign={isRTL ? "right" : "left"}
                   />
                 </View>
@@ -637,7 +670,7 @@ const add = () => {
                 onPress={pickImage}
                 style={{ width: "100%", alignItems: "center" }}
               >
-                <Text style={styles.btnText}>
+                <Text style={[styles.btnText, { color: theme.btnTextColor }]}>
                   {translation("add.upload_image")}
                 </Text>
               </TouchableOpacity>
@@ -656,7 +689,7 @@ const add = () => {
               onPress={handleUpload}
               style={{ width: "100%", alignItems: "center" }}
             >
-              <Text style={styles.btnText}>
+              <Text style={[styles.btnText, { color: theme.btnTextColor }]}>
                 {kindValue == "fertilizer"
                   ? translation("add.add_fertilizer")
                   : translation("add.add_plant")}
@@ -686,7 +719,6 @@ const styles = StyleSheet.create({
     height: 3,
   },
   dropList: {
-    // borderRadius: 50,
     paddingVertical: height * 0.018,
     paddingHorizontal: width * 0.05,
     fontSize: width * 0.045,
@@ -707,6 +739,7 @@ const styles = StyleSheet.create({
     fontSize: width * 0.045,
     fontWeight: "600",
     marginTop: 10,
+    borderWidth: 2,
   },
   image: {
     justifyContent: "center",
@@ -730,7 +763,7 @@ const styles = StyleSheet.create({
   btnText: {
     width: "100%",
     textAlign: "center",
-    color: "#fff",
+    // color: "#fff",
     fontWeight: "bold",
     fontSize: width * 0.045,
   },
