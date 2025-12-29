@@ -7,6 +7,7 @@ import {
   sendEmailUser,
   verifyResetCodeUser,
   resetPasswordUser,
+  checkPasswordToEditProfile
 } from "./userService";
 import { ToastMessages } from "../ToastService";
 
@@ -24,6 +25,7 @@ interface UserContextType {
   verifyResetCode: (email: string, code: string) => Promise<any>;
   resetPassword: (token: string, newPassord: string) => Promise<boolean>;
   logout: (token: string, refreshToken: string) => Promise<boolean>;
+  checkPassword: (password: string) => Promise<object>;
 }
 
 export const UserContext = createContext<UserContextType | null>(null);
@@ -130,6 +132,13 @@ export function UserProvider({ children }: { children: ReactNode }) {
     return true;
   }
 
+  async function checkPassword(
+    password: string
+  ) {
+    const data = await checkPasswordToEditProfile(token, refreshToken, user.id, password);
+    return data;
+  }
+
   return (
     <UserContext.Provider
       value={{
@@ -142,6 +151,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
         verifyResetCode,
         resetPassword,
         logout,
+        checkPassword
       }}
     >
       {children}

@@ -96,12 +96,12 @@ export class AuthController {
 
   @Post('auth/reset-password')
   async resetPassword(
-  @Headers('authorization') authHeader: string,
-  @Body('newPassword') newPassword: string,
-) {
-  const token = authHeader?.split(' ')[1];
-  return this.usersService.resetPassword(token, newPassword);
-}
+    @Headers('authorization') authHeader: string,
+    @Body('newPassword') newPassword: string,
+  ) {
+    const token = authHeader?.split(' ')[1];
+    return this.usersService.resetPassword(token, newPassword);
+  }
 
   @Post('auth/logout')
   async logout(@Body() body: { refreshToken: string }) {
@@ -113,13 +113,14 @@ export class AuthController {
   async refresh(@Body() body: { refreshToken: string }) {
     return this.usersService.refresh(body.refreshToken);
   }
-  @Post('auth/check-password')
-async checkPassword(
-  @Body('id') id: number,
-  @Body('password') password: string,
-) {
-  const result = await this.usersService.checkPassword(id, password);
-  return { valid: result };
-}
 
+  @UseGuards(AuthRolesGuard)
+  @Post('auth/check-password')
+  async checkPassword(
+    @Body('userId') userId: number,
+    @Body('password') password: string,
+  ) {
+    const result = await this.usersService.checkPassword(userId, password);
+    return { valid: result };
+  }
 }

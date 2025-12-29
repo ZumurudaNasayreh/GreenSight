@@ -46,6 +46,11 @@ export async function post(url: string, body: any, headers: any = {}) {
 
     const data = await response.json();
 
+    const newAccessToken = response.headers.get('x-access-token');
+    if (newAccessToken) {
+      await AsyncStorage.setItem("token", newAccessToken);
+    }
+
     if (!response.ok) {
       return {
         success: false,
@@ -76,6 +81,11 @@ export async function postFormData(url: string, formData: FormData, headers: any
     });
 
     const data = await response.json();
+
+    const newAccessToken = response.headers.get('x-access-token');
+    if (newAccessToken) {
+      await AsyncStorage.setItem("token", newAccessToken);
+    }
 
     if (!response.ok) {
       return {
@@ -144,9 +154,7 @@ export async function getAllFertilizers(token: string, refreshToken: string, cac
     return { success: false, error: "SERVER_ERROR", fertilizers: null };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   const current = JSON.parse(cached || "[]");
 
@@ -179,9 +187,7 @@ export async function getAllPlants(token: string, refreshToken: string, cached: 
     return { success: false, error: "SERVER_ERROR", plants: null };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   const current = JSON.parse(cached || "[]");
 
@@ -210,9 +216,7 @@ export async function addItems(token: string, refreshToken: string, formData: Fo
     return { success: false, error: "SERVER_ERROR" };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   return { success: true, error: null };
 }
@@ -234,9 +238,7 @@ export async function AI(token: string, refreshToken: string, formData: FormData
     return { success: false, error: "SERVER_ERROR", data: null };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   return { success: true, error: null, data: data.data };
 }
@@ -262,9 +264,7 @@ export async function getAllSaveItems(token: string, refreshToken: string, user_
     return { success: false, error: "SERVER_ERROR", items: null };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   await AsyncStorage.setItem(SAVEITEMS_KEY, JSON.stringify(data.myItems));
 
@@ -291,9 +291,7 @@ export async function saveItem(token: string, refreshToken: string, itemId: numb
     return { success: false, error: "SERVER_ERROR" };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   return { success: true, error: null };
 }
@@ -316,9 +314,7 @@ export async function unSaveItem(token: string, refreshToken: string, itemId: nu
     return { success: false, error: "SERVER_ERROR" };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   await updateSaveItem(itemId, itemType);
 
@@ -346,9 +342,7 @@ export async function getAllDeletedItems(token: string, refreshToken: string, us
     return { success: false, error: "SERVER_ERROR", items: null };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   await AsyncStorage.setItem(DELETEDITEMS_KEY, JSON.stringify(data.deletedItems));
 
@@ -375,9 +369,7 @@ export async function deletItems(token: string, refreshToken: string, itemIds: n
     return { success: false, error: "SERVER_ERROR" };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   return { success: true, error: null };
 }
@@ -402,9 +394,7 @@ export async function unDeletItem(token: string, refreshToken: string, itemIds: 
     return { success: false, error: "SERVER_ERROR" };
   }
 
-  if (data.newAccessToken) {
-    await AsyncStorage.setItem("token", data.newAccessToken);
-  }
+
 
   await updateDeleteItem(itemIds, itemType);
 

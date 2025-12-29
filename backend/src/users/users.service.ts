@@ -407,10 +407,11 @@ export class UsersService {
 
   return true;
 }
+
 async checkPassword(userId: number, password: string): Promise<boolean> {
   const user = await this.usersRepository.findOne({
     where: { id: userId },
-    select: ['id', 'password'], // مهم
+    select: ['id', 'password'],
   });
 
   if (!user) {

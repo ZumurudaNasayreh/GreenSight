@@ -644,6 +644,7 @@ import ConfirmModal from "../../components/ConfirmModal";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Loading from "../../components/loading";
 import { ThemeContext } from "../../services/theme/theme";
+import { ToastMessages } from "../../services/ToastService";
 
 const { width, height } = Dimensions.get("window");
 
@@ -667,8 +668,12 @@ export default function Profile() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
   const [imageChanged, setImageChanged] = useState(false);
   const [editProfile, setEditProfile] = useState(false);
+  const [error, setError] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // fill data from context
   useEffect(() => {
@@ -801,6 +806,42 @@ export default function Profile() {
     setLoading(false);
   };
 
+  const handleEditProfile = async () => {
+    setShowEditModal(true);
+  };
+
+  const handleCheckPassword = async (password) => {
+    setLoading(true);
+    const data = await userCtx.checkPassword(password);
+    console.log(data);
+    if (data.error === "LOGOUT_REQUIRED") {
+      await handleLogout();
+      return;
+    }
+    if (data.error === "SERVER_ERROR") {
+      // await handleLogout();
+      setLoading(false);
+      return;
+    }
+    if (!data.success) {
+      setError(translation("g.wrong_password"));
+      setLoading(false);
+      return;
+    }
+    ToastMessages.success(translation("g.verified_successfully"));
+    setEditProfile(true);
+    setShowEditModal(false);
+    setLoading(false);
+
+    // setError("wrong_password");
+    // setLoading(true);
+    // const data = await userCtx.logout(userCtx.token, userCtx.refreshToken);
+    // if (data) {
+    //   router.replace("/login");
+    // }
+    // setLoading(false);
+  };
+
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: theme.backgroundColor }]}
@@ -852,7 +893,7 @@ export default function Profile() {
                 source={
                   image
                     ? { uri: image }
-                    : require("../../assets/profile/profilePhoto.png")
+                    : require("../../assets/profile/profile_photo.png")
                 }
                 style={styles.image}
               />
@@ -867,6 +908,20 @@ export default function Profile() {
                   />
                 )}
               </TouchableOpacity>
+              {!editProfile && (
+                <Pressable onPress={handleEditProfile}>
+                  <Image
+                    source={require("../../assets/profile/edit_user_profile.png")}
+                    style={[
+                      styles.editProfileImage,
+                      {
+                        tintColor: theme.logOutIcon,
+                      },
+                    ]}
+                    resizeMode="contain"
+                  />
+                </Pressable>
+              )}
             </View>
 
             <Text style={[styles.username, { color: theme.primaryColor }]}>
@@ -900,9 +955,7 @@ export default function Profile() {
                 textAlign={isRTL ? "right" : "left"}
                 placeholder={translation("g.enter_name")}
               />
-
               <Spacer height={10} />
-
               <TextInput
                 style={[
                   styles.input,
@@ -918,6 +971,92 @@ export default function Profile() {
                 textAlign={isRTL ? "right" : "left"}
                 placeholder={translation("g.enter_email")}
               />
+              <Spacer height={10} />
+              {editProfile && (
+                <>
+                  <Text style={[styles.label, { color: theme.primaryColor }]}>
+                    {translation("g.new_password")}
+                  </Text>
+                  <Spacer height={10} />
+                  <View style={styles.passwordRow}>
+                    <TextInput
+                      style={[
+                        styles.input,
+                        {
+                          backgroundColor: theme.inputBackgroundColor,
+                          color: theme.nameText,
+                          borderColor: theme.outlineColor,
+                        },
+                      ]}
+                      value={newPassword}
+                      onChangeText={setNewPassword}
+                      secureTextEntry={!showNewPassword}
+                      textAlign={isRTL ? "right" : "left"}
+                    />
+                    <TouchableOpacity
+                      onPress={() => setShowNewPassword((prev) => !prev)}
+                      style={styles.eyeButton}
+                    >
+                      <Text style={{ fontSize: 18 }}>
+                        {showNewPassword ? (
+                          <Image
+                            source={require("../../assets/profile/show_password.png")}
+                            resizeMode="contain"
+                            style={{ tintColor: theme.primaryColor }}
+                          />
+                        ) : (
+                          <Image
+                            source={require("../../assets/profile/no_show_password.png")}
+                            style={{ tintColor: theme.primaryColor }}
+                            resizeMode="contain"
+                          />
+                        )}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                  <Spacer height={10} />
+                  <Text style={[styles.label, { color: theme.primaryColor }]}>
+                    {translation("g.confirm_new_password")}
+                  </Text>
+                  <Spacer height={10} />
+                  <View style={styles.passwordRow}>
+                    <TextInput
+                      style={[
+                        styles.input,
+                        {
+                          backgroundColor: theme.inputBackgroundColor,
+                          color: theme.nameText,
+                          borderColor: theme.outlineColor,
+                        },
+                      ]}
+                      value={confirmPassword}
+                      onChangeText={setConfirmPassword}
+                      secureTextEntry={!showConfirmPassword}
+                      textAlign={isRTL ? "right" : "left"}
+                    />
+                    <TouchableOpacity
+                      onPress={() => setShowConfirmPassword((prev) => !prev)}
+                      style={styles.eyeButton}
+                    >
+                      <Text style={{ fontSize: 18 }}>
+                        {showConfirmPassword ? (
+                          <Image
+                            source={require("../../assets/profile/show_password.png")}
+                            resizeMode="contain"
+                            style={{ tintColor: theme.primaryColor }}
+                          />
+                        ) : (
+                          <Image
+                            source={require("../../assets/profile/no_show_password.png")}
+                            style={{ tintColor: theme.primaryColor }}
+                            resizeMode="contain"
+                          />
+                        )}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </>
+              )}
             </View>
 
             <Spacer height={30} />
@@ -974,7 +1113,16 @@ export default function Profile() {
           </View>
         </View>
       </ScrollView>
-
+      <ConfirmModal
+        visible={showEditModal}
+        message={translation("profile.edit_profile")}
+        isEdit={true}
+        errorMessage={error}
+        onConfirm={(password) => {
+          handleCheckPassword(password);
+        }}
+        onCancel={() => setShowEditModal(false)}
+      />
       <Loading text="GreenSight" visible={loading} />
     </SafeAreaView>
   );
@@ -1073,5 +1221,29 @@ const styles = StyleSheet.create({
     top: height * -0.06,
     right: width * -0.47,
     borderColor: "transparent",
+  },
+  editProfileImage: {
+    width: 35,
+    height: 35,
+    position: "absolute",
+    top: height * -0.08,
+    right: width * -0.4,
+    borderColor: "transparent",
+  },
+  eyeButton: {
+    position: "absolute",
+    right: -25,
+    height: "100%",
+    justifyContent: "center",
+  },
+  label: {
+    textTransform: "lowercase",
+    fontFamily: Colors.primaryFontBold,
+    textAlign: "center",
+  },
+  passwordRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 10,
   },
 });

@@ -1,7 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ToastMessages } from '../ToastService';
 import { translation } from '../translateService';
 
 
-const API_URL = 'http://192.168.1.121:5000/api/users/auth';
+const API_URL = 'http://192.168.1.87:5000/api/users/auth';
 
 export async function fetchWithTimeout(url: string, options: any = {}, timeoutMs = 5000) {
   const controller = new AbortController();
@@ -35,6 +37,11 @@ export async function post(url: string, body: any, headers: any = {}) {
     });
 
     const data = await response.json();
+
+    const newAccessToken = response.headers.get('x-access-token');
+    if (newAccessToken) {
+      await AsyncStorage.setItem("token", newAccessToken);
+    }
 
     if (!response.ok) {
       return {
@@ -85,4 +92,27 @@ export async function logoutUser(token: string, refreshToken: string) {
     Authorization: `Bearer ${token}`,
     "x-refresh-token": refreshToken,
   });
+}
+
+export async function checkPasswordToEditProfile(token: string, refreshToken: string, userId: number, password: string) {
+
+  const data = await post(`${API_URL}/check-password`, { userId, password }, {
+    'Content-Type': 'application/json', Authorization: `Bearer ${token}`,
+    "x-refresh-token": refreshToken,
+  });
+
+
+  if (!data.success) {
+
+    // logout required
+    if (data.message === "Refresh token expired or invalid") {
+      ToastMessages.error(translation("errors.logout_required"));
+      return { success: false, error: "LOGOUT_REQUIRED" };
+    }
+
+    ToastMessages.error(translation("errors.server_error"));
+    return { success: false, error: "SERVER_ERROR" };
+  }
+
+  return {  success: data.valid, error: null };
 }

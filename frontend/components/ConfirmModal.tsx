@@ -1,5 +1,13 @@
-import React, { useContext } from "react";
-import { Modal, View, Text, TouchableOpacity, StyleSheet, useColorScheme } from "react-native";
+import React, { useContext, useState, useEffect } from "react";
+import {
+  Modal,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  TextInput,
+  Image,
+} from "react-native";
 import { BlurView } from "expo-blur";
 import { translation } from "../services/translateService";
 import { Colors } from "../constants/Colors";
@@ -10,29 +18,148 @@ export default function ConfirmModal({
   message,
   onConfirm,
   onCancel,
+  isEdit = false,
+  errorMessage = "",
 }) {
-    const { colorScheme } = useContext(ThemeContext);
-    const theme = Colors[colorScheme] ?? Colors.light;
+  const { colorScheme } = useContext(ThemeContext);
+  const theme = Colors[colorScheme] ?? Colors.light;
+  const [showPassword, setShowPassword] = useState(false);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!visible) {
+      setPassword("");
+      setError("");
+    }
+  }, [visible]);
+
+  useEffect(() => {
+    setError(errorMessage);
+  }, [errorMessage]);
+
+  const handleConfirm = () => {
+    if (isEdit) {
+      onConfirm(password);
+    } else {
+      onConfirm();
+    }
+  };
+
   return (
     <Modal
       transparent
       animationType="fade"
       visible={visible}
-      statusBarTranslucent={true}
+      statusBarTranslucent
     >
       <View style={styles.overlay}>
-        <BlurView intensity={50} tint={colorScheme as "light" | "dark"} style={styles.blur}>
-          <View style={[styles.container, {backgroundColor: theme.confirmBackgroundColor, outlineColor: theme.confirmOutLine}]}>
-            <Text style={[styles.title, {color: theme.confirmTextColor}]}>{translation("g.please_wait")}</Text>
-            <Text style={[styles.message, {color: theme.confirmTextColor}]}>{message}</Text>
+        <BlurView
+          intensity={50}
+          tint={colorScheme as "light" | "dark"}
+          style={styles.blur}
+        >
+          <View
+            style={[
+              styles.container,
+              {
+                backgroundColor: theme.confirmBackgroundColor,
+                outlineColor: theme.confirmOutLine,
+              },
+            ]}
+          >
+            <Text style={[styles.title, { color: theme.confirmTextColor }]}>
+              {translation("g.please_wait")}
+            </Text>
+
+            <Text style={[styles.message, { color: theme.confirmTextColor }]}>
+              {message}
+            </Text>
+
+            {isEdit && (
+              <>
+                <View style={styles.passwordRow}>
+                  <TextInput
+                    value={password}
+                    onChangeText={setPassword}
+                    placeholderTextColor={theme.confirmPlaceholderColor}
+                    secureTextEntry={!showPassword}
+                    style={[
+                      styles.inputPass,
+                      {
+                        color: theme.confirmTextColor,
+                        borderColor: theme.confirmBorderColor,
+                      },
+                    ]}
+                  />
+
+                  <TouchableOpacity
+                    onPress={() => setShowPassword((prev) => !prev)}
+                    style={styles.eyeButton}
+                  >
+                    <Text style={{ fontSize: 18 }}>
+                      {showPassword ? (
+                        <Image
+                          source={require("../assets/confirmModel/show_password.png")}
+                          resizeMode="contain"
+                          style={{ tintColor: theme.primaryColor }}
+                        />
+                      ) : (
+                        <Image
+                          source={require("../assets/confirmModel/no_show_password.png")}
+                          style={{ tintColor: theme.primaryColor }}
+                          resizeMode="contain"
+                        />
+                      )}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+                {error ? (
+                  <View style={{ marginBottom: 10 }}>
+                    <Text style={[styles.errorText]}>{error} ❗</Text>
+                  </View>
+                ) : null}
+              </>
+            )}
 
             <View style={styles.buttonsRow}>
-              <TouchableOpacity style={[styles.btn, {backgroundColor: theme.confirmButtonBackgroundColor, borderColor: theme.confirmBorderColor}]} onPress={onConfirm}>
-                <Text style={[styles.text, {color:theme.confirmButtonTextColor}]}>{translation("g.yes")}</Text>
+              <TouchableOpacity
+                style={[
+                  styles.btn,
+                  {
+                    backgroundColor:
+                      isEdit && !password
+                        ? theme.disabledButtonBackground
+                        : theme.confirmButtonBackgroundColor,
+                    borderColor: theme.confirmBorderColor,
+                    opacity: isEdit && !password ? 0.6 : 1,
+                  },
+                ]}
+                onPress={handleConfirm}
+                disabled={isEdit && !password}
+              >
+                <Text
+                  style={[styles.text, { color: theme.confirmButtonTextColor }]}
+                >
+                  {isEdit ? translation("g.confirm") : translation("g.yes")}
+                </Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={[styles.btn, {backgroundColor: theme.confirmButtonBackgroundColor, borderColor: theme.confirmBorderColor}]} onPress={onCancel}>
-                <Text style={[styles.text, {color:theme.confirmButtonTextColor}]}>{translation("g.no")}</Text>
+              <TouchableOpacity
+                style={[
+                  styles.btn,
+                  {
+                    backgroundColor: theme.confirmButtonBackgroundColor,
+                    borderColor: theme.confirmBorderColor,
+                  },
+                ]}
+                onPress={onCancel}
+              >
+                <Text
+                  style={[styles.text, { color: theme.confirmButtonTextColor }]}
+                >
+                  {isEdit ? translation("g.later") : translation("g.no")}
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -53,13 +180,12 @@ const styles = StyleSheet.create({
   },
   container: {
     width: "80%",
-    paddingTop: 50,
-    paddingLeft: 50,
-    paddingRight: 50,
+    paddingTop: 40,
+    paddingHorizontal: 30,
     paddingBottom: 20,
     borderRadius: 24,
-    outlineStyle: 'solid',
-    outlineWidth: 4 
+    outlineStyle: "solid",
+    outlineWidth: 4,
   },
   title: {
     fontSize: 20,
@@ -70,23 +196,59 @@ const styles = StyleSheet.create({
   message: {
     fontSize: 16,
     textAlign: "center",
-    marginBottom: 30,
+    marginBottom: 20,
+  },
+  label: {
+    fontSize: 14,
+    marginBottom: 6,
+  },
+  input: {
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+    marginBottom: 20,
+    fontSize: 14,
   },
   buttonsRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    gap: 30
+    gap: 20,
   },
   btn: {
     flex: 1,
-    marginRight: 10,
-    paddingTop: 5,
-    paddingBottom: 5,
+    paddingVertical: 8,
     borderRadius: 24,
     alignItems: "center",
-    borderWidth: 1
+    borderWidth: 1,
   },
   text: {
     fontFamily: Colors.primaryFontBold,
+  },
+  passwordRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  eyeButton: {
+    position: "absolute",
+    right: -25,
+    height: "100%",
+    justifyContent: "center",
+  },
+  inputPass: {
+    width: "100%",
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 15,
+    paddingRight: 45,
+    paddingVertical: 10,
+    fontSize: 14,
+  },
+  errorText: {
+    color: "#E53935",
+    fontSize: 13,
+    marginBottom: 10,
+    textAlign: "left",
   },
 });

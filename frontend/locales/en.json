@@ -50,6 +50,11 @@
     "permission_needed": "Permission needed",
     "out": "Out",
     "ai_data_lost": "The results of AI will be deleted!",
+    "edit_profile": "To edit your profile, please enter your password",
+    "later": "later",
+    "confirm": "confirm",
+    "wrong_password": "Wrong password",
+    "verified_successfully": "Verified successfully",
     "": ""
   },
   "login": {
@@ -154,17 +159,17 @@
   "ai": {
     "ai_about": "Upload your plant's photo for an immediate diagnosis",
     "upload_image": "Upload Image",
-    "analysis_result": "Analysis Result 🌿",
+    "analysis_result": "🌿 Analysis Result",
     "plant": "Plant",
     "status": "Status",
-    "disease": "What is this disease? 🦠",
+    "disease": "🦠 What is this disease?",
     "healthy": "What does healthy mean?",
-    "disease_sympotoms": "Symptoms appearing on your plant 🔍",
+    "disease_sympotoms": "🔍 Symptoms appearing on your plant",
     "healthy_sings": "Signs of your plant's health",
-    "disease_treat": "How to treat it 💡",
+    "disease_treat": "💡 How to treat it",
     "healthy_care": "How to care it",
-    "prevention": "Prevention methods for the future 🛡️",
-    "quick_note": "Quick Note 📌",
+    "prevention": "🛡️ Prevention methods for the future",
+    "quick_note": "📌 Quick Note",
     "": ""
   },
   "errors": {
