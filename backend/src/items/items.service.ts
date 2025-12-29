@@ -400,15 +400,6 @@ ORDER BY si.id DESC;
     }));
   }
 
-
-
-
-
-
-  
-
-
-  
   async identifyPlant(file: Express.Multer.File): Promise<any> {
     if (!file) throw new BadRequestException('الصورة مطلوبة');
 
