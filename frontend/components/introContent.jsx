@@ -43,7 +43,14 @@ const IntroContent = ({
       ]}
     >
       <View style={[styles.header]}>
-        <Text style={[styles.title, { fontSize: titleSize, color: theme.headerTextColor }]}>{title}</Text>
+        <Text
+          style={[
+            styles.title,
+            { fontSize: titleSize, color: theme.headerTextColor },
+          ]}
+        >
+          {title}
+        </Text>
       </View>
 
       <View
@@ -56,32 +63,39 @@ const IntroContent = ({
           <View
             style={[
               styles.circle,
-              { backgroundColor: theme.cricleBackgroundColor, borderColor: theme.bordercricleColor },
+              {
+                backgroundColor: theme.cricleBackgroundColor,
+                borderColor: theme.bordercricleColor,
+              },
             ]}
           >
-            <Image source={images[img]} style={styles.image} />
+            <Image
+              source={images[img]}
+              style={[styles.image, { tintColor: theme.introImageColor }]}
+            />
           </View>
         )}
 
-        {secondTitle && <Text style={[styles.secondTitle, {color: theme.headerTextColor}]}>{secondTitle}</Text>}
+        {secondTitle && (
+          <Text style={[styles.secondTitle, { color: theme.headerTextColor }]}>
+            {secondTitle}
+          </Text>
+        )}
 
         <Spacer height={20} />
 
         <Text
-  style={[
-    styles.description,
-    {
-      color: theme.textColor,
-      fontSize: textSize,
-      textAlign: isTextLeft
-        ? (isAppRTL ? 'right' : 'left') 
-        : 'center', 
-    },
-  ]}
->
-  {about}
-</Text>
-
+          style={[
+            styles.description,
+            {
+              color: theme.textColor,
+              fontSize: textSize,
+              textAlign: isTextLeft ? (isAppRTL ? "right" : "left") : "center",
+            },
+          ]}
+        >
+          {about}
+        </Text>
       </View>
     </SafeAreaView>
   );
@@ -134,6 +148,6 @@ const styles = StyleSheet.create({
     borderRadius: (width * 0.5) / 2,
     justifyContent: "center",
     alignItems: "center",
-    borderWidth: 4
+    borderWidth: 4,
   },
 });

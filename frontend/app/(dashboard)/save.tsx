@@ -1,9 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import {
   View,
-  Text,
-  Image,
-  TouchableOpacity,
   StyleSheet,
   Dimensions,
 } from "react-native";
@@ -20,8 +17,8 @@ const SAVEITEMS_KEY = "saveItems_cache";
 import { getAllSaveItems } from "../../services/items/itemsService";
 import ErrorModal from "../../components/errorModal";
 import { ThemeContext } from "../../services/theme/theme";
-import Spacer from "../../components/Spacer";
 import { ToastMessages } from "../../services/ToastService";
+import Error from "../../components/502";
 
 export default function ProductList() {
   const [items, setItems] = useState([]);
@@ -81,10 +78,6 @@ export default function ProductList() {
     getData();
   }, [token, refreshToken, user?.id]);
 
-  const handleBack = () => {
-    router.replace("/main");
-  };
-
   const handleLogout = async () => {
     setModelShow(false);
     setLoading(true);
@@ -101,67 +94,7 @@ export default function ProductList() {
       style={[styles.safeArea, { backgroundColor: theme.backgroundColor }]}
     >
       {error ? (
-        <>
-          <TouchableOpacity
-            onPress={handleBack}
-            style={{ alignSelf: "flex-start" }}
-          >
-            <Text style={[styles.back]}>
-              <Image source={require("../../assets/items/arrow_en.png")} />
-              {translation("g.home")}
-            </Text>
-          </TouchableOpacity>
-
-          <View
-            style={[
-              styles.line,
-              { backgroundColor: theme.lineBackgroundColor },
-            ]}
-          />
-          <View
-            style={{
-              flex: 1,
-              // justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            {colorScheme === "dark" ? (
-              <Image
-                source={require("../../assets/items/error/502_dark.png")}
-              />
-            ) : (
-              <Image source={require("../../assets/items/error/502.png")} />
-            )}
-            <View
-              style={{
-                justifyContent: "center",
-                alignItems: "center",
-                top: -height * 0.05,
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: width * 0.1,
-                  fontFamily: Colors.primaryFontBold,
-                  color: Colors.primaryColor,
-                }}
-              >
-                {translation("g.oops")}
-              </Text>
-              <Spacer height={25} />
-              <Text
-                style={{
-                  fontSize: width * 0.05,
-                  fontFamily: Colors.primaryFontBold,
-                  color: Colors.primaryColor,
-                  textAlign: "center",
-                }}
-              >
-                {translation("g.502")}
-              </Text>
-            </View>
-          </View>
-        </>
+        <Error />
       ) : (
         <View style={{ flex: 1 }}>
           <Items
@@ -191,16 +124,6 @@ export default function ProductList() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-  },
-  back: {
-    color: Colors.primaryColor,
-    fontFamily: Colors.primaryFontBold,
-    fontSize: 20,
-    marginBottom: 10,
-  },
-  line: {
-    width: width,
-    height: 3,
   },
   container: {
     width: "100%",

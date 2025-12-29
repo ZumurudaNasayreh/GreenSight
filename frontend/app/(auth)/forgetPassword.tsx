@@ -27,7 +27,6 @@ import { BlurView } from "expo-blur";
 import { ToastMessages } from "../../services/ToastService";
 import Loading from "../../components/loading";
 import { ThemeContext } from "../../services/theme/theme";
-
 const { width, height } = Dimensions.get("window");
 const CELL_COUNT = 6;
 let passwordToken = "";
@@ -55,7 +54,6 @@ function forgetPassword() {
   const [isValid, setIsValid] = useState(true);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
-
   const [isComplete, setIsComplete] = useState(false);
 
   const borderAnims = useRef(
@@ -86,15 +84,6 @@ function forgetPassword() {
       borderAnims.forEach((anim) => anim.setValue(0));
     }
   }, [value, isValid]);
-
-  useEffect(() => {
-    let current = 0;
-    const interval = setInterval(() => {
-      current += 0.1;
-      setProgress(current);
-      if (current >= 1) clearInterval(interval);
-    }, 500);
-  }, [progress]);
 
   const resetCodeField = () => {
     setTimeout(() => {
@@ -184,14 +173,14 @@ function forgetPassword() {
         <TouchableOpacity
           onPress={handleBack}
           style={{
-            // flexDirection: isRTL ? "row-reverse" : "row",
             alignSelf: "flex-start",
           }}
         >
-          <Text style={[styles.back]}>
+          <Text style={[styles.back, { color: theme.primaryColor }]}>
             {situation != "passwordSituation" && (
               <Image
                 source={require("../../assets/auth/forgetPassword/arrow_en.png")}
+                style={{ tintColor: theme.primaryColor }}
               />
             )}
             {situation == "emailSituation" &&
@@ -209,6 +198,7 @@ function forgetPassword() {
               textAlign: "center",
               justifyContent: "center",
               width: width,
+              color: theme.primaryColor,
             },
           ]}
         >
@@ -248,6 +238,7 @@ function forgetPassword() {
                   {
                     backgroundColor: theme.inputBackgroundColor,
                     color: theme.inputTextColor,
+                    borderColor: theme.outlineColor,
                   },
                 ]}
                 placeholder={isEmailFocused ? "" : translation("g.email")}
@@ -257,7 +248,6 @@ function forgetPassword() {
                 keyboardType="email-address"
                 onFocus={() => setIsEmailFocused(true)}
                 onBlur={() => setIsEmailFocused(false)}
-                // textAlign={isRTL ? "right" : "left"}
               />
               <Image
                 source={require("../../assets/auth/email.png")}
@@ -281,9 +271,8 @@ function forgetPassword() {
                 onPress={handleSendEmail}
                 style={{ width: "100%", alignItems: "center" }}
               >
-                <Text style={styles.btnText}>
-                  {/* {loading && } */}
-                  {!loading && translation("forgetPassword.send")}
+                <Text style={[styles.btnText, { color: theme.btnTextColor }]}>
+                  {translation("forgetPassword.send")}
                 </Text>
               </TouchableOpacity>
             </LinearGradient>
@@ -427,6 +416,7 @@ function forgetPassword() {
                   {
                     backgroundColor: theme.inputBackgroundColor,
                     color: theme.inputTextColor,
+                    borderColor: theme.outlineColor,
                   },
                 ]}
                 placeholder={
@@ -438,7 +428,6 @@ function forgetPassword() {
                 onChangeText={setPassword}
                 onFocus={() => setIsPasswordFocused(true)}
                 onBlur={() => setIsPasswordFocused(false)}
-                // textAlign={isRTL ? "right" : "left"}
               />
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
@@ -458,6 +447,7 @@ function forgetPassword() {
                   {
                     backgroundColor: theme.inputBackgroundColor,
                     color: theme.inputTextColor,
+                    borderColor: theme.outlineColor,
                   },
                 ]}
                 placeholder={translation("g.confirm_new_password")}
@@ -467,7 +457,6 @@ function forgetPassword() {
                 onChangeText={setConfirmPassword}
                 onFocus={() => setIsConfirmPasswordFocused(true)}
                 onBlur={() => setIsConfirmPasswordFocused(false)}
-                // textAlign={isRTL ? "right" : "left"}
               />
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
@@ -491,7 +480,7 @@ function forgetPassword() {
                 onPress={handleSendNewPassword}
                 style={{ width: "100%", alignItems: "center" }}
               >
-                <Text style={styles.btnText}>
+                <Text style={[styles.btnText, { color: theme.btnTextColor }]}>
                   {translation("forgetPassword.send")}
                 </Text>
               </TouchableOpacity>
@@ -583,6 +572,7 @@ const styles = StyleSheet.create({
     fontSize: width * 0.045,
     fontWeight: "600",
     width: width * 0.8,
+    borderWidth: 2,
   },
   icon: {
     position: "absolute",
@@ -590,11 +580,6 @@ const styles = StyleSheet.create({
     top: "40%",
     width: width * 0.05,
     height: width * 0.05,
-  },
-  forgetPassword: {
-    color: Colors.primaryColor,
-    fontWeight: "600",
-    marginBottom: height * 0.03,
   },
   button: {
     width: "60%",
@@ -623,51 +608,25 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: Colors.primaryColor,
   },
-  orText: {
-    marginHorizontal: 10,
-    color: Colors.primaryColor,
-    fontWeight: "600",
-  },
-  socialContainer: {
-    alignItems: "center",
-  },
-  registerText: {
-    color: Colors.primaryColor,
-    textAlign: "center",
-    marginTop: height * 0.02,
-  },
-  registerLink: {
-    fontWeight: "bold",
-  },
-  boxShadow: {
-    shadowColor: "#000",
-    shadowOffset: { width: 1.25, height: 1 },
-    shadowOpacity: 0.25,
-    elevation: 4,
-  },
   back: {
     color: Colors.primaryColor,
     fontFamily: Colors.primaryFontBold,
     fontSize: 20,
     marginBottom: 10,
   },
-
   container: {
     marginTop: 40,
     alignItems: "center",
   },
-
   codeFieldRoot: {
     width: 350,
     justifyContent: "space-between",
   },
-
   cellText: {
     fontSize: 24,
     color: "#2a9d55",
     textAlign: "center",
   },
-
   focusCell: {
     borderColor: "#0c7c3c",
   },

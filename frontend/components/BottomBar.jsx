@@ -1,12 +1,5 @@
 import React, { useContext, useEffect, useRef } from "react";
-import {
-  View,
-  StyleSheet,
-  Pressable,
-  Animated,
-  Image,
-  useColorScheme,
-} from "react-native";
+import { View, StyleSheet, Pressable, Animated } from "react-native";
 import { usePathname, useRouter } from "expo-router";
 import { Colors } from "../constants/Colors";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -70,16 +63,31 @@ const BottomBar = () => {
         styles.container,
         {
           paddingBottom: insets.bottom,
-          borderTopColor: "transparent",
+          borderTopColor: theme.bottomBorderTopColor,
+          backgroundColor: theme.bottomBackgroundColor,
         },
       ]}
     >
       <Pressable onPress={handleHomePress} style={styles.iconContainer}>
-        {pathname === "/main" && <View style={styles.activeCircle} />}
+        {pathname === "/main" && (
+          <View style={styles.circleWrapper}>
+            <View
+              style={[
+                styles.activeCircle,
+                {
+                  backgroundColor: theme.bottomBackgroundColor,
+                  borderTopColor: theme.bottomBorderTopColor,
+                  borderRightColor: theme.bottomBorderTopColor,
+                  borderWidth: 1,
+                },
+              ]}
+            />
+          </View>
+        )}
         <Animated.Image
           source={require("../assets/home/homeIcon.png")}
           style={[
-            styles.icon,
+
             {
               width: 36,
               height: 34,
@@ -91,11 +99,24 @@ const BottomBar = () => {
       </Pressable>
 
       <Pressable onPress={handleScanPress} style={styles.iconContainer}>
-        {pathname === "/scan" && <View style={styles.activeCircle} />}
+        {pathname === "/scan" && (
+          <View style={styles.circleWrapper}>
+            <View
+              style={[
+                styles.activeCircle,
+                {
+                  backgroundColor: theme.bottomBackgroundColor,
+                  borderTopColor: theme.bottomBorderTopColor,
+                  borderRightColor: theme.bottomBorderTopColor,
+                  borderWidth: 1,
+                },
+              ]}
+            />
+          </View>
+        )}
         <Animated.Image
           source={require("../assets/home/scanIcon.png")}
           style={[
-            styles.icon,
             {
               width: 31,
               height: 31,
@@ -108,11 +129,24 @@ const BottomBar = () => {
 
       {user?.isAdmin && (
         <Pressable onPress={handleDeletePress} style={styles.iconContainer}>
-          {pathname === "/delete" && <View style={styles.activeCircle} />}
+          {pathname === "/delete" && (
+            <View style={styles.circleWrapper}>
+              <View
+                style={[
+                  styles.activeCircle,
+                  {
+                    backgroundColor: theme.bottomBackgroundColor,
+                    borderTopColor: theme.bottomBorderTopColor,
+                    borderRightColor: theme.bottomBorderTopColor,
+                    borderWidth: 1,
+                  },
+                ]}
+              />
+            </View>
+          )}
           <Animated.Image
             source={require("../assets/home/deleteIcon.png")}
             style={[
-              styles.icon,
               {
                 width: 36,
                 height: 34,
@@ -126,11 +160,24 @@ const BottomBar = () => {
 
       {user?.isAdmin && (
         <Pressable onPress={handleAddPress} style={styles.iconContainer}>
-          {pathname === "/add" && <View style={styles.activeCircle} />}
+          {pathname === "/add" && (
+            <View style={styles.circleWrapper}>
+              <View
+                style={[
+                  styles.activeCircle,
+                  {
+                    backgroundColor: theme.bottomBackgroundColor,
+                    borderTopColor: theme.bottomBorderTopColor,
+                    borderRightColor: theme.bottomBorderTopColor,
+                    borderWidth: 1,
+                  },
+                ]}
+              />
+            </View>
+          )}
           <Animated.Image
             source={require("../assets/home/addIcon.png")}
             style={[
-              styles.icon,
               {
                 width: 31,
                 height: 31,
@@ -143,11 +190,24 @@ const BottomBar = () => {
       )}
 
       <Pressable onPress={handleSavePress} style={styles.iconContainer}>
-        {pathname === "/save" && <View style={styles.activeCircle} />}
+        {pathname === "/save" && (
+          <View style={styles.circleWrapper}>
+            <View
+              style={[
+                styles.activeCircle,
+                {
+                  backgroundColor: theme.bottomBackgroundColor,
+                  borderTopColor: theme.bottomBorderTopColor,
+                  borderRightColor: theme.bottomBorderTopColor,
+                  borderWidth: 1,
+                },
+              ]}
+            />
+          </View>
+        )}
         <Animated.Image
           source={require("../assets/home/saveIcon.png")}
           style={[
-            styles.icon,
             {
               width: 28,
               height: 33,
@@ -159,11 +219,24 @@ const BottomBar = () => {
       </Pressable>
 
       <Pressable onPress={handleProfilePress} style={styles.iconContainer}>
-        {pathname === "/profile" && <View style={styles.activeCircle} />}
+        {pathname === "/profile" && (
+          <View style={styles.circleWrapper}>
+            <View
+              style={[
+                styles.activeCircle,
+                {
+                  backgroundColor: theme.bottomBackgroundColor,
+                  borderTopColor: theme.bottomBorderTopColor,
+                  borderRightColor: theme.bottomBorderTopColor,
+                  borderWidth: 1,
+                },
+              ]}
+            />
+          </View>
+        )}
         <Animated.Image
           source={require("../assets/home/profileIcon.png")}
           style={[
-            styles.icon,
             {
               width: 28,
               height: 33,
@@ -198,17 +271,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  icon: {
-    resizeMode: "contain",
-  },
-  activeCircle: {
+  circleWrapper: {
     position: "absolute",
     width: 100,
+    height: 50,
+    top: -71.5,
+  },
+  activeCircle: {
+    width: 100,
     height: 100,
-    backgroundColor: Colors.primaryColor,
     borderRadius: 50,
-    bottom: 0,
-    zIndex: -1,
+    borderWidth: 1,
+    transform: [{ rotate: "-45deg" }],
+    borderColor: "transparent",
   },
 });
 

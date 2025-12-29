@@ -96,7 +96,7 @@ const Items = ({
       ? await unDeletItem(token, refreshToken, ids, itemType)
       : await deletItems(token, refreshToken, ids, itemType);
 
-    if (data) {
+    if (data.success) {
       isDeletedItem
         ? ToastMessages.success(translation("items.un_deleted_successfully"))
         : ToastMessages.success(translation("items.deleted_successfully"));
@@ -137,7 +137,7 @@ const Items = ({
 
   if (selectedCategory) {
     if (selectedItem) {
-      const subItem = items.find((item) => item.name === selectedItem);
+      const subItem = items.find((item) => item.id === selectedItem);
 
       if (!subItem) {
         setSelectedItem(null);
@@ -162,12 +162,12 @@ const Items = ({
                 alignItems: "center",
               }}
             >
-              <Text style={[styles.back]}>
+              <Text style={[styles.back, { color: theme.primaryColor }]}>
                 <Image
                   source={require("../assets/items/arrow_en.png")}
-                  style={styles.image}
+                  style={{ tintColor: theme.primaryColor }}
                 />
-                {selectedItem}
+                {subItem.name}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -175,14 +175,25 @@ const Items = ({
                 setShowSaveModal(true);
               }}
             >
-              <View style={{ width: 30, height: "90%", right: width * 0.02 }}>
+              <View
+                style={{
+                  width: 30,
+                  height: "100%",
+                  right: width * 0.02,
+                  bottom: -3,
+                }}
+              >
                 <Image
                   source={
                     subItem.is_saved
                       ? require("../assets/items/saveIcon.png")
                       : require("../assets/items/unSaveIcon.png")
                   }
-                  style={{ width: "100%", height: "100%" }}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    tintColor: theme.primaryColor,
+                  }}
                   resizeMode="contain"
                 />
               </View>
@@ -197,7 +208,7 @@ const Items = ({
           <ScrollView
             contentContainerStyle={{ paddingBottom: 100 }}
             showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
+            keyboardShouldPersistTaps="always"
             style={{
               flex: 1,
               backgroundColor: theme.backgroundColor,
@@ -218,7 +229,12 @@ const Items = ({
               <View
                 style={[styles.detailsNameContainer, { width: width * 0.6 }]}
               >
-                <Text style={[styles.detailsName, { fontSize: width * 0.08 }]}>
+                <Text
+                  style={[
+                    styles.detailsName,
+                    { fontSize: width * 0.06, color: theme.primaryColor },
+                  ]}
+                >
                   {subItem.name}
                 </Text>
               </View>
@@ -241,13 +257,20 @@ const Items = ({
                 paddingBottom: insets.bottom + 30,
               }}
             >
-              <Text style={[styles.overViewName, { fontSize: width * 0.08 }]}>
+              <Text
+                style={[
+                  styles.overViewName,
+                  { fontSize: width * 0.08, color: theme.primaryColor },
+                ]}
+              >
                 {subItem.name} {translation("items.overview")}:
               </Text>
 
-              {subItem.type == "plants" && (
+              {subItem.type == "plant" && (
                 <View style={{ marginBottom: height * 0.01 }}>
-                  <Text style={styles.detailsLabel}>
+                  <Text
+                    style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                  >
                     {translation("items.age")}
                   </Text>
                   <LinearGradient
@@ -271,7 +294,9 @@ const Items = ({
                 </View>
               )}
               <View style={{ marginBottom: height * 0.01 }}>
-                <Text style={styles.detailsLabel}>
+                <Text
+                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                >
                   {subItem.type === "fertilizer"
                     ? translation("items.chemical_formula")
                     : translation("items.climate")}
@@ -298,7 +323,9 @@ const Items = ({
                 </LinearGradient>
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
-                <Text style={styles.detailsLabel}>
+                <Text
+                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                >
                   {subItem.type === "fertilizer"
                     ? translation("items.common_form")
                     : translation("items.substrate")}
@@ -325,7 +352,9 @@ const Items = ({
                 </LinearGradient>
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
-                <Text style={styles.detailsLabel}>
+                <Text
+                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                >
                   {subItem.type === "fertilizer"
                     ? translation("items.approximate_proportions")
                     : translation("items.temperatures")}
@@ -354,7 +383,12 @@ const Items = ({
               <View style={{ marginBottom: height * 0.01 }}>
                 {subItem.type === "fertilizer" && (
                   <>
-                    <Text style={styles.detailsLabel}>
+                    <Text
+                      style={[
+                        styles.detailsLabel,
+                        { color: theme.primaryColor },
+                      ]}
+                    >
                       {translation("items.symptoms")}
                     </Text>
 
@@ -382,7 +416,12 @@ const Items = ({
               <View style={{ marginBottom: height * 0.01 }}>
                 {subItem.type === "fertilizer" && subItem.solubility ? (
                   <>
-                    <Text style={styles.detailsLabel}>
+                    <Text
+                      style={[
+                        styles.detailsLabel,
+                        { color: theme.primaryColor },
+                      ]}
+                    >
                       {translation("items.solubility")}
                     </Text>
 
@@ -407,7 +446,12 @@ const Items = ({
                   </>
                 ) : subItem.type !== "fertilizer" ? (
                   <>
-                    <Text style={styles.detailsLabel}>
+                    <Text
+                      style={[
+                        styles.detailsLabel,
+                        { color: theme.primaryColor },
+                      ]}
+                    >
                       {translation("items.production_time")}
                     </Text>
 
@@ -433,7 +477,9 @@ const Items = ({
                 ) : null}
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
-                <Text style={styles.detailsLabel}>
+                <Text
+                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                >
                   {subItem.type === "fertilizer"
                     ? translation("items.indications")
                     : translation("items.humidity")}
@@ -460,7 +506,9 @@ const Items = ({
                 </LinearGradient>
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
-                <Text style={styles.detailsLabel}>
+                <Text
+                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                >
                   {subItem.type === "fertilizer"
                     ? translation("items.application")
                     : translation("items.profit")}
@@ -523,10 +571,10 @@ const Items = ({
           }}
         >
           <TouchableOpacity onPress={handleBack}>
-            <Text style={[styles.back]}>
+            <Text style={[styles.back, { color: theme.primaryColor }]}>
               <Image
                 source={require("../assets/items/arrow_en.png")}
-                style={styles.image}
+                style={{ tintColor: theme.primaryColor }}
               />
               {isSaveItem
                 ? translation("items.save")
@@ -566,11 +614,13 @@ const Items = ({
           style={[styles.line, { backgroundColor: theme.lineBackgroundColor }]}
         ></View>
 
-        <Text style={[styles.header]}>{selectedCategory}</Text>
+        <Text style={[styles.header, { color: theme.primaryColor }]}>
+          {selectedCategory}
+        </Text>
         <ScrollView
           contentContainerStyle={{ paddingBottom: 100 }}
           showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
+          keyboardShouldPersistTaps="always"
           style={{
             flex: 1,
             backgroundColor: theme.backgroundColor,
@@ -648,11 +698,19 @@ const Items = ({
 
                   <View style={styles.overlay}>
                     <Image
-                      source={require("../assets/items/wave_1.png")}
+                      source={
+                        colorScheme == "light"
+                          ? require("../assets/items/wave_1.png")
+                          : require("../assets/items/wave_1_dark.png")
+                      }
                       style={styles.wave1}
                     />
                     <Image
-                      source={require("../assets/items/wave_2.png")}
+                      source={
+                        colorScheme == "light"
+                          ? require("../assets/items/wave_2.png")
+                          : require("../assets/items/wave_2_dark.png")
+                      }
                       style={styles.wave2}
                     />
                     <Text style={[styles.title, { color: theme.nameText }]}>
@@ -661,7 +719,7 @@ const Items = ({
 
                     <TouchableOpacity
                       style={styles.button}
-                      onPress={() => setSelectedItem(item.name)}
+                      onPress={() => setSelectedItem(item.id)}
                     >
                       <Text
                         style={[styles.detailsText, { color: theme.nameText }]}
@@ -708,19 +766,24 @@ const Items = ({
           alignItems: "center",
         }}
       >
-        <Text style={[styles.back]}>
-          <Image source={require("../assets/items/arrow_en.png")} />
+        <Text style={[styles.back, { color: theme.primaryColor }]}>
+          <Image
+            source={require("../assets/items/arrow_en.png")}
+            style={{ tintColor: theme.primaryColor }}
+          />
           {translation("g.home")}
         </Text>
       </TouchableOpacity>
       <View
         style={[styles.line, { backgroundColor: theme.lineBackgroundColor }]}
       ></View>
-      <Text style={[styles.header]}>{title}</Text>
+      <Text style={[styles.header, { color: theme.primaryColor }]}>
+        {title}
+      </Text>
       <ScrollView
         contentContainerStyle={{ paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
+        keyboardShouldPersistTaps="always"
         style={{
           flex: 1,
           backgroundColor: theme.backgroundColor,
@@ -736,11 +799,19 @@ const Items = ({
               <Image source={images[item.img]} style={styles.mainImage} />
               <View style={styles.overlay}>
                 <Image
-                  source={require("../assets/items/wave_1.png")}
+                  source={
+                    colorScheme == "light"
+                      ? require("../assets/items/wave_1.png")
+                      : require("../assets/items/wave_1_dark.png")
+                  }
                   style={styles.wave1}
                 />
                 <Image
-                  source={require("../assets/items/wave_2.png")}
+                  source={
+                    colorScheme == "light"
+                      ? require("../assets/items/wave_2.png")
+                      : require("../assets/items/wave_2_dark.png")
+                  }
                   style={styles.wave2}
                 />
                 <Text style={[styles.title, { color: theme.nameText }]}>
@@ -777,7 +848,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   back: {
-    color: Colors.primaryColor,
     fontFamily: Colors.primaryFontBold,
     fontSize: 20,
     marginBottom: 10,
@@ -786,7 +856,6 @@ const styles = StyleSheet.create({
     fontSize: 38,
     textAlign: "center",
     fontFamily: Colors.primaryFontBold,
-    color: Colors.primaryColor,
     marginBottom: width * 0.05,
   },
   line: {
@@ -798,6 +867,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     flexDirection: "row",
     flexWrap: "wrap",
+    width: width,
     gap: width * 0.05,
   },
   dataContainer: {
@@ -805,8 +875,8 @@ const styles = StyleSheet.create({
     marginBottom: height * 0.1,
   },
   mainImage: {
-    width: width * 0.4,
-    height: width * 0.45,
+    width: width * 0.45,
+    height: width * 0.5,
     borderRadius: 10,
   },
   overlay: {
@@ -829,7 +899,7 @@ const styles = StyleSheet.create({
     fontFamily: Colors.primaryFontBold,
     textAlign: "center",
     top: 30,
-    fontSize: width * 0.35 * 0.1,
+    fontSize: width * 0.03,
     width: "100%",
   },
   button: {
@@ -858,7 +928,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   detailsName: {
-    color: Colors.primaryColor,
     fontFamily: Colors.primaryFontBold,
     textAlign: "center",
     width: "100%",
@@ -869,12 +938,10 @@ const styles = StyleSheet.create({
     borderRadius: 30,
   },
   overViewName: {
-    color: Colors.primaryColor,
     fontFamily: Colors.primaryFontBold,
     paddingBottom: height * 0.02,
   },
   detailsLabel: {
-    color: Colors.primaryColor,
     fontSize: width * 0.04,
     fontFamily: Colors.primaryFontBold,
     marginBottom: height * 0.01,
@@ -956,22 +1023,9 @@ const styles = StyleSheet.create({
     left: -45,
     opacity: 0.8,
   },
-  saveIcon: {
-    // width: 30,
-    // height: 30,
-    // left: width * 0.05,
-    // tintColor: Colors.primaryColor,
-    // opacity: 0.5,
-  },
   saveIconImage: {
-    // width: 25,
     height: 50,
-    // tintColor: "black",
-    // transform: [{ rotate: "45deg" }],
-    // top: "70%",
     right: width * 0.05,
-    // position: "absolute",
-    // backgroundColor: "red",
     backgroundColor: "black",
   },
 });

@@ -5,17 +5,14 @@ import {
   Text,
   StyleSheet,
   Image,
-  useColorScheme,
   Dimensions,
   ScrollView,
   TouchableOpacity,
-  ActivityIndicator,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { UserContext } from "../../services/auth/auth";
 import { useTranslation } from "react-i18next";
 import { translation } from "../../services/translateService";
-// import Text from "../../components/Text";
 import { LinearGradient } from "expo-linear-gradient";
 import { Colors } from "../../constants/Colors";
 import {
@@ -44,24 +41,24 @@ export default function RegisterScreen() {
   const [isEmailFocused, setIsEmailFocused] = useState(false);
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   const [isPasswordAgainFocused, setIsPasswordAgainFocused] = useState(false);
-    const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = () => router.replace("/login");
-  const handleRegister =  async () => {
+  const handleRegister = async () => {
     if (userCtx && email && password && passwordAgain && userName) {
       if (password != passwordAgain) {
         ToastMessages.error(translation("register.password_not_match"));
         return;
       }
       setLoading(true);
-      const data =  await userCtx.register(email, password, userName);
-      if(!data) {
+      const data = await userCtx.register(email, password, userName);
+      if (!data) {
         setLoading(false);
         return;
       }
       setLoading(false);
       router.replace("/(dashboard)/main");
-    }else {
+    } else {
       ToastMessages.info(translation("register.missing_data"));
     }
   };
@@ -83,7 +80,7 @@ export default function RegisterScreen() {
             style={[
               styles.welcome,
               {
-                color: Colors.primaryColor,
+                color: theme.primaryColor,
                 marginTop: height * 0.01,
               },
             ]}
@@ -94,24 +91,23 @@ export default function RegisterScreen() {
           <Text
             style={[
               styles.subtitle,
-              { color: Colors.primaryColor, marginTop: height * 0.005 },
+              { color: theme.primaryColor, marginTop: height * 0.005 },
             ]}
           >
-            {translation("register.register-form")}
+            {translation("register.register_form")}
           </Text>
 
-          <View
-            style={[styles.inputContainer, { marginTop: height * 0.005 }]}
-          >
+          <View style={[styles.inputContainer, { marginTop: height * 0.005 }]}>
             <TextInput
               style={[
                 styles.input,
                 {
                   backgroundColor: theme.inputBackgroundColor,
                   color: theme.inputTextColor,
+                  borderColor: theme.outlineColor,
                 },
               ]}
-              placeholder={isUserNameFocused ? "" : translation("g.user-Name")}
+              placeholder={isUserNameFocused ? "" : translation("g.user_name")}
               placeholderTextColor={theme.inputTextColor}
               value={userName}
               onChangeText={setUserName}
@@ -128,15 +124,14 @@ export default function RegisterScreen() {
             />
           </View>
 
-          <View
-            style={[styles.inputContainer, { marginTop: height * 0.005 }]}
-          >
+          <View style={[styles.inputContainer, { marginTop: height * 0.005 }]}>
             <TextInput
               style={[
                 styles.input,
                 {
                   backgroundColor: theme.inputBackgroundColor,
                   color: theme.inputTextColor,
+                  borderColor: theme.outlineColor,
                 },
               ]}
               placeholder={isEmailFocused ? "" : translation("g.email")}
@@ -157,15 +152,14 @@ export default function RegisterScreen() {
             />
           </View>
 
-          <View
-            style={[styles.inputContainer, { marginTop: height * 0.005 }]}
-          >
+          <View style={[styles.inputContainer, { marginTop: height * 0.005 }]}>
             <TextInput
               style={[
                 styles.input,
                 {
                   backgroundColor: theme.inputBackgroundColor,
                   color: theme.inputTextColor,
+                  borderColor: theme.outlineColor,
                 },
               ]}
               placeholder={isPasswordFocused ? "" : translation("g.password")}
@@ -186,18 +180,17 @@ export default function RegisterScreen() {
             />
           </View>
 
-          <View
-            style={[styles.inputContainer, { marginTop: height * 0.005 }]}
-          >
+          <View style={[styles.inputContainer, { marginTop: height * 0.005 }]}>
             <TextInput
               style={[
                 styles.input,
                 {
                   backgroundColor: theme.inputBackgroundColor,
                   color: theme.inputTextColor,
+                  borderColor: theme.outlineColor,
                 },
               ]}
-              placeholder={translation("g.password-again")}
+              placeholder={translation("g.password_again")}
               placeholderTextColor={theme.inputTextColor}
               secureTextEntry
               value={passwordAgain}
@@ -235,31 +228,41 @@ export default function RegisterScreen() {
           </LinearGradient>
 
           <View style={styles.orContainer}>
-            <View style={styles.line} />
-            <Text style={styles.orText}>{translation("g.continue")}</Text>
-            <View style={styles.line} />
+            <View
+              style={[styles.line, { backgroundColor: theme.primaryColor }]}
+            />
+            <Text style={[styles.orText, { color: theme.primaryColor }]}>
+              {translation("g.continue")}
+            </Text>
+            <View
+              style={[styles.line, { backgroundColor: theme.primaryColor }]}
+            />
           </View>
 
-          <View
-            style={[styles.socialContainer, { marginTop: height * 0.005 }]}
-          >
-            <Image source={require("../../assets/auth/Frame_9.png")} />
+          <View style={[styles.socialContainer, { marginTop: height * 0.005 }]}>
+            <Image
+              source={
+                colorScheme == "light"
+                  ? require("../../assets/auth/Frame_9.png")
+                  : require("../../assets/auth/Frame_9_dark.png")
+              }
+            />
           </View>
 
           <View style={{ marginTop: height * 0.005 }}>
             <Text
               style={{
                 textAlign: "center",
-                color: Colors.primaryColor,
+                color: theme.primaryColor,
                 fontWeight: 500,
               }}
             >
-              {translation("register.have-account")}
+              {translation("register.have_account")}
               <Text
                 onPress={handleLogin}
                 style={{ fontWeight: "bold", marginBottom: insets.bottom }}
               >
-                {translation("register.login-here")}
+                {translation("register.login_here")}
               </Text>
             </Text>
           </View>
@@ -287,12 +290,10 @@ const styles = StyleSheet.create({
   welcome: {
     fontFamily: Colors.primaryFontBold,
     fontSize: width * 0.16,
-    color: Colors.primaryColor,
     textAlign: "center",
   },
   subtitle: {
     fontSize: width * 0.045,
-    color: Colors.primaryColor,
     textAlign: "center",
     marginBottom: height * 0.04,
   },
@@ -305,8 +306,8 @@ const styles = StyleSheet.create({
     paddingVertical: height * 0.018,
     paddingHorizontal: width * 0.12,
     fontSize: width * 0.045,
-    color: Colors.primaryColor,
     fontWeight: "600",
+    borderWidth: 2,
   },
   icon: {
     position: "absolute",
@@ -316,7 +317,6 @@ const styles = StyleSheet.create({
     height: width * 0.05,
   },
   forgetPassword: {
-    color: Colors.primaryColor,
     fontWeight: "600",
     marginBottom: height * 0.03,
   },
@@ -346,131 +346,19 @@ const styles = StyleSheet.create({
   line: {
     flex: 1,
     height: 1,
-    backgroundColor: Colors.primaryColor,
   },
   orText: {
     marginHorizontal: 10,
-    color: Colors.primaryColor,
     fontWeight: "600",
   },
   socialContainer: {
     alignItems: "center",
   },
   registerText: {
-    color: Colors.primaryColor,
     textAlign: "center",
     marginTop: height * 0.02,
   },
   registerLink: {
     fontWeight: "bold",
   },
-  boxShadow: {
-    shadowColor: "#000",
-    shadowOffset: { width: 1.25, height: 1 },
-    shadowOpacity: 0.25,
-    elevation: 4,
-  },
 });
-
-// const styles = StyleSheet.create({
-//   safeArea: {
-//     flex: 1,
-//   },
-//   scrollContainer: {
-//     flexGrow: 1,
-//     alignItems: 'center',
-//     paddingHorizontal: 20,
-//     minHeight: height - 60,
-//   },
-//     container: {
-//     flex: 1,
-//     alignItems: 'center',
-//     justifyContent: 'space-between',
-//     paddingHorizontal: width * 0.08,
-//     paddingVertical: height * 0.05,
-//     minHeight: height - 60,
-//   },
-//   title: {
-//     fontSize: 60,
-//     fontFamily: Colors.primaryFontBold,
-//     textAlign: 'center',
-//   },
-//   subtitle: {
-//     fontSize: 18,
-//     textAlign: 'center',
-//     fontWeight: '600',
-//   },
-//   inputContainer: {
-//     width: '100%',
-//     position: 'relative',
-//     justifyContent: 'center',
-//   },
-//   input: {
-//     borderRadius: 50,
-//     paddingVertical: height * 0.018,
-//     paddingHorizontal: width * 0.12,
-//     fontSize: width * 0.045,
-//     color: Colors.primaryColor,
-//     fontWeight: '600',
-//   },
-//   icon: {
-//     position: 'absolute',
-//     left: 20,
-//     width: 19,
-//   },
-//   btn: {
-//     color: 'white',
-//     textAlign: 'center',
-//     paddingVertical: 12,
-//     fontSize: 20,
-//     borderRadius: 12,
-//     fontWeight: 'bold',
-//   },
-//   button: {
-//     width: '60%',
-//     borderRadius: 16,
-//     paddingVertical: height * 0.02,
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//     shadowColor: '#000',
-//     shadowOffset: { width: 1, height: 2 },
-//     shadowOpacity: 0.25,
-//     elevation: 4,
-//   },
-//   dividerContainer: {
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//   },
-//   dividerText: {
-//     marginHorizontal: 10,
-//     color: Colors.primaryColor,
-//     fontWeight: 'bold',
-//   },
-//   socialContainer: {
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//   },
-//     btnText: {
-//     width: '100%',
-//     textAlign: 'center',
-//     color: '#fff',
-//     fontWeight: 'bold',
-//     fontSize: width * 0.045,
-//   },
-//   line: {
-//     flex: 1,
-//     height: 1,
-//     backgroundColor: Colors.primaryColor,
-//   },
-//   orText: {
-//     marginHorizontal: 10,
-//     color: Colors.primaryColor,
-//     fontWeight: '600',
-//   },
-//     orContainer: {
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     marginVertical: height * 0.03,
-//   },
-// });

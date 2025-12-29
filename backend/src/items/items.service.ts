@@ -28,14 +28,14 @@ export class ItemsService {
   ) { }
 
 
-  async addFertilizer(data: any, admin: User) {
+  async addFertilizer(data: any) {
     const fertilizer = this.fertilizersRepo.create({
       name: data.name,
       catagory: data.catagory,
       img: data.img,
       chemical_formula: data.chemical_formula,
       approximate_proportions: data.approximate_proportions,
-      solubility: data.solubility,
+      solubility: data?.solubility,
       common_form: data.common_form,
       indications: data.indications,
       application: data.application,
@@ -48,7 +48,7 @@ export class ItemsService {
   }
 
 
-  async addPlant(data: any, admin: User) {
+  async addPlant(data: any) {
     const plant = this.plantsRepo.create({
       name: data.name,
       age: data.age,

@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   Dimensions,
   ScrollView,
-  useColorScheme,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
@@ -64,20 +63,21 @@ export default function LoginScreen() {
       >
         <ScrollView contentContainerStyle={styles.scrollContainer}>
           <View style={styles.container}>
-            <Text style={styles.welcome}>{translation("g.welcome")}</Text>
-            <Text style={styles.subtitle}>
-              {translation("login.login-form")}
+            <Text style={[styles.welcome, { color: theme.primaryColor }]}>
+              {translation("g.welcome")}
+            </Text>
+            <Text style={[styles.subtitle, { color: theme.primaryColor }]}>
+              {translation("login.login_form")}
             </Text>
 
-            <View
-              style={[styles.inputContainer, { marginTop: height * 0.02 }]}
-            >
+            <View style={[styles.inputContainer, { marginTop: height * 0.02 }]}>
               <TextInput
                 style={[
                   styles.input,
                   {
                     backgroundColor: theme.inputBackgroundColor,
                     color: theme.inputTextColor,
+                    borderColor: theme.outlineColor,
                   },
                 ]}
                 placeholder={isEmailFocused ? "" : translation("g.email")}
@@ -98,15 +98,14 @@ export default function LoginScreen() {
               />
             </View>
 
-            <View
-              style={[styles.inputContainer, { marginTop: height * 0.02 }]}
-            >
+            <View style={[styles.inputContainer, { marginTop: height * 0.02 }]}>
               <TextInput
                 style={[
                   styles.input,
                   {
                     backgroundColor: theme.inputBackgroundColor,
                     color: theme.inputTextColor,
+                    borderColor: theme.outlineColor,
                   },
                 ]}
                 placeholder={isPasswordFocused ? "" : translation("g.password")}
@@ -129,8 +128,10 @@ export default function LoginScreen() {
 
             <View style={{ width: "100%", alignItems: "flex-end" }}>
               <TouchableOpacity onPress={handleForgetPassword}>
-                <Text style={styles.forgetPassword}>
-                  {translation("login.forget-password")}
+                <Text
+                  style={[styles.forgetPassword, { color: theme.primaryColor }]}
+                >
+                  {translation("login.forget_password")}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -147,24 +148,38 @@ export default function LoginScreen() {
                 onPress={handleLogin}
                 style={{ width: "100%", alignItems: "center" }}
               >
-                <Text style={styles.btnText}>{translation("login.login")}</Text>
+                <Text style={[styles.btnText, { color: theme.btnTextColor }]}>
+                  {translation("login.login")}
+                </Text>
               </TouchableOpacity>
             </LinearGradient>
 
             <View style={styles.orContainer}>
-              <View style={styles.line} />
-              <Text style={styles.orText}>{translation("g.continue")}</Text>
-              <View style={styles.line} />
+              <View
+                style={[styles.line, { backgroundColor: theme.primaryColor }]}
+              />
+              <Text style={[styles.orText, { color: theme.primaryColor }]}>
+                {translation("g.continue")}
+              </Text>
+              <View
+                style={[styles.line, { backgroundColor: theme.primaryColor }]}
+              />
             </View>
 
             <View style={styles.socialContainer}>
-              <Image source={require("../../assets/auth/Frame_9.png")} />
+              <Image
+                source={
+                  colorScheme == "light"
+                    ? require("../../assets/auth/Frame_9.png")
+                    : require("../../assets/auth/Frame_9_dark.png")
+                }
+              />
             </View>
 
             <Text style={styles.registerText}>
-              {translation("login.no-account")}{" "}
+              {translation("login.no_account")}{" "}
               <Text onPress={handleRegister} style={styles.registerLink}>
-                {translation("login.register-here")}
+                {translation("login.register_here")}
               </Text>
             </Text>
           </View>
@@ -198,7 +213,6 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: width * 0.045,
-    color: Colors.primaryColor,
     textAlign: "center",
     marginBottom: height * 0.04,
   },
@@ -212,6 +226,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: width * 0.12,
     fontSize: width * 0.045,
     fontWeight: "600",
+    borderWidth: 2,
   },
   icon: {
     position: "absolute",
@@ -221,7 +236,6 @@ const styles = StyleSheet.create({
     height: width * 0.05,
   },
   forgetPassword: {
-    color: Colors.primaryColor,
     fontWeight: "600",
     marginBottom: height * 0.03,
   },
@@ -251,28 +265,19 @@ const styles = StyleSheet.create({
   line: {
     flex: 1,
     height: 1,
-    backgroundColor: Colors.primaryColor,
   },
   orText: {
     marginHorizontal: 10,
-    color: Colors.primaryColor,
     fontWeight: "600",
   },
   socialContainer: {
     alignItems: "center",
   },
   registerText: {
-    color: Colors.primaryColor,
     textAlign: "center",
     marginTop: height * 0.02,
   },
   registerLink: {
     fontWeight: "bold",
-  },
-  boxShadow: {
-    shadowColor: "#000",
-    shadowOffset: { width: 1.25, height: 1 },
-    shadowOpacity: 0.25,
-    elevation: 4,
   },
 });

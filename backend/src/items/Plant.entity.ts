@@ -24,7 +24,6 @@ humidity:string;
 profit:string;
 @Column()
 catagory:string;
-
 @UpdateDateColumn({ type: 'timestamptz', precision: 3 })
 updatedAt: Date;
 @Column({ default: false })

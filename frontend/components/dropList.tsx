@@ -1,10 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
 import { TouchableOpacity, Text } from "react-native";
 import DropDownPicker from "react-native-dropdown-picker";
+import { Ionicons } from "@expo/vector-icons";
 
-export default function DropList({ items, value, setValue, theme, Colors }) {
-  const [open, setOpen] = useState(false);
-
+export default function DropList({
+  items,
+  value,
+  setValue,
+  open,
+  setOpen,
+  theme,
+  Colors,
+}) {
   return (
     <DropDownPicker
       open={open}
@@ -15,17 +22,23 @@ export default function DropList({ items, value, setValue, theme, Colors }) {
       setItems={() => {}}
       style={{
         backgroundColor: theme.inputBackgroundColor,
-        borderColor: "transparent",
+        borderColor: theme.outlineColor,
       }}
       dropDownContainerStyle={{
         backgroundColor: theme.inputBackgroundColor,
-        borderColor: "transparent",
+        borderColor: theme.outlineColor,
       }}
       labelStyle={{
         fontSize: 18,
-        color: "white",
+        color: theme.primaryColor,
         fontWeight: "bold",
       }}
+      ArrowDownIconComponent={() => (
+        <Ionicons name="chevron-down" size={22} color={theme.textColor} />
+      )}
+      ArrowUpIconComponent={() => (
+        <Ionicons name="chevron-up" size={22} color={theme.textColor} />
+      )}
       listMode="SCROLLVIEW"
       renderListItem={(props) => {
         const isLast = props.item.value === items[items.length - 1].value;
@@ -54,7 +67,7 @@ export default function DropList({ items, value, setValue, theme, Colors }) {
             <Text
               style={{
                 fontSize: 18,
-                color: props.isSelected ? "white" : "black",
+                color: props.isSelected ? "white" : theme.primaryColor,
                 fontWeight: props.isSelected ? "bold" : "400",
               }}
             >
@@ -65,7 +78,7 @@ export default function DropList({ items, value, setValue, theme, Colors }) {
               <Text
                 style={{
                   fontSize: 18,
-                  color: "#1a8f4c",
+                  color: "black",
                   fontWeight: "bold",
                 }}
               >

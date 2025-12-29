@@ -1,23 +1,22 @@
-import React from "react";
+import React, { useContext } from "react";
 import { View, Text, StyleSheet, Modal, ActivityIndicator } from "react-native";
 import { BlurView } from "expo-blur";
 import { Colors } from "../constants/Colors";
+import { ThemeContext } from "../services/theme/theme";
 
 export default function Loading({ text, visible }) {
-
-
-
- 
+  const { colorScheme } = useContext(ThemeContext);
+  const theme = Colors[colorScheme] ?? Colors.light;
 
   return (
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
         <BlurView intensity={40} style={styles.blur}>
-          
-          <ActivityIndicator size="250" color="#1CA739" />
+          <ActivityIndicator size="250" color={theme.primaryColor} />
 
-          <Text style={styles.text}>{text}</Text>
-
+          <Text style={[styles.text, { color: theme.primaryColor }]}>
+            {text}
+          </Text>
         </BlurView>
       </View>
     </Modal>
@@ -51,9 +50,8 @@ const styles = StyleSheet.create({
   text: {
     position: "absolute",
     fontSize: 25,
-    color: Colors.primaryColor,
     fontWeight: "600",
     letterSpacing: 2,
-    fontFamily: Colors.primaryFontBold
+    fontFamily: Colors.primaryFontBold,
   },
 });
