@@ -113,4 +113,13 @@ export class AuthController {
   async refresh(@Body() body: { refreshToken: string }) {
     return this.usersService.refresh(body.refreshToken);
   }
+  @Post('auth/check-password')
+async checkPassword(
+  @Body('id') id: number,
+  @Body('password') password: string,
+) {
+  const result = await this.usersService.checkPassword(id, password);
+  return { valid: result };
+}
+
 }

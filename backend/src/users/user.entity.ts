@@ -17,6 +17,8 @@ export class User {
    email: string;
    @Column()
    password: string;
+   @Column({ nullable: true, default: null })
+   img: string;
    @Column({ type: "boolean", default: false })
    isAdmin: boolean;
    @OneToMany(() => RefreshToken, token => token.user)
