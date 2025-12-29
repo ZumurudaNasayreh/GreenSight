@@ -4,19 +4,26 @@
       "plant": "Apple",
       "status": "Infected with Apple Scab",
       "description": "Apple Scab is a fungal disease that appears on leaves and fruits as dark brown or olive-colored spots.  It usually spreads during spring and in high humidity.",
+      "symptoms": {
+      
       "symptom_1": "Brown or olive spots on leaves",
       "symptom_2": "Spots or deformities on fruits",
       "symptom_3": "Premature leaf drop",
-      "symptom_4": "Rough or scabby texture on the fruit surface",
+      "symptom_4": "Rough or scabby texture on the fruit surface"
+      },
+      "treatments": {
       "treatment_1": "Remove infected leaves immediately",
       "treatment_2": "Avoid overhead watering",
       "treatment_3": "Use a suitable fungicide containing Sulfur or Mancozeb",
       "treatment_4": "Improve air circulation around the tree",
-      "treatment_5": "Reduce humidity as much as possible",
+      "treatment_5": "Reduce humidity as much as possible"
+      },
+      "preventions": {
       "prevention_1": "Prune the tree properly to allow airflow ",
       "prevention_2": "Remove infected leaves every season",
       "prevention_3":"Apply preventive spray at the beginning of spring",
-      "prevention_4":"Avoid overwatering",
+      "prevention_4":"Avoid overwatering"
+      },
       "Quick Note":" Apple Scab is common, but the good news? Apple trees respond very well to early treatment.Your plant will recover soon."
  
     },
@@ -25,17 +32,23 @@
       "plant": "Apple",
       "status": "Healthy and disease-free",
       "description": "Leaves are green, clean, free of spots, and growth is natural with no fungal or structural changes.",
+      "Health_Signs": {
       "Health_Signs_1": "Perfect green leaf color",
       "Health_Signs_2": "Strong branching",
       "Health_Signs_3": "No spots or holes",
-      "Health_Signs_4":"Steady, consistent growth",
+      "Health_Signs_4":"Steady, consistent growth"
+      },
+      "maintenances": {
       "maintenance_1": "Moderate watering, no overwatering",
       "maintenance_2": "Daily sunlight exposure",
       "maintenance_3": "Balanced fertilizing occasionally",
-      "maintenance_4":"Remove dry leaves",
+      "maintenance_4":"Remove dry leaves"
+      },
+      "preventions": {
       "prevention_1":"Light preventive spray in early spring",
       "prevention_2":"Avoid excessive watering",
-      "prevention_3":"Ensure good airflow",
+      "prevention_3":"Ensure good airflow"
+      },
       "Quick Note":"Apple plants respond quickly to proper care. Keep the routine and it will stay in excellent condition"
     },
 
@@ -43,18 +56,24 @@
       "plant": "Tomato",
       "status": "Healthy and disease-free",
       "description": " Leaves show no spots or discoloration, tissues are normal, and no signs of fungal or bacterial infections appear",
+      "Health_Signs": {
       "Health_Signs_1": "Natural green leaf color",
       "Health_Signs_2": "No spots or wilting",
       "Health_Signs_3": "Strong, crack-free stem",
-      "Health_Signs_4":"Balanced growth",
+      "Health_Signs_4":"Balanced growth"
+      },
+      "maintenances": {
       "maintenance_1": "Moderate, regular watering",
       "maintenance_2": "Daily sunlight",
       "maintenance_3":"Remove dry leaves",
-      "maintenance_4":"Add balanced fertilizer periodically",
+      "maintenance_4":"Add balanced fertilizer periodically"
+      },
+      "preventions": {
       "prevention_1":"Avoid high humidity",
       "prevention_2":"Check leaves weekly",
       "prevention_3":"Maintain good airflow",
-      "prevention_4":"Avoid overhead watering",
+      "prevention_4":"Avoid overhead watering"
+      },
       "Quick Note":"Keeping a plant healthy is much easier than treating a sick one! Great job taking care of it"
  
     },
@@ -63,18 +82,24 @@
       "plant": "Tomato",
       "status": "Infected with Blight",
       "description": "Blight is a fast-spreading fungal disease that causes dark spots on leaves and stems.It spreads most in cool or rainy weather.",
+      "symptoms": {
       "symptom_1": "Dark brown leaf spots",
       "symptom_2": "Yellowing around spots",
       "symptom_3": "Dark stem lesions",
-      "symptom_4":"Weak or prematurely rotting fruits",
+      "symptom_4":"Weak or prematurely rotting fruits"
+      },
+      "treatments": {
       "treatment_1": "Remove infected leaves immediately",
       "treatment_2": "Apply copper-based fungicide or Mancozeb",
       "treatment_3": "Reduce watering",
-      "treatment_4":"Avoid wetting the leaves",
+      "treatment_4":"Avoid wetting the leaves"
+      },
+      "preventions": {
       "prevention_1": "Ensure good airflow",
       "prevention_2": "Plant with enough spacing",
       "prevention_3":"Preventive spray at the start of the season",
-      "prevention_4":"Avoid overhead watering",
+      "prevention_4":"Avoid overhead watering"
+      },
       "Quick Note":"Blight spreads quickly, but fast treatment gives excellent results"
     },
 
@@ -82,18 +107,24 @@
       "plant": "Tomato",
       "status": "Infected with Bacterial Spot",
       "description": "A bacterial infection that appears as tiny black spots on leaves and fruits, especially in high humidity",
+      "symptoms": {
       "symptom_1":"Very small black spots on leaves",
       "symptom_2":"Yellow halos around spots",
       "symptom_3":"Dark spots on fruits",
-      "symptom_4":"Minor cracking sometimes",
+      "symptom_4":"Minor cracking sometimes"
+      },
+      "treatments": {
       "treatment_1":"Remove infected leaves", 
       "treatment_2":"Use copper antibacterial spray", 
       "treatment_3":"Reduce watering and avoid wetting leaves",
-      "treatment_4":"Improve airflow",
+      "treatment_4":"Improve airflow"
+      },
+      "preventions": {
       "prevention_1":"Do not handle plants when wet", 
       "prevention_2":"Avoid overhead irrigation",
       "prevention_3":"Always sterilize pruning tools",
-      "prevention_4":"Maintain proper spacing",
+      "prevention_4":"Maintain proper spacing"
+      },
       "Quick Note":" Bacterial spot is annoying… but tomatoes respond well to copper treatments if used correctly. "
     },
 
@@ -101,52 +132,70 @@
       "plant":"Grape",
       "status":"Infected with Esca (Black Measles)",
       "description":" A harmful fungal disease affecting the wood, causing dark leaf spots, weak growth, and uneven discoloration on fruits", 
+      "symptoms": {
       "symptom_1":"Yellow and brown patches on leaves", 
       "symptom_2":"Color patterns resembling measles",
       "symptom_3":"Drying plant sections",
-      "symptom_4":"Weak or deformed fruits",
+      "symptom_4":"Weak or deformed fruits"
+      },
+      "treatments": {
       "treatment_1": "Prune affected branches",
       "treatment_2": "Disinfect pruning wounds",
       "treatment_3":"Use wood-targeting fungicides",
-      "treatment_4":"Improve airflow and reduce humidity",
+      "treatment_4":"Improve airflow and reduce humidity"
+      },
+      "preventions": {
       "prevention_1":"Avoid causing wounds during pruning",
       "prevention_2":"Monitor spots regularly",
       "prevention_3":"Avoid overwatering",
-      "prevention_4":"Fertilize consistently",
+      "prevention_4":"Fertilize consistently"
+      },
       "Quick Note":"Early detection is crucial. With proper care, grapevines can recover" 
     },
 
     "grape_healthy": {
       "plant": "Grape",
       "status": "Healthy and very strong",
+      "Health_Signs": {
       "Health_Signs_1":"Strong green color", 
       "Health_Signs_2":"No spots or discoloration", 
       "Health_Signs_3":"Normal growth",
-      "Health_Signs_4":"Clear, healthy veins",
+      "Health_Signs_4":"Clear, healthy veins"
+      },
+      "maintenances": {
       "maintenance_1": "Balanced watering",
       "maintenance_2": "Good sunlight",
       "maintenance_3": "Remove old leaves",
-      "maintenance_4": "Light organic fertilizer",
+      "maintenance_4": "Light organic fertilizer"
+      },
+      "preventions": {
       "prevention_1":"Weekly leaf inspection",
       "prevention_2":"Avoid excessive humidity",
-      "prevention_3":"Ensure airflow",
+      "prevention_3":"Ensure airflow"
+      },
       "Quick Note":" Grapes are sensitive to humidity; keep leaves dry to maintain great health"
     },
 
     "cucumber_healthy": {
       "plant": "Cucumber",
       "status": "Healthy and in excellent condition",
+      "Health_Signs": {
       "Health_Signs_1": "Strong, open leaves",
       "Health_Signs_2": "Fresh green color",
       "Health_Signs_3":"No yellow or brown spots",
-      "Health_Signs_4":"Regular growth",
+      "Health_Signs_4":"Regular growth"
+      },
+      "maintenances": {
       "maintenance_1": "Balanced watering",
       "maintenance_2": "Sunlight",
       "maintenance_3":"Suitable fertilizer",
-      "maintenance_4":"Good ventilation",
+      "maintenance_4":"Good ventilation"
+      },
+      "preventions": {
       "prevention_1":"Avoid wetting the leaves",
       "prevention_2":"Frequent inspection",
-      "prevention_3":"Remove old leaves",
+      "prevention_3":"Remove old leaves"
+      },
       "Quick Note":" Cucumber is highly sensitive to humidity, so keep watering balanced and your plant will stay strong"
     },
 
@@ -154,52 +203,70 @@
       "plant": "Cucumber",
       "status": "Infected with Downy Mildew",
       "description":" A fungal disease showing yellow spots on upper leaf surfaces and grey fuzzy growth underneath. Spreads rapidly in very high humidity",
+      "symptoms": {
       "symptom_1": "Scattered yellow spots",
       "symptom_2": "Grey layer on leaf underside",
       "symptom_3": "Gradual wilting",
-      "symptom_4":"Stunted growth",
+      "symptom_4":"Stunted growth"
+      },
+      "treatments": {
       "treatment_1":"Remove infected leaves",
       "treatment_2":"Improve airflow",
       "treatment_3":"Use fungicide specific for downy mildew",
-      "treatment_4":"Water soil only, avoid wetting leaves",
+      "treatment_4":"Water soil only, avoid wetting leaves"
+      },
+      "preventions": {
       "prevention_1":"No overhead watering",
       "prevention_2":"Reduce humidity",
       "prevention_3":"Weekly preventive spray during humid seasons",
-      "prevention_4":"Strong ventilation",
+      "prevention_4":"Strong ventilation"
+      },
       "Quick Note":"Downy mildew spreads fast, but responds very well to early treatment"
     },
 
     "cabbage_healthy": {
       "plant": "Cabbage",
       "status": "Healthy and symptom-free",
+      "Health_Signs": {
       "Health_Signs_1":"Strong green color",
       "Health_Signs_2":"Thick, firm leaves",
       "Health_Signs_3":"No yellowing or spots",
-      "Health_Signs_4":"Excellent growth",
+      "Health_Signs_4":"Excellent growth"
+      },
+      "maintenances": {
       "maintenance_1":"Moderate watering",
       "maintenance_2":"Remove wilted leaves",
       "maintenance_3":"Good sunlight",
-      "maintenance_4":"Suitable organic fertilizer",
+      "maintenance_4":"Suitable organic fertilizer"
+      },
+      "preventions": {
       "prevention_1":"Check underside of leaves",
       "prevention_2":"Avoid overwatering",
-      "prevention_3":"Keep soil clean",
+      "prevention_3":"Keep soil clean"
+      },
       "Quick Note":"Cabbage is naturally strong—clean soil and proper watering keep it in great health"
     },
 
     "lettuce_healthy": {
       "plant": "Lettuce",
       "status": "Very healthy",
+      "Health_Signs": {
       "Health_Signs_1":"Soft, green leaves",
       "Health_Signs_2":"No holes or insects",
       "Health_Signs_3":"Balanced growth",
-      "Health_Signs_4":"Clean leaf edges",
+      "Health_Signs_4":"Clean leaf edges"
+      },
+      "maintenances": {
       "maintenance_1": "Light, regular watering",
       "maintenance_2": "Avoid harsh sunlight",
       "maintenance_3":"Good ventilation",
-      "maintenance_4":"Light fertilizer",
+      "maintenance_4":"Light fertilizer"
+      },
+      "preventions": {
       "prevention_1":"Watch for insects",
       "prevention_2":"Avoid wetting leaves",
-      "prevention_3":"Remove old leaves",
+      "prevention_3":"Remove old leaves"
+      },
       "Quick Note":"Lettuce is sensitive—keep moisture balanced, not excessive, and it will stay perfect"
 
     },
@@ -208,18 +275,24 @@
       "plant": "Lettuce",
       "status": "Infected with Leaf Miners",
       "description":"Small larvae burrow inside leaves, leaving clear white trails",
+      "symptoms": {
       "symptom_1":"White tunnel-like lines",
       "symptom_2":"Pale spots where larvae passed",
       "symptom_3":"Light leaf weakening",
-      "symptom_4":"Small holes sometime",
+      "symptom_4":"Small holes sometime"
+      },
+      "treatments": {
       "treatment_1":"Remove damaged leaves",
       "treatment_2":"Use organic Neem oil",
       "treatment_3":"Encourage beneficial insects like ladybugs",
-      "treatment_4":"Avoid high humidity",
+      "treatment_4":"Avoid high humidity"
+      },
+      "preventions": {
       "prevention_1":"Cover plant with light netting",
       "prevention_2":"Weekly leaf checks",
       "prevention_3":"Regular Neem oil spray",
-      "prevention_4":"Clear plant debris from soil",
+      "prevention_4":"Clear plant debris from soil"
+      },
       "":"Leaf miners spread easily, but removing infected leaves early makes recovery very simple."
     }
   }
