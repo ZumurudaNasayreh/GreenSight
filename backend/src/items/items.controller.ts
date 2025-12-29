@@ -33,11 +33,8 @@ import { retry } from 'rxjs';
 
 @Controller('api/items')
 export class ItemsController {
-  constructor(private readonly itemsService: ItemsService,
+  constructor(private readonly itemsService: ItemsService,) { }
 
-  ) { }
-
-  // @Roles(true)
   @UseGuards(AuthRolesGuard)
   @SetMetadata('isAdmin', true)
   @UseInterceptors(FileInterceptor('img', { storage: multer.memoryStorage() }))
@@ -173,6 +170,7 @@ export class ItemsController {
     return { myItems }
   }
 
+  @UseGuards(AuthRolesGuard)
   @ApiOperation({ summary: 'Upload a plant image' })
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -213,8 +211,8 @@ export class ItemsController {
   )
   @Post('identify-plant')
   async identifyPlant(@UploadedFile() file: Express.Multer.File) {
-    const data = await this.itemsService.identifyPlant(file);
-    return data;
+    return await this.itemsService.identifyPlant(file);
+    // return data;
 
   }
 }

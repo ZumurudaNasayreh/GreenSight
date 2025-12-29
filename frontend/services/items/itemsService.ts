@@ -217,6 +217,30 @@ export async function addItems(token: string, refreshToken: string, formData: Fo
   return { success: true, error: null };
 }
 
+export async function AI(token: string, refreshToken: string, formData: FormData) {
+  const data = await postFormData(
+    `${API_URL}/identify-plant`,
+    formData,
+    {
+      Authorization: `Bearer ${token}`,
+      "x-refresh-token": refreshToken,
+    }
+  );
+
+  if (!data.success) {
+    if (data.message === "Refresh token expired or invalid") {
+      return { success: false, error: "LOGOUT_REQUIRED", data: null };
+    }
+    return { success: false, error: "SERVER_ERROR", data: null };
+  }
+
+  if (data.newAccessToken) {
+    await AsyncStorage.setItem("token", data.newAccessToken);
+  }
+
+  return { success: true, error: null, data: data.data };
+}
+
 export async function getAllSaveItems(token: string, refreshToken: string, user_id: number) {
 
   const data = await get(`${API_URL}/myItems?user_id=${user_id}`, {

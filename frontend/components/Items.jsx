@@ -157,7 +157,7 @@ const Items = ({
               onPress={handleBack}
               style={{
                 flexDirection: isRTL ? "row-reverse" : "row",
-                height: "50",
+                height: 50,
                 alignSelf: "flex-start",
                 alignItems: "center",
               }}
@@ -565,7 +565,7 @@ const Items = ({
           style={{
             justifyContent: "space-between",
             flexDirection: "row",
-            height: "50",
+            height: 50,
             alignItems: "center",
             width: width,
           }}
@@ -761,7 +761,7 @@ const Items = ({
         onPress={handleBack}
         style={{
           flexDirection: isRTL ? "row-reverse" : "row",
-          height: "50",
+          height: 50,
           alignSelf: "flex-start",
           alignItems: "center",
         }}

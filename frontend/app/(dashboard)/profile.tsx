@@ -668,6 +668,7 @@ export default function Profile() {
   const [saving, setSaving] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [imageChanged, setImageChanged] = useState(false);
+  const [editProfile, setEditProfile] = useState(false);
 
   // fill data from context
   useEffect(() => {
@@ -815,7 +816,13 @@ export default function Profile() {
             { backgroundColor: theme.primaryBackgroundColor },
           ]}
         >
-          <Text style={[{ fontSize: 28 }, styles.title]}>
+          <Text
+            style={[
+              styles.title,
+              { fontSize: 28 },
+              colorScheme === "dark" && { color: "#8DD29B" },
+            ]}
+          >
             {translation("g.edit_my_profile")}
           </Text>
 
@@ -850,22 +857,24 @@ export default function Profile() {
                 style={styles.image}
               />
               <TouchableOpacity onPress={pickImage} style={styles.cameraButton}>
-                <Image
-                  source={
-                    colorScheme === "dark"
-                      ? require("../../assets/profile/Icon-CamDark.png")
-                      : require("../../assets/profile/Icon-Cam.png")
-                  }
-                />
+                {editProfile && (
+                  <Image
+                    source={
+                      colorScheme === "dark"
+                        ? require("../../assets/profile/icon_cam_dark.png")
+                        : require("../../assets/profile/icon_cam.png")
+                    }
+                  />
+                )}
               </TouchableOpacity>
             </View>
 
-            <Text style={styles.username}>
+            <Text style={[styles.username, { color: theme.primaryColor }]}>
               {username || translation("g.user")}
             </Text>
           </View>
 
-          <Text style={styles.sectionTitle}>
+          <Text style={[styles.sectionTitle, { color: theme.primaryColor }]}>
             {translation("g.account_settings")}
           </Text>
 
@@ -873,41 +882,48 @@ export default function Profile() {
 
           <View style={styles.inputContainer}>
             {/* inputs */}
-            <TextInput
-              style={[
-                styles.input,
-                {
-                  backgroundColor: theme.inputBackgroundColor,
-                  color: theme.nameText,
-                },
-              ]}
-              value={username}
-              onChangeText={setUsername}
-              textAlign={isRTL ? "right" : "left"}
-              placeholder={translation("g.enter_name")}
-            />
+            <View
+              style={{ width: "100%", alignItems: "center" }}
+              pointerEvents={editProfile ? "auto" : "none"}
+            >
+              <TextInput
+                style={[
+                  styles.input,
+                  {
+                    backgroundColor: theme.inputBackgroundColor,
+                    color: theme.nameText,
+                    borderColor: theme.outlineColor,
+                  },
+                ]}
+                value={username}
+                onChangeText={setUsername}
+                textAlign={isRTL ? "right" : "left"}
+                placeholder={translation("g.enter_name")}
+              />
 
-            <Spacer height={10} />
+              <Spacer height={10} />
 
-            <TextInput
-              style={[
-                styles.input,
-                {
-                  backgroundColor: theme.inputBackgroundColor,
-                  color: theme.nameText,
-                },
-              ]}
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              textAlign={isRTL ? "right" : "left"}
-              placeholder={translation("g.enter_email")}
-            />
+              <TextInput
+                style={[
+                  styles.input,
+                  {
+                    backgroundColor: theme.inputBackgroundColor,
+                    color: theme.nameText,
+                    borderColor: theme.outlineColor,
+                  },
+                ]}
+                value={email}
+                onChangeText={setEmail}
+                keyboardType="email-address"
+                textAlign={isRTL ? "right" : "left"}
+                placeholder={translation("g.enter_email")}
+              />
+            </View>
 
             <Spacer height={30} />
 
             <View style={styles.toggleRow}>
-              <Text style={styles.toggleLabel}>
+              <Text style={[styles.toggleLabel, { color: theme.primaryColor }]}>
                 {translation("g.dark_theme")}
               </Text>
               <Switch
@@ -915,7 +931,7 @@ export default function Profile() {
                 onValueChange={toggleHandler}
                 disabled={loading}
                 trackColor={{
-                  false: theme.inputBackgroundColor,
+                  false: theme.primaryColor,
                   true: theme.primaryColor,
                 }}
                 thumbColor="#fff"
@@ -936,7 +952,7 @@ export default function Profile() {
                   onPress={() => setShowModal(true)}
                   disabled={saving}
                 >
-                  <Text style={styles.btn}>
+                  <Text style={[styles.btn, { color: theme.btnTextColor }]}>
                     {saving
                       ? translation("g.saving")
                       : translation("g.update_profile")}
@@ -1028,6 +1044,7 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     paddingHorizontal: 16,
     fontSize: 16,
+    borderWidth: 2,
   },
   toggleRow: {
     width: "90%",
@@ -1039,7 +1056,6 @@ const styles = StyleSheet.create({
     fontFamily: Colors.primaryFontBold,
   },
   btn: {
-    color: "white",
     textAlign: "center",
     paddingVertical: 12,
     paddingHorizontal: 30,

@@ -1,10 +1,12 @@
-import React, { useContext, useEffect, useRef } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { View, StyleSheet, Pressable, Animated } from "react-native";
 import { usePathname, useRouter } from "expo-router";
 import { Colors } from "../constants/Colors";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { UserContext } from "../services/auth/auth";
 import { ThemeContext } from "../services/theme/theme";
+import ConfirmModal from "./ConfirmModal";
+import { translation } from "../services/translateService";
 
 const BottomBar = () => {
   const router = useRouter();
@@ -13,6 +15,8 @@ const BottomBar = () => {
   const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
   const { user } = useContext(UserContext);
+  const [showModal, setShowModal] = useState(false);
+  const [path, setPath] = useState("");
 
   const homeLift = useRef(new Animated.Value(0)).current;
   const scanLift = useRef(new Animated.Value(0)).current;
@@ -39,97 +43,73 @@ const BottomBar = () => {
   }, [pathname]);
 
   const handleHomePress = () => {
-    if (pathname !== "/main") router.push("/(dashboard)/main");
+    if (pathname !== "/main") {
+      if (pathname === "/scan") {
+        setShowModal(true);
+        setPath("/(dashboard)/main");
+      } else {
+        router.push("/(dashboard)/main");
+      }
+    }
   };
   const handleDeletePress = () => {
-    if (pathname !== "/delete") router.push("/(dashboard)/delete");
+    if (pathname !== "/delete") {
+      if (pathname === "/scan") {
+        setShowModal(true);
+        setPath("/(dashboard)/delete");
+      } else {
+        router.push("/(dashboard)/delete");
+      }
+    }
   };
   const handleScanPress = () => {
     if (pathname !== "/scan") router.push("/(dashboard)/scan");
   };
   const handleAddPress = () => {
-    if (pathname !== "/add") router.push("/(dashboard)/add");
+    if (pathname !== "/add") {
+      if (pathname === "/scan") {
+        setShowModal(true);
+        setPath("/(dashboard)/add");
+      } else {
+        router.push("/(dashboard)/add");
+      }
+    }
   };
   const handleSavePress = () => {
-    if (pathname !== "/save") router.push("/(dashboard)/save");
+    if (pathname !== "/save") {
+      if (pathname === "/scan") {
+        setShowModal(true);
+        setPath("/(dashboard)/save");
+      } else {
+        router.push("/(dashboard)/save");
+      }
+    }
   };
   const handleProfilePress = () => {
-    if (pathname !== "/profile") router.push("/(dashboard)/profile");
+    if (pathname !== "/profile") {
+      if (pathname === "/scan") {
+        setShowModal(true);
+        setPath("/(dashboard)/profile");
+      } else {
+        router.push("/(dashboard)/profile");
+      }
+    }
   };
 
   return (
-    <View
-      style={[
-        styles.container,
-        {
-          paddingBottom: insets.bottom,
-          borderTopColor: theme.bottomBorderTopColor,
-          backgroundColor: theme.bottomBackgroundColor,
-        },
-      ]}
-    >
-      <Pressable onPress={handleHomePress} style={styles.iconContainer}>
-        {pathname === "/main" && (
-          <View style={styles.circleWrapper}>
-            <View
-              style={[
-                styles.activeCircle,
-                {
-                  backgroundColor: theme.bottomBackgroundColor,
-                  borderTopColor: theme.bottomBorderTopColor,
-                  borderRightColor: theme.bottomBorderTopColor,
-                  borderWidth: 1,
-                },
-              ]}
-            />
-          </View>
-        )}
-        <Animated.Image
-          source={require("../assets/home/homeIcon.png")}
-          style={[
-
-            {
-              width: 36,
-              height: 34,
-              transform: [{ translateY: homeLift }],
-              tintColor: theme.iconBar,
-            },
-          ]}
-        />
-      </Pressable>
-
-      <Pressable onPress={handleScanPress} style={styles.iconContainer}>
-        {pathname === "/scan" && (
-          <View style={styles.circleWrapper}>
-            <View
-              style={[
-                styles.activeCircle,
-                {
-                  backgroundColor: theme.bottomBackgroundColor,
-                  borderTopColor: theme.bottomBorderTopColor,
-                  borderRightColor: theme.bottomBorderTopColor,
-                  borderWidth: 1,
-                },
-              ]}
-            />
-          </View>
-        )}
-        <Animated.Image
-          source={require("../assets/home/scanIcon.png")}
-          style={[
-            {
-              width: 31,
-              height: 31,
-              transform: [{ translateY: scanLift }],
-              tintColor: theme.iconBar,
-            },
-          ]}
-        />
-      </Pressable>
-
-      {user?.isAdmin && (
-        <Pressable onPress={handleDeletePress} style={styles.iconContainer}>
-          {pathname === "/delete" && (
+    <>
+      <View
+        style={[
+          styles.container,
+          {
+            paddingBottom: insets.bottom,
+            borderTopColor: theme.bottomBorderTopColor,
+            backgroundColor: theme.bottomBackgroundColor,
+          },
+        ]}
+      >
+        <Pressable onPress={handleHomePress} style={styles.iconContainer}>
+          {pathname === "/main" && (
             <View style={styles.circleWrapper}>
               <View
                 style={[
@@ -145,22 +125,20 @@ const BottomBar = () => {
             </View>
           )}
           <Animated.Image
-            source={require("../assets/home/deleteIcon.png")}
+            source={require("../assets/home/homeIcon.png")}
             style={[
               {
                 width: 36,
                 height: 34,
-                transform: [{ translateY: deleteLift }],
+                transform: [{ translateY: homeLift }],
                 tintColor: theme.iconBar,
               },
             ]}
           />
         </Pressable>
-      )}
 
-      {user?.isAdmin && (
-        <Pressable onPress={handleAddPress} style={styles.iconContainer}>
-          {pathname === "/add" && (
+        <Pressable onPress={handleScanPress} style={styles.iconContainer}>
+          {pathname === "/scan" && (
             <View style={styles.circleWrapper}>
               <View
                 style={[
@@ -176,77 +154,150 @@ const BottomBar = () => {
             </View>
           )}
           <Animated.Image
-            source={require("../assets/home/addIcon.png")}
+            source={require("../assets/home/scanIcon.png")}
             style={[
               {
                 width: 31,
                 height: 31,
-                transform: [{ translateY: addLift }],
+                transform: [{ translateY: scanLift }],
                 tintColor: theme.iconBar,
               },
             ]}
           />
         </Pressable>
-      )}
 
-      <Pressable onPress={handleSavePress} style={styles.iconContainer}>
-        {pathname === "/save" && (
-          <View style={styles.circleWrapper}>
-            <View
+        {user?.isAdmin && (
+          <Pressable onPress={handleDeletePress} style={styles.iconContainer}>
+            {pathname === "/delete" && (
+              <View style={styles.circleWrapper}>
+                <View
+                  style={[
+                    styles.activeCircle,
+                    {
+                      backgroundColor: theme.bottomBackgroundColor,
+                      borderTopColor: theme.bottomBorderTopColor,
+                      borderRightColor: theme.bottomBorderTopColor,
+                      borderWidth: 1,
+                    },
+                  ]}
+                />
+              </View>
+            )}
+            <Animated.Image
+              source={require("../assets/home/deleteIcon.png")}
               style={[
-                styles.activeCircle,
                 {
-                  backgroundColor: theme.bottomBackgroundColor,
-                  borderTopColor: theme.bottomBorderTopColor,
-                  borderRightColor: theme.bottomBorderTopColor,
-                  borderWidth: 1,
+                  width: 36,
+                  height: 34,
+                  transform: [{ translateY: deleteLift }],
+                  tintColor: theme.iconBar,
                 },
               ]}
             />
-          </View>
+          </Pressable>
         )}
-        <Animated.Image
-          source={require("../assets/home/saveIcon.png")}
-          style={[
-            {
-              width: 28,
-              height: 33,
-              transform: [{ translateY: saveLift }],
-              tintColor: theme.iconBar,
-            },
-          ]}
-        />
-      </Pressable>
 
-      <Pressable onPress={handleProfilePress} style={styles.iconContainer}>
-        {pathname === "/profile" && (
-          <View style={styles.circleWrapper}>
-            <View
+        {user?.isAdmin && (
+          <Pressable onPress={handleAddPress} style={styles.iconContainer}>
+            {pathname === "/add" && (
+              <View style={styles.circleWrapper}>
+                <View
+                  style={[
+                    styles.activeCircle,
+                    {
+                      backgroundColor: theme.bottomBackgroundColor,
+                      borderTopColor: theme.bottomBorderTopColor,
+                      borderRightColor: theme.bottomBorderTopColor,
+                      borderWidth: 1,
+                    },
+                  ]}
+                />
+              </View>
+            )}
+            <Animated.Image
+              source={require("../assets/home/addIcon.png")}
               style={[
-                styles.activeCircle,
                 {
-                  backgroundColor: theme.bottomBackgroundColor,
-                  borderTopColor: theme.bottomBorderTopColor,
-                  borderRightColor: theme.bottomBorderTopColor,
-                  borderWidth: 1,
+                  width: 31,
+                  height: 31,
+                  transform: [{ translateY: addLift }],
+                  tintColor: theme.iconBar,
                 },
               ]}
             />
-          </View>
+          </Pressable>
         )}
-        <Animated.Image
-          source={require("../assets/home/profileIcon.png")}
-          style={[
-            {
-              width: 28,
-              height: 33,
-              transform: [{ translateY: profileLift }],
-              tintColor: theme.iconBar,
-            },
-          ]}
-        />
-      </Pressable>
-    </View>
+
+        <Pressable onPress={handleSavePress} style={styles.iconContainer}>
+          {pathname === "/save" && (
+            <View style={styles.circleWrapper}>
+              <View
+                style={[
+                  styles.activeCircle,
+                  {
+                    backgroundColor: theme.bottomBackgroundColor,
+                    borderTopColor: theme.bottomBorderTopColor,
+                    borderRightColor: theme.bottomBorderTopColor,
+                    borderWidth: 1,
+                  },
+                ]}
+              />
+            </View>
+          )}
+          <Animated.Image
+            source={require("../assets/home/saveIcon.png")}
+            style={[
+              {
+                width: 28,
+                height: 33,
+                transform: [{ translateY: saveLift }],
+                tintColor: theme.iconBar,
+              },
+            ]}
+          />
+        </Pressable>
+
+        <Pressable onPress={handleProfilePress} style={styles.iconContainer}>
+          {pathname === "/profile" && (
+            <View style={styles.circleWrapper}>
+              <View
+                style={[
+                  styles.activeCircle,
+                  {
+                    backgroundColor: theme.bottomBackgroundColor,
+                    borderTopColor: theme.bottomBorderTopColor,
+                    borderRightColor: theme.bottomBorderTopColor,
+                    borderWidth: 1,
+                  },
+                ]}
+              />
+            </View>
+          )}
+          <Animated.Image
+            source={require("../assets/home/profileIcon.png")}
+            style={[
+              {
+                width: 28,
+                height: 33,
+                transform: [{ translateY: profileLift }],
+                tintColor: theme.iconBar,
+              },
+            ]}
+          />
+        </Pressable>
+      </View>
+      <ConfirmModal
+        visible={showModal}
+        message={`${translation("g.sure", {
+          Action: translation("g.out"),
+        })} ${translation("g.ai_data_lost")}`}
+        onCancel={() => setShowModal(false)}
+        onConfirm={() => {
+          setShowModal(false);
+          router.replace(path);
+        }}
+      />
+    </>
   );
 };
 

@@ -30,7 +30,7 @@ import { ToastMessages } from "../../services/ToastService";
 import Loading from "../../components/loading";
 
 const add = () => {
-  const { refreshToken, token, logout, user } = useContext(UserContext);
+  const { refreshToken, token} = useContext(UserContext);
   const insets = useSafeAreaInsets();
   const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
@@ -101,10 +101,6 @@ const add = () => {
   const [plantCatagoryValue, setPlantCatagoryValue] = useState(
     plantCatagory[0].value
   );
-
-  const handleBack = () => {
-    router.replace("/main");
-  };
 
   const handleUpload = async () => {
     setLoading(true);
