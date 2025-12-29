@@ -47,6 +47,7 @@
     "ok": "Ok",
     "oops": "Oops!",
     "502": "We're sorry. A temporary server connection error occurred. We're fixing it now. Please try again soon.",
+    "permission_needed": "Permission needed",
     "": ""
   },
   "login": {
@@ -141,6 +142,15 @@
     "humidity": "Humidity",
     "profit": "Profit",
     "age": "Age",
+    "add_success": "Added successfully",
+    "img_required": "Please add an image",
+    "data_required": "Please add all data",
+    "change_image": "Change Image",
+    "upload_image": "Upload Image",
+    "": ""
+  },
+  "ai": {
+    "ai_about": "Upload your plant's photo for an immediate diagnosis",
     "upload_image": "Upload Image",
     "": ""
   },

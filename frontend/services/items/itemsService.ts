@@ -10,7 +10,7 @@ const DELETEDITEMS_KEY = "deletedItems_cache";
 
 
 
-const API_URL = 'http://192.168.1.121:5000/api/items';
+const API_URL = 'http://192.168.1.87:5000/api/items';
 
 // API
 export async function fetchWithTimeout(url: string, options: any = {}, timeoutMs = 5000) {
@@ -62,6 +62,34 @@ export async function post(url: string, body: any, headers: any = {}) {
       message: translation("errors.server_error")
     };
 
+  }
+}
+
+export async function postFormData(url: string, formData: FormData, headers: any = {}) {
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        ...headers,
+      },
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data.message || "Something went wrong",
+      };
+    }
+
+    return { success: true, ...data };
+  } catch (err) {
+    return {
+      success: false,
+      message: translation("errors.server_error"),
+    };
   }
 }
 
@@ -163,6 +191,30 @@ export async function getAllPlants(token: string, refreshToken: string, cached: 
   await AsyncStorage.setItem(PLANTS_KEY, JSON.stringify(newPlants));
   await AsyncStorage.setItem(PLANTS_UPDATED_KEY, data.last_updated);
   return { success: true, error: null, plants: newPlants };
+}
+
+export async function addItems(token: string, refreshToken: string, formData: FormData) {
+  const data = await postFormData(
+    `${API_URL}/upload`,
+    formData,
+    {
+      Authorization: `Bearer ${token}`,
+      "x-refresh-token": refreshToken,
+    }
+  );
+
+  if (!data.success) {
+    if (data.message === "Refresh token expired or invalid") {
+      return { success: false, error: "LOGOUT_REQUIRED" };
+    }
+    return { success: false, error: "SERVER_ERROR" };
+  }
+
+  if (data.newAccessToken) {
+    await AsyncStorage.setItem("token", data.newAccessToken);
+  }
+
+  return { success: true, error: null };
 }
 
 export async function getAllSaveItems(token: string, refreshToken: string, user_id: number) {
@@ -334,8 +386,6 @@ export async function unDeletItem(token: string, refreshToken: string, itemIds: 
 
   return { success: true, error: null };
 }
-
-
 
 // OTHER FUNCTION
 export const updateCachedItem = async (key: string, itemId: number, isSaved: boolean) => {

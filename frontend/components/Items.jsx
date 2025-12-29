@@ -208,7 +208,7 @@ const Items = ({
           <ScrollView
             contentContainerStyle={{ paddingBottom: 100 }}
             showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
+            keyboardShouldPersistTaps="always"
             style={{
               flex: 1,
               backgroundColor: theme.backgroundColor,
@@ -620,7 +620,7 @@ const Items = ({
         <ScrollView
           contentContainerStyle={{ paddingBottom: 100 }}
           showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
+          keyboardShouldPersistTaps="always"
           style={{
             flex: 1,
             backgroundColor: theme.backgroundColor,
@@ -767,8 +767,10 @@ const Items = ({
         }}
       >
         <Text style={[styles.back, { color: theme.primaryColor }]}>
-          <Image source={require("../assets/items/arrow_en.png")}
-           style={{ tintColor: theme.primaryColor }} />
+          <Image
+            source={require("../assets/items/arrow_en.png")}
+            style={{ tintColor: theme.primaryColor }}
+          />
           {translation("g.home")}
         </Text>
       </TouchableOpacity>
@@ -781,7 +783,7 @@ const Items = ({
       <ScrollView
         contentContainerStyle={{ paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
+        keyboardShouldPersistTaps="always"
         style={{
           flex: 1,
           backgroundColor: theme.backgroundColor,
@@ -874,7 +876,7 @@ const styles = StyleSheet.create({
   },
   mainImage: {
     width: width * 0.45,
-    height: width * 0.50,
+    height: width * 0.5,
     borderRadius: 10,
   },
   overlay: {

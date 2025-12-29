@@ -254,7 +254,7 @@
 //       <ScrollView
 //         // contentContainerStyle={{ paddingBottom: 100 }}
 //         showsVerticalScrollIndicator={false}
-//         keyboardShouldPersistTaps="handled"
+//         keyboardShouldPersistTaps="always"
 //         style={[{ flex: 1, backgroundColor: theme.primaryBackgroundColor }]}
 //       >
 //         <View
@@ -806,7 +806,7 @@ export default function Profile() {
     >
       <ScrollView
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
+        keyboardShouldPersistTaps="always"
         style={[{ flex: 1, backgroundColor: theme.primaryBackgroundColor }]}
       >
         <View

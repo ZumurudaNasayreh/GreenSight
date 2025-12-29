@@ -25,6 +25,7 @@ import { CURRENT_USER_KEY } from "../utils/constants"
 import { SaveItem, ItemType } from './SaveItems.entity';
 import { SaveItemDto } from './dtos/SaveItem.dto';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiConsumes, ApiBody, ApiQuery, } from '@nestjs/swagger';
+import { retry } from 'rxjs';
 
 
 
@@ -43,33 +44,27 @@ export class ItemsController {
   @Post('upload')
   async uploadItem(
     @UploadedFile() file: Express.Multer.File,
-    @Body() body: any,
-    @Req() req,
+    @Body() formData: any,
   ) {
+    if (!file) throw new BadRequestException('the imge is required');
+    if (!formData.type) throw new BadRequestException('type is required');
 
-    if (!file) throw new BadRequestException('الصورة مطلوبة');
-    if (!body.type) throw new BadRequestException('type is required');
-
-    const type = body.type.trim();
-    console.log(body);
-
+    const type = formData.type.trim();
 
     const folderPath = `./public/assets/${type}`;
     if (!fs.existsSync(folderPath)) {
       throw new BadRequestException(`مجلد ${type} غير موجود`);
     }
 
-
     const fileExt = file.originalname.split('.').pop();
     const fileName = `${Date.now()}.${fileExt}`;
     const filePath = `${folderPath}/${fileName}`;
-
 
     fs.writeFileSync(filePath, file.buffer);
 
     const imageUrl = `http://localhost:5000/assets/${type}/${fileName}`;
 
-    const data = { ...body, img: imageUrl };
+    const data = { ...formData, img: imageUrl };
 
     if (type === 'fertilizer') {
       return this.itemsService.addFertilizer(data);
@@ -83,7 +78,7 @@ export class ItemsController {
   }
 
 
-  // @UseGuards(AuthRolesGuard)
+  @UseGuards(AuthRolesGuard)
   @Get('plants')
   async getPlants(@Query('user_id') userId: number, @Query('since') since?: string) {
     const lastUpdated = since ? new Date(since) : null;
@@ -171,7 +166,6 @@ export class ItemsController {
   }
 
 
-
   @UseGuards(AuthRolesGuard)
   @Get('myItems')
   async getMySavedItems(@Query('user_id') userId: number) {
@@ -218,10 +212,10 @@ export class ItemsController {
     }),
   )
   @Post('identify-plant')
-  async identifyPlant(@UploadedFile() file: Express.Multer.File, @Body() body: any) {
-    return this.itemsService.identifyPlant(file);
+  async identifyPlant(@UploadedFile() file: Express.Multer.File) {
+    const data = await this.itemsService.identifyPlant(file);
+    return data;
+
   }
-
-
 }
 
