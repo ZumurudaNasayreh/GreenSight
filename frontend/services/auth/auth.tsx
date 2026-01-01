@@ -7,7 +7,8 @@ import {
   sendEmailUser,
   verifyResetCodeUser,
   resetPasswordUser,
-  checkPasswordToEditProfile
+  checkPasswordToEditProfile,
+  updateProfile,
 } from "./userService";
 import { ToastMessages } from "../ToastService";
 
@@ -26,6 +27,8 @@ interface UserContextType {
   resetPassword: (token: string, newPassord: string) => Promise<boolean>;
   logout: (token: string, refreshToken: string) => Promise<boolean>;
   checkPassword: (password: string) => Promise<object>;
+  updateSetting: (formData: FormData) => Promise<object>;
+  updateUser: (updatedData: Partial<any>) => void;
 }
 
 export const UserContext = createContext<UserContextType | null>(null);
@@ -46,6 +49,20 @@ export function UserProvider({ children }: { children: ReactNode }) {
     };
     loadUser();
   }, []);
+
+  function updateUser(updatedData: Partial<any>) {
+    setUser((prev) => {
+      if (!prev) return prev;
+
+      const newUser = {
+        ...prev,
+        ...updatedData,
+      };
+
+      AsyncStorage.setItem("user", JSON.stringify(newUser));
+      return newUser;
+    });
+  }
 
   async function login(email: string, password: string) {
     const data = await loginUser(email, password);
@@ -126,16 +143,25 @@ export function UserProvider({ children }: { children: ReactNode }) {
       "plants_cache",
       "saveItems_cache",
       "deletedItems_cache",
-      "hasSeenIntro",
+      "aiResult",
+      "editMode",
     ]);
     ToastMessages.success(data.message);
     return true;
   }
 
-  async function checkPassword(
-    password: string
-  ) {
-    const data = await checkPasswordToEditProfile(token, refreshToken, user.id, password);
+  async function checkPassword(password: string) {
+    const data = await checkPasswordToEditProfile(
+      token,
+      refreshToken,
+      user.id,
+      password
+    );
+    return data;
+  }
+
+  async function updateSetting(formData: FormData) {
+    const data = await updateProfile(token, refreshToken, formData, user.id);
     return data;
   }
 
@@ -151,7 +177,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
         verifyResetCode,
         resetPassword,
         logout,
-        checkPassword
+        checkPassword,
+        updateSetting,
+        updateUser,
       }}
     >
       {children}

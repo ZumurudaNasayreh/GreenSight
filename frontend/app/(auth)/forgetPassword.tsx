@@ -53,8 +53,9 @@ function forgetPassword() {
   const [confirmpassword, setConfirmPassword] = useState("");
   const [isValid, setIsValid] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const borderAnims = useRef(
     Array.from({ length: CELL_COUNT }, () => new Animated.Value(0))
@@ -423,12 +424,32 @@ function forgetPassword() {
                   isPasswordFocused ? "" : translation("g.new_password")
                 }
                 placeholderTextColor={theme.inputTextColor}
-                secureTextEntry
+                secureTextEntry={!showPassword}
                 value={password}
                 onChangeText={setPassword}
                 onFocus={() => setIsPasswordFocused(true)}
                 onBlur={() => setIsPasswordFocused(false)}
               />
+              <TouchableOpacity
+                onPress={() => setShowPassword((prev) => !prev)}
+                style={styles.eyeButton}
+              >
+                <Text style={{ fontSize: 18 }}>
+                  {showPassword ? (
+                    <Image
+                      source={require("../../assets/profile/show_password.png")}
+                      resizeMode="contain"
+                      style={{ tintColor: theme.primaryColor }}
+                    />
+                  ) : (
+                    <Image
+                      source={require("../../assets/profile/no_show_password.png")}
+                      style={{ tintColor: theme.primaryColor }}
+                      resizeMode="contain"
+                    />
+                  )}
+                </Text>
+              </TouchableOpacity>
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
                 style={[
@@ -452,12 +473,32 @@ function forgetPassword() {
                 ]}
                 placeholder={translation("g.confirm_new_password")}
                 placeholderTextColor={theme.inputTextColor}
-                secureTextEntry
+                secureTextEntry={!showConfirmPassword}
                 value={confirmpassword}
                 onChangeText={setConfirmPassword}
                 onFocus={() => setIsConfirmPasswordFocused(true)}
                 onBlur={() => setIsConfirmPasswordFocused(false)}
               />
+              <TouchableOpacity
+                onPress={() => setShowConfirmPassword((prev) => !prev)}
+                style={styles.eyeButton}
+              >
+                <Text style={{ fontSize: 18 }}>
+                  {showConfirmPassword ? (
+                    <Image
+                      source={require("../../assets/profile/show_password.png")}
+                      resizeMode="contain"
+                      style={{ tintColor: theme.primaryColor }}
+                    />
+                  ) : (
+                    <Image
+                      source={require("../../assets/profile/no_show_password.png")}
+                      style={{ tintColor: theme.primaryColor }}
+                      resizeMode="contain"
+                    />
+                  )}
+                </Text>
+              </TouchableOpacity>
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
                 style={[
@@ -676,5 +717,11 @@ const styles = StyleSheet.create({
     borderWidth: 5,
     justifyContent: "center",
     alignItems: "center",
+  },
+  eyeButton: {
+    position: "absolute",
+    right: 20,
+    height: "100%",
+    justifyContent: "center",
   },
 });

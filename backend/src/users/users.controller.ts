@@ -1,70 +1,13 @@
-// import { Body, Controller, Get, HttpCode, HttpStatus, Post, Put, UseGuards,BadRequestException,Req} from "@nestjs/common";
-// import { UsersService } from "./users.service";
-// import { RegisterDto } from "./dtos/register.dto";
-// import { LoginDto } from "./dtos/login.dto";
-// import{User} from "./user.entity"
-// import { UpdateUserDto } from "./dtos/update-user.dto";
-// import{AuthGuard} from "./guards/auth.guard"
-// import { CurrentUser } from "./decorators/current-user.decorator";
-// import type { JWTPayloadType } from "src/utils/types";
-// import { Roles } from "./decorators/user-role.decorator";
-// import { AuthRolesGuard} from "./guards/auth-roles.guard";
-// import { ForgotPasswordDto } from "./dtos/forgot-password.dto";
-// import {ResetPasswordDto} from "./dtos/reset-password.dto"
-// @Controller("api/users")
-// export class UsersController{
-//     constructor(
-//         private readonly usersService:UsersService
-//     ){}
-//     // http://localhost:5000/api/users/auth/register
-//     @Post("auth/register")
-//    public register(@Body() body:RegisterDto){
-//     return this.usersService.register(body)
-//    }
-//    // http://localhost:5000/api/users/auth/login
-//    @Post("auth/login")
-//    @HttpCode(HttpStatus.OK)
-//    public login(@Body() body: LoginDto){
-//       return this.usersService.login(body)
-//    }
-//    // http://localhost:5000/api/users/current-user
-//    @Get("current-user")
-//    @UseGuards(AuthGuard)
-//    public getCurrentUser(@CurrentUser() payload: JWTPayloadType){
-
-//     return this.usersService.getCurrentUser(payload.id);
-
-//    }
-//    // http://localhost:5000/api/users
-//    @Put()
-//    @UseGuards(AuthGuard)
-//    public updateUser(@CurrentUser() payload:JWTPayloadType,@Body() body:UpdateUserDto ){
-//     return this.usersService.update(payload.id, body);
-//    }
-
-
-
-// //   @Post('forgot-password')
-// // async forgotPassword(@Body() dto: ForgotPasswordDto) {
-// //   await this.usersService.forgotPassword(dto.email);
-// //   return { message: 'Reset password link has been sent to your email' };
-// // }
-
-// // @Post('reset-password')
-// // async resetPassword(@Body() dto: ResetPasswordDto) {
-// //   await this.usersService.resetPasswordByToken(dto.token, dto.newPassword);
-// //   return { message: 'Password updated successfully' };
-// // }
-
-// }
-// auth.controller.ts
-import { Body, Controller, Get, Headers, Post, Req, SetMetadata, UseGuards } from '@nestjs/common';
+import { Body, Controller, Headers, Param, ParseIntPipe, Post, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
 import { UsersService } from "./users.service";
 import { RegisterDto } from "./dtos/register.dto";
 import { AuthRolesGuard } from '../guards/auth-roles.guard';
 import { ForgotPasswordDto } from './dtos/forgot-password.dto';
 import { VerifyCodeDto } from './dtos/verify-code.dto';
-import { ResetPasswordDto } from './dtos/reset-password.dto';
+import { FileInterceptor } from '@nestjs/platform-express';
+import * as bcrypt from 'bcryptjs';
+import multer from 'multer';
+import * as fs from 'fs';
 
 @Controller("api/users")
 export class AuthController {
@@ -122,5 +65,43 @@ export class AuthController {
   ) {
     const result = await this.usersService.checkPassword(userId, password);
     return { valid: result };
+  }
+
+  @UseGuards(AuthRolesGuard)
+  @UseInterceptors(FileInterceptor('img', { storage: multer.memoryStorage() }))
+  @Post('auth/updateProfile/:id')
+  async uploadItem(
+    @Param('id', ParseIntPipe) userId: number,
+    @Body() formData: any,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
+    let data = { ...formData };
+    const removeImg =
+      formData.removeImg === 'true' || formData.removeImg === true;
+    if (removeImg) {
+      data.img = null;
+      delete data.removeImg;
+    } else if (file) {
+      const folderPath = `./public/assets/user`;
+      const fileExt = file.originalname.split('.').pop();
+      const fileName = `${Date.now()}.${fileExt}`;
+      const filePath = `${folderPath}/${fileName}`;
+
+      fs.writeFileSync(filePath, file.buffer);
+
+      const imageUrl = `http://192.168.1.121:5000/assets/user/${fileName}`;
+
+      data.img = imageUrl
+
+    }
+
+    if (data.password) {
+
+      const salt = await bcrypt.genSalt(10);
+      const hashedPassword = await bcrypt.hash(data?.password, salt);
+
+      data.password = hashedPassword;
+    }
+    return this.usersService.updateProfile(userId, data);
   }
 }

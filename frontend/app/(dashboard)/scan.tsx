@@ -13,7 +13,7 @@ import {
 } from "react-native-safe-area-context";
 const { width, height } = Dimensions.get("window");
 
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Colors } from "../../constants/Colors";
 import { translation } from "../../services/translateService";
 import * as ImagePicker from "expo-image-picker";
@@ -24,17 +24,27 @@ import { LinearGradient } from "expo-linear-gradient";
 import Loading from "../../components/loading";
 import { UserContext } from "../../services/auth/auth";
 import { AI } from "../../services/items/itemsService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import ConfirmModal from "../../components/ConfirmModal";
 
 const scan = () => {
   const insets = useSafeAreaInsets();
   const { refreshToken, token } = useContext(UserContext);
   const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
-  const [image, setImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Record<string, any> | null>(null);
   const {} = useContext(UserContext);
+  const [showModal, setShowModal] = useState(false);
   const data = result;
+
+  useEffect(() => {
+    const loadAiResult = async () => {
+      const aiResult = await AsyncStorage.getItem("aiResult");
+      if (aiResult) setResult(JSON.parse(aiResult));
+    };
+    loadAiResult();
+  }, []);
 
   const pickImage = async () => {
     const form = new FormData();
@@ -54,7 +64,6 @@ const scan = () => {
     });
 
     if (!result.canceled && result.assets.length > 0) {
-      setImage(result.assets[0].uri);
       const fileType = result.assets[0].uri.endsWith(".png")
         ? "image/png"
         : "image/jpeg";
@@ -64,26 +73,39 @@ const scan = () => {
         type: fileType,
         name: result.assets[0].uri.split("/").pop(),
       } as any);
+
+      setLoading(true);
+      const data = await AI(token, refreshToken, form);
+
+      if (!data.success && data.error === "LOGOUT_REQUIRED") {
+        ToastMessages.error(translation("errors.logout_required"));
+        setLoading(false);
+        return;
+      }
+
+      if (!data.success) {
+        ToastMessages.error(translation("errors.server_error"));
+        setLoading(false);
+        return;
+      }
+
+      if (data.data) {
+        const aiResult = data.data;
+        aiResult.img = result.assets[0].uri;
+        setResult(aiResult);
+        await AsyncStorage.setItem("aiResult", JSON.stringify(aiResult));
+        setLoading(false);
+      }
     }
+  };
+
+  const handledelete = async () => {
     setLoading(true);
-    const data = await AI(token, refreshToken, form);
-
-    if (!data.success && data.error === "LOGOUT_REQUIRED") {
-      ToastMessages.error(translation("errors.logout_required"));
+    setTimeout(async () => {
+      await AsyncStorage.removeItem("aiResult");
+      setResult(null);
       setLoading(false);
-      return;
-    }
-
-    if (!data.success) {
-      ToastMessages.error(translation("errors.server_error"));
-      setLoading(false);
-      return;
-    }
-
-    if (data.data) {
-      setResult(data.data);
-      setLoading(false);
-    }
+    }, 1500);
   };
 
   return (
@@ -147,22 +169,49 @@ const scan = () => {
           ) : (
             <>
               <View
-                style={{ marginLeft: width * 0.05, marginRight: width * 0.05 }}
+                style={{
+                  height: 200,
+                  width: width - width * 0.1,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginLeft: width * 0.05,
+                  marginRight: width * 0.05,
+                }}
               >
-                <View
-                  style={{
-                    height: 200,
-                    width: width - width * 0.1,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    // backgroundColor: "red",
-                  }}
-                >
-                  <Image
-                    source={{ uri: image }}
-                    style={{ borderRadius: 28, height: "100%", width: "100%" }}
-                    // resizeMode="contain"
-                  />
+                <Image
+                  source={{ uri: result.img }}
+                  style={{ borderRadius: 28, height: "100%", width: "100%" }}
+                  // resizeMode="contain"
+                />
+              </View>
+              <Spacer height={height * 0.02} />
+              <View
+                style={[
+                  styles.line,
+                  { backgroundColor: theme.lineBackgroundColor },
+                ]}
+              ></View>
+              <Spacer height={height * 0.02} />
+              <View>
+                <View style={styles.margin}>
+                  <Text
+                    style={[
+                      styles.mainText,
+                      {
+                        color: theme.primaryColor,
+                      },
+                    ]}
+                  >
+                    {translation("ai.analysis_result")}
+                  </Text>
+                  <View style={styles.subText}>
+                    <Text
+                      style={[styles.aiText, { color: theme.primaryColor }]}
+                    >{`${translation("ai.plant")}: ${data?.plant}`}</Text>
+                    <Text
+                      style={[styles.aiText, { color: theme.primaryColor }]}
+                    >{`${translation("ai.status")}: ${data?.status}`}</Text>
+                  </View>
                 </View>
                 <Spacer height={height * 0.02} />
                 <View
@@ -172,230 +221,227 @@ const scan = () => {
                   ]}
                 ></View>
                 <Spacer height={height * 0.02} />
-                <View>
-                  <View>
+                <View style={styles.margin}>
+                  <Text
+                    style={[
+                      styles.mainText,
+                      {
+                        color: theme.primaryColor,
+                      },
+                    ]}
+                  >
+                    {data?.symptoms
+                      ? translation("ai.disease")
+                      : translation("ai.healthy")}
+                  </Text>
+                  <View style={styles.subText}>
                     <Text
-                      style={[
-                        styles.mainText,
-                        {
-                          color: theme.primaryColor,
-                        },
-                      ]}
+                      style={[styles.aiText, { color: theme.primaryColor }]}
                     >
-                      {translation("ai.analysis_result")}
+                      {data?.description}
                     </Text>
-                    <View style={styles.subText}>
-                      <Text
-                        style={[styles.aiText, { color: theme.primaryColor }]}
-                      >{`${translation("ai.plant")}: ${data?.plant}`}</Text>
-                      <Text
-                        style={[styles.aiText, { color: theme.primaryColor }]}
-                      >{`${translation("ai.status")}: ${data?.status}`}</Text>
+                  </View>
+                </View>
+                <Spacer height={height * 0.02} />
+                <View
+                  style={[
+                    styles.line,
+                    { backgroundColor: theme.lineBackgroundColor },
+                  ]}
+                ></View>
+                <View style={styles.margin}>
+                  <Text
+                    style={[
+                      styles.mainText,
+                      {
+                        color: theme.primaryColor,
+                      },
+                    ]}
+                  >
+                    {data?.symptoms
+                      ? translation("ai.disease_sympotoms")
+                      : translation("ai.healthy_sings")}
+                  </Text>
+                  <View style={styles.subText}>
+                    <View>
+                      {data?.symptoms
+                        ? Object.values(data?.symptoms).map(
+                            (symptom, index) => (
+                              <Text
+                                key={index}
+                                style={[
+                                  styles.aiText,
+                                  { color: theme.primaryColor },
+                                ]}
+                              >
+                                • {symptom as string}
+                              </Text>
+                            )
+                          )
+                        : Object.values(data?.health_signs).map(
+                            (healthSign, index) => (
+                              <Text
+                                key={index}
+                                style={[
+                                  styles.aiText,
+                                  { color: theme.primaryColor },
+                                ]}
+                              >
+                                • {healthSign as string}
+                              </Text>
+                            )
+                          )}
                     </View>
                   </View>
-                  <Spacer height={height * 0.02} />
-                  <View
+                </View>
+                <Spacer height={height * 0.02} />
+                <View
+                  style={[
+                    styles.line,
+                    { backgroundColor: theme.lineBackgroundColor },
+                  ]}
+                ></View>
+                <View style={styles.margin}>
+                  <Text
                     style={[
-                      styles.line,
-                      { backgroundColor: theme.lineBackgroundColor },
+                      styles.mainText,
+                      {
+                        color: theme.primaryColor,
+                      },
                     ]}
-                  ></View>
-                  <Spacer height={height * 0.02} />
-                  <View>
-                    <Text
-                      style={[
-                        styles.mainText,
-                        {
-                          color: theme.primaryColor,
-                        },
-                      ]}
-                    >
+                  >
+                    {data?.symptoms
+                      ? translation("ai.disease_treat")
+                      : translation("ai.healthy_care")}
+                  </Text>
+                  <View style={styles.subText}>
+                    <View>
                       {data?.symptoms
-                        ? translation("ai.disease")
-                        : translation("ai.healthy")}
-                    </Text>
-                    <View style={styles.subText}>
+                        ? Object.values(data?.treatments).map(
+                            (teratment, index) => (
+                              <Text
+                                key={index}
+                                style={[
+                                  styles.aiText,
+                                  { color: theme.primaryColor },
+                                ]}
+                              >
+                                • {teratment as string}
+                              </Text>
+                            )
+                          )
+                        : Object.values(data?.maintenances).map(
+                            (maintenance, index) => (
+                              <Text
+                                key={index}
+                                style={[
+                                  styles.aiText,
+                                  { color: theme.primaryColor },
+                                ]}
+                              >
+                                • {maintenance as string}
+                              </Text>
+                            )
+                          )}
+                    </View>
+                  </View>
+                </View>
+                <Spacer height={height * 0.02} />
+                <View
+                  style={[
+                    styles.line,
+                    { backgroundColor: theme.lineBackgroundColor },
+                  ]}
+                ></View>
+                <View style={styles.margin}>
+                  <Text
+                    style={[
+                      styles.mainText,
+                      {
+                        color: theme.primaryColor,
+                      },
+                    ]}
+                  >
+                    {translation("ai.prevention")}
+                  </Text>
+                  <View style={styles.subText}>
+                    <View>
+                      {Object.values(data?.preventions).map(
+                        (prevention, index) => (
+                          <Text
+                            key={index}
+                            style={[
+                              styles.aiText,
+                              { color: theme.primaryColor },
+                            ]}
+                          >
+                            • {prevention as string}
+                          </Text>
+                        )
+                      )}
+                    </View>
+                  </View>
+                </View>
+                <Spacer height={height * 0.02} />
+                <View
+                  style={[
+                    styles.line,
+                    { backgroundColor: theme.lineBackgroundColor },
+                  ]}
+                ></View>
+                <View style={styles.margin}>
+                  <Text
+                    style={[
+                      styles.mainText,
+                      {
+                        color: theme.primaryColor,
+                      },
+                    ]}
+                  >
+                    {translation("ai.quick_note")}
+                  </Text>
+                  <View style={styles.subText}>
+                    <View>
                       <Text
                         style={[styles.aiText, { color: theme.primaryColor }]}
                       >
-                        {data?.description}
+                        • {data?.quick_note}
                       </Text>
-                    </View>
-                  </View>
-                  <Spacer height={height * 0.02} />
-                  <View
-                    style={[
-                      styles.line,
-                      { backgroundColor: theme.lineBackgroundColor },
-                    ]}
-                  ></View>
-                  <View>
-                    <Text
-                      style={[
-                        styles.mainText,
-                        {
-                          color: theme.primaryColor,
-                        },
-                      ]}
-                    >
-                      {data?.symptoms
-                        ? translation("ai.disease_sympotoms")
-                        : translation("ai.healthy_sings")}
-                    </Text>
-                    <View style={styles.subText}>
-                      <View>
-                        {data?.symptoms
-                          ? Object.values(data?.symptoms).map(
-                              (symptom, index) => (
-                                <Text
-                                  key={index}
-                                  style={[
-                                    styles.aiText,
-                                    { color: theme.primaryColor },
-                                  ]}
-                                >
-                                  • {symptom as string}
-                                </Text>
-                              )
-                            )
-                          : Object.values(data?.health_signs).map(
-                              (healthSign, index) => (
-                                <Text
-                                  key={index}
-                                  style={[
-                                    styles.aiText,
-                                    { color: theme.primaryColor },
-                                  ]}
-                                >
-                                  • {healthSign as string}
-                                </Text>
-                              )
-                            )}
-                      </View>
-                    </View>
-                  </View>
-                  <Spacer height={height * 0.02} />
-                  <View
-                    style={[
-                      styles.line,
-                      { backgroundColor: theme.lineBackgroundColor },
-                    ]}
-                  ></View>
-                  <View>
-                    <Text
-                      style={[
-                        styles.mainText,
-                        {
-                          color: theme.primaryColor,
-                        },
-                      ]}
-                    >
-                      {data?.symptoms
-                        ? translation("ai.disease_treat")
-                        : translation("ai.healthy_care")}
-                    </Text>
-                    <View style={styles.subText}>
-                      <View>
-                        {data?.symptoms
-                          ? Object.values(data?.treatments).map(
-                              (teratment, index) => (
-                                <Text
-                                  key={index}
-                                  style={[
-                                    styles.aiText,
-                                    { color: theme.primaryColor },
-                                  ]}
-                                >
-                                  • {teratment as string}
-                                </Text>
-                              )
-                            )
-                          : Object.values(data?.maintenances).map(
-                              (maintenance, index) => (
-                                <Text
-                                  key={index}
-                                  style={[
-                                    styles.aiText,
-                                    { color: theme.primaryColor },
-                                  ]}
-                                >
-                                  • {maintenance as string}
-                                </Text>
-                              )
-                            )}
-                      </View>
-                    </View>
-                  </View>
-                  <Spacer height={height * 0.02} />
-                  <View
-                    style={[
-                      styles.line,
-                      { backgroundColor: theme.lineBackgroundColor },
-                    ]}
-                  ></View>
-                  <View>
-                    <Text
-                      style={[
-                        styles.mainText,
-                        {
-                          color: theme.primaryColor,
-                        },
-                      ]}
-                    >
-                      {translation("ai.prevention")}
-                    </Text>
-                    <View style={styles.subText}>
-                      <View>
-                        {Object.values(data?.preventions).map(
-                          (prevention, index) => (
-                            <Text
-                              key={index}
-                              style={[
-                                styles.aiText,
-                                { color: theme.primaryColor },
-                              ]}
-                            >
-                              • {prevention as string}
-                            </Text>
-                          )
-                        )}
-                      </View>
-                    </View>
-                  </View>
-                  <Spacer height={height * 0.02} />
-                  <View
-                    style={[
-                      styles.line,
-                      { backgroundColor: theme.lineBackgroundColor },
-                    ]}
-                  ></View>
-                  <View>
-                    <Text
-                      style={[
-                        styles.mainText,
-                        {
-                          color: theme.primaryColor,
-                        },
-                      ]}
-                    >
-                      {translation("ai.quick_note")}
-                    </Text>
-                    <View style={styles.subText}>
-                      <View>
-                        <Text
-                          style={[styles.aiText, { color: theme.primaryColor }]}
-                        >
-                          • {data?.quick_note}
-                        </Text>
-                      </View>
                     </View>
                   </View>
                 </View>
               </View>
+              <Spacer height={height * 0.02} />
+              <TouchableOpacity
+                onPress={() => setShowModal(true)}
+                style={{
+                  width: "100%",
+                  alignItems: "center",
+                  backgroundColor: "red",
+                  height: height * 0.05,
+                  justifyContent: "center",
+                  borderRadius: 10,
+                }}
+              >
+                <Text style={[styles.btnText, { color: "black" }]}>
+                  {translation("ai.delete")}
+                </Text>
+              </TouchableOpacity>
             </>
           )}
         </ScrollView>
       </SafeAreaView>
+      <ConfirmModal
+        visible={showModal}
+        message={translation("g.sure", {
+          Action: translation("g.delete"),
+        })}
+        onCancel={() => setShowModal(false)}
+        onConfirm={() => {
+          setShowModal(false);
+          handledelete();
+        }}
+      />
       <Loading text={"GreenSight"} visible={loading} />
     </>
   );
@@ -436,9 +482,6 @@ const styles = StyleSheet.create({
   },
   aiText: {
     fontSize: width * 0.04,
-    // fontFamily: Colors.primaryFontBold,
-    // width: width - 50,
-    // textAlign: "center",
   },
   mainText: {
     fontSize: width * 0.05,
@@ -446,5 +489,9 @@ const styles = StyleSheet.create({
   },
   subText: {
     marginLeft: width * 0.02,
+  },
+  margin: {
+    marginLeft: width * 0.05,
+    marginRight: width * 0.05,
   },
 });

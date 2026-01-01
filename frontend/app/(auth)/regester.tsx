@@ -42,6 +42,8 @@ export default function RegisterScreen() {
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   const [isPasswordAgainFocused, setIsPasswordAgainFocused] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordAgain, setShowPasswordAgain] = useState(false);
 
   const handleLogin = () => router.replace("/login");
   const handleRegister = async () => {
@@ -164,13 +166,33 @@ export default function RegisterScreen() {
               ]}
               placeholder={isPasswordFocused ? "" : translation("g.password")}
               placeholderTextColor={theme.inputTextColor}
-              secureTextEntry
+              secureTextEntry={!showPassword}
               value={password}
               onChangeText={setPassword}
               onFocus={() => setIsPasswordFocused(true)}
               onBlur={() => setIsPasswordFocused(false)}
               textAlign={isRTL ? "right" : "left"}
             />
+            <TouchableOpacity
+              onPress={() => setShowPassword((prev) => !prev)}
+              style={styles.eyeButton}
+            >
+              <Text style={{ fontSize: 18 }}>
+                {showPassword ? (
+                  <Image
+                    source={require("../../assets/profile/show_password.png")}
+                    resizeMode="contain"
+                    style={{ tintColor: theme.primaryColor }}
+                  />
+                ) : (
+                  <Image
+                    source={require("../../assets/profile/no_show_password.png")}
+                    style={{ tintColor: theme.primaryColor }}
+                    resizeMode="contain"
+                  />
+                )}
+              </Text>
+            </TouchableOpacity>
             <Image
               source={require("../../assets/auth/lockLogin.png")}
               style={[
@@ -192,13 +214,33 @@ export default function RegisterScreen() {
               ]}
               placeholder={translation("g.password_again")}
               placeholderTextColor={theme.inputTextColor}
-              secureTextEntry
+              secureTextEntry={!showPasswordAgain}
               value={passwordAgain}
               onChangeText={setPasswordAgain}
               onFocus={() => setIsPasswordAgainFocused(true)}
               onBlur={() => setIsPasswordAgainFocused(false)}
               textAlign={isRTL ? "right" : "left"}
             />
+            <TouchableOpacity
+              onPress={() => setShowPasswordAgain((prev) => !prev)}
+              style={styles.eyeButton}
+            >
+              <Text style={{ fontSize: 18 }}>
+                {showPasswordAgain ? (
+                  <Image
+                    source={require("../../assets/profile/show_password.png")}
+                    resizeMode="contain"
+                    style={{ tintColor: theme.primaryColor }}
+                  />
+                ) : (
+                  <Image
+                    source={require("../../assets/profile/no_show_password.png")}
+                    style={{ tintColor: theme.primaryColor }}
+                    resizeMode="contain"
+                  />
+                )}
+              </Text>
+            </TouchableOpacity>
             <Image
               source={require("../../assets/auth/lockLogin.png")}
               style={[
@@ -360,5 +402,11 @@ const styles = StyleSheet.create({
   },
   registerLink: {
     fontWeight: "bold",
+  },
+  eyeButton: {
+    position: "absolute",
+    right: -25,
+    height: "100%",
+    justifyContent: "center",
   },
 });

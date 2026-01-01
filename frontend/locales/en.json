@@ -55,6 +55,8 @@
     "confirm": "confirm",
     "wrong_password": "Wrong password",
     "verified_successfully": "Verified successfully",
+    "remove_image": "Remove",
+    "exit_edit_mode": "exit edit mode",
     "": ""
   },
   "login": {
@@ -170,11 +172,14 @@
     "healthy_care": "How to care it",
     "prevention": "🛡️ Prevention methods for the future",
     "quick_note": "📌 Quick Note",
+    "delete": "Delete",
     "": ""
   },
   "errors": {
     "server_error": "Server error, please try again later",
     "logout_required": "The session has ended, Pleace login again",
+    "password_not_match": "Password not match",
+    "password_length": "Password must be 6 characters or more",
     "": ""
   },
   "noInternet": {
@@ -182,6 +187,10 @@
     "no_internet_connection": "No Internet Connection",
     "check_your_connection_and_try_again": "check your connection and try again",
     "try_again": "Try Again",
+    "": ""
+  },
+  "profile": {
+    "update_profile": "Update profile successfully",
     "": ""
   }
 }

@@ -33,6 +33,7 @@ export default function LoginScreen() {
   const [isEmailFocused, setIsEmailFocused] = useState(false);
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = async () => {
     if (userCtx && email && password) {
@@ -110,13 +111,33 @@ export default function LoginScreen() {
                 ]}
                 placeholder={isPasswordFocused ? "" : translation("g.password")}
                 placeholderTextColor={theme.inputTextColor}
-                secureTextEntry
+                secureTextEntry={!showPassword}
                 value={password}
                 onChangeText={setPassword}
                 onFocus={() => setIsPasswordFocused(true)}
                 onBlur={() => setIsPasswordFocused(false)}
                 textAlign={isRTL ? "right" : "left"}
               />
+              <TouchableOpacity
+                onPress={() => setShowPassword((prev) => !prev)}
+                style={styles.eyeButton}
+              >
+                <Text style={{ fontSize: 18 }}>
+                  {showPassword ? (
+                    <Image
+                      source={require("../../assets/profile/show_password.png")}
+                      resizeMode="contain"
+                      style={{ tintColor: theme.primaryColor }}
+                    />
+                  ) : (
+                    <Image
+                      source={require("../../assets/profile/no_show_password.png")}
+                      style={{ tintColor: theme.primaryColor }}
+                      resizeMode="contain"
+                    />
+                  )}
+                </Text>
+              </TouchableOpacity>
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
                 style={[
@@ -176,9 +197,12 @@ export default function LoginScreen() {
               />
             </View>
 
-            <Text style={styles.registerText}>
+            <Text style={[styles.registerText, { color: theme.primaryColor }]}>
               {translation("login.no_account")}{" "}
-              <Text onPress={handleRegister} style={styles.registerLink}>
+              <Text
+                onPress={handleRegister}
+                style={[styles.registerLink, { color: theme.primaryColor }]}
+              >
                 {translation("login.register_here")}
               </Text>
             </Text>
@@ -279,5 +303,11 @@ const styles = StyleSheet.create({
   },
   registerLink: {
     fontWeight: "bold",
+  },
+  eyeButton: {
+    position: "absolute",
+    right: -25,
+    height: "100%",
+    justifyContent: "center",
   },
 });

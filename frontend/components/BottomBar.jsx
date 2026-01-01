@@ -7,6 +7,7 @@ import { UserContext } from "../services/auth/auth";
 import { ThemeContext } from "../services/theme/theme";
 import ConfirmModal from "./ConfirmModal";
 import { translation } from "../services/translateService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const BottomBar = () => {
   const router = useRouter();
@@ -42,58 +43,64 @@ const BottomBar = () => {
     animateIcon(deleteLift, pathname === "/delete");
   }, [pathname]);
 
-  const handleHomePress = () => {
-    if (pathname !== "/main") {
-      if (pathname === "/scan") {
+  const handleGo = async () => {
+    await AsyncStorage.setItem("editMode", "false");
+    router.replace(path);
+  };
+
+  const handleHomePress = async () => {
+    const editMode = await AsyncStorage.getItem("editMode");
+    console.log(editMode);
+    if (pathname !== "/main")
+      if (pathname === "/profile" && editMode === "true") {
         setShowModal(true);
-        setPath("/(dashboard)/main");
+        setPath("/main");
       } else {
         router.push("/(dashboard)/main");
       }
-    }
   };
-  const handleDeletePress = () => {
-    if (pathname !== "/delete") {
-      if (pathname === "/scan") {
+  const handleDeletePress = async () => {
+    const editMode = await AsyncStorage.getItem("editMode");
+    if (pathname !== "/delete")
+      if (pathname === "/profile" && editMode === "true") {
         setShowModal(true);
-        setPath("/(dashboard)/delete");
+        setPath("/delete");
       } else {
         router.push("/(dashboard)/delete");
       }
-    }
   };
-  const handleScanPress = () => {
-    if (pathname !== "/scan") router.push("/(dashboard)/scan");
-  };
-  const handleAddPress = () => {
-    if (pathname !== "/add") {
-      if (pathname === "/scan") {
+  const handleScanPress = async () => {
+    const editMode = await AsyncStorage.getItem("editMode");
+    if (pathname !== "/scan")
+      if (pathname === "/profile" && editMode === "true") {
         setShowModal(true);
-        setPath("/(dashboard)/add");
+        setPath("/scan");
+      } else {
+        router.push("/(dashboard)/scan");
+      }
+  };
+  const handleAddPress = async () => {
+    const editMode = await AsyncStorage.getItem("editMode");
+    if (pathname !== "/add")
+      if (pathname === "/profile" && editMode === "true") {
+        setShowModal(true);
+        setPath("/add");
       } else {
         router.push("/(dashboard)/add");
       }
-    }
   };
-  const handleSavePress = () => {
-    if (pathname !== "/save") {
-      if (pathname === "/scan") {
+  const handleSavePress = async () => {
+    const editMode = await AsyncStorage.getItem("editMode");
+    if (pathname !== "/save")
+      if (pathname === "/profile" && editMode === "true") {
         setShowModal(true);
-        setPath("/(dashboard)/save");
+        setPath("/save");
       } else {
         router.push("/(dashboard)/save");
       }
-    }
   };
   const handleProfilePress = () => {
-    if (pathname !== "/profile") {
-      if (pathname === "/scan") {
-        setShowModal(true);
-        setPath("/(dashboard)/profile");
-      } else {
-        router.push("/(dashboard)/profile");
-      }
-    }
+    if (pathname !== "/profile") router.push("/(dashboard)/profile");
   };
 
   return (
@@ -289,12 +296,12 @@ const BottomBar = () => {
       <ConfirmModal
         visible={showModal}
         message={`${translation("g.sure", {
-          Action: translation("g.out"),
-        })} ${translation("g.ai_data_lost")}`}
+          Action: translation("g.exit_edit_mode"),
+        })}`}
         onCancel={() => setShowModal(false)}
         onConfirm={() => {
           setShowModal(false);
-          router.replace(path);
+          handleGo();
         }}
       />
     </>

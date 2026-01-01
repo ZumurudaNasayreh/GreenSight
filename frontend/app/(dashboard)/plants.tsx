@@ -1,9 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import {
-  View,
-  StyleSheet,
-  Dimensions,
-} from "react-native";
+import { View, StyleSheet, Dimensions } from "react-native";
 import Items from "../../components/Items";
 import { translation } from "../../services/translateService";
 import { router } from "expo-router";
@@ -16,10 +12,10 @@ const { width } = Dimensions.get("window");
 const PLANTS_KEY = "plants_cache";
 const UPDATED_KEY = "plants_last_updated";
 import { getAllPlants } from "../../services/items/itemsService";
-import ErrorModal from "../../components/errorModal";
 import { ThemeContext } from "../../services/theme/theme";
 import { ToastMessages } from "../../services/ToastService";
 import Error from "../../components/502";
+import ConfirmModal from "../../components/ConfirmModal";
 
 export default function ProductList() {
   const [plants, setPlants] = useState([]);
@@ -85,18 +81,18 @@ export default function ProductList() {
 
     getData();
   }, [token, refreshToken, user?.id]);
-
   const handleLogout = async () => {
     setModelShow(false);
     setLoading(true);
     const data = await logout(token, refreshToken);
     if (data) {
+      setLoading(false);
       router.replace("/login");
+      return;
     }
     setLoading(false);
     return;
   };
-
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: theme.backgroundColor }]}
@@ -119,7 +115,11 @@ export default function ProductList() {
       )}
 
       <Loading text={"GreenSight"} visible={loading} />
-      <ErrorModal visible={modelShow} onConfirm={handleLogout} />
+      <ConfirmModal
+        visible={modelShow}
+        isLogout={true}
+        onConfirm={handleLogout}
+      />
     </SafeAreaView>
   );
 }

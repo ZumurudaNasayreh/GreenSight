@@ -38,7 +38,7 @@
 
 //   // الحقول المحلية
 //   const [image, setImage] = useState<string | null>(null); // uri للصورة (محلي أو remote)
-//   const [username, setUsername] = useState("");
+//   const [userName, setUsername] = useState("");
 //   const [email, setEmail] = useState("");
 //   const [currentPassword, setCurrentPassword] = useState("");
 //   const [newPassword, setNewPassword] = useState("");
@@ -127,7 +127,7 @@
 //     // console.log('call');
 
 //     // تحقق سريع على الفورنت
-//     if (!username || !email) {
+//     if (!userName || !email) {
 //       Alert.alert(
 //         translation("g.fill_required") || "Please fill required fields"
 //       );
@@ -162,7 +162,7 @@
 //       // إذا عندك endpoint لرفع ملف بصيغة form-data
 //       // سنبني FormData ونرفقه
 //       const formData = new FormData();
-//       formData.append("username", username);
+//       formData.append("userName", userName);
 //       formData.append("email", email);
 
 //       // أضف تغييرات ثيم (مثال) — عدّل حسب احتياجاتك
@@ -312,8 +312,8 @@
 //               </TouchableOpacity>
 //             </View>
 
-//             <Text style={styles.username}>
-//               {username || translation("g.user")}
+//             <Text style={styles.userName}>
+//               {userName || translation("g.user")}
 //             </Text>
 //           </View>
 
@@ -335,7 +335,7 @@
 //                   color: theme.nameText,
 //                 },
 //               ]}
-//               value={username}
+//               value={userName}
 //               onChangeText={setUsername}
 //               textAlign={isRTL ? "right" : "left"}
 //               placeholder={translation("g.enter_name")}
@@ -509,7 +509,7 @@
 //     marginTop: -70,
 //     marginBottom: 20,
 //   },
-//   username: {
+//   userName: {
 //     fontFamily: Colors.primaryFontBold,
 //     fontSize: 22,
 //     marginTop: 10,
@@ -629,7 +629,6 @@ import {
   Dimensions,
   Pressable,
   Alert,
-  ActivityIndicator,
   Switch,
 } from "react-native";
 import { useRouter } from "expo-router";
@@ -645,6 +644,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Loading from "../../components/loading";
 import { ThemeContext } from "../../services/theme/theme";
 import { ToastMessages } from "../../services/ToastService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const { width, height } = Dimensions.get("window");
 
@@ -658,8 +658,8 @@ export default function Profile() {
   const isRTL = i18n.language === "ar";
 
   // state
-  const [image, setImage] = useState<string | null>(null);
-  const [username, setUsername] = useState("");
+  const [image, setImage] = useState("");
+  const [userName, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -669,11 +669,17 @@ export default function Profile() {
   const [saving, setSaving] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [showErrorModel, setShowErrorModel] = useState(false);
   const [imageChanged, setImageChanged] = useState(false);
   const [editProfile, setEditProfile] = useState(false);
   const [error, setError] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [initialData, setInitialData] = useState({
+    userName: "",
+    email: "",
+    image: "",
+  });
 
   // fill data from context
   useEffect(() => {
@@ -682,10 +688,26 @@ export default function Profile() {
       setUsername(u.userName);
       setEmail(u.email ?? "");
       setIsActive(Boolean(active));
-      if (u.avatarUrl) setImage(u.avatarUrl);
-      else if (u.photo) setImage(u.photo);
+      setImage(u.image ?? "");
+      setInitialData({
+        userName: u.userName,
+        email: u.email,
+        image: u.image ?? "",
+      });
     }
   }, [userCtx?.user]);
+
+  useEffect(() => {
+    const hasChanges =
+      userName !== initialData.userName ||
+      email !== initialData.email ||
+      image !== initialData.image ||
+      (newPassword.length > 0 &&
+        confirmPassword.length > 0 &&
+        newPassword.length === confirmPassword.length);
+
+    setSaving(hasChanges);
+  }, [userName, email, newPassword, confirmPassword, initialData, image]);
 
   // pick image
   const pickImage = async () => {
@@ -709,7 +731,6 @@ export default function Profile() {
     }
   };
 
-  // toggle theme
   const toggleHandler = async () => {
     setLoading(true);
     setIsActive((prev) => !prev);
@@ -719,82 +740,66 @@ export default function Profile() {
 
   // update profile
   const handleUpdateProfile = async () => {
-    if (!username || !email) {
-      Alert.alert(translation("g.fill_required"));
+    setShowModal(false);
+    setLoading(true);
+    const form = new FormData();
+    if (userName !== initialData.userName) form.append("userName", userName);
+    if (email !== initialData.email) form.append("email", email);
+    if (image !== initialData.image) {
+      if (!image) {
+        form.append("removeImg", "true");
+      } else {
+        const fileType = image.endsWith(".png") ? "image/png" : "image/jpeg";
+
+        form.append("img", {
+          uri: image,
+          type: fileType,
+          name: image.split("/").pop(),
+        } as any);
+      }
+    }
+    if (newPassword.length > 0) {
+      if (newPassword !== confirmPassword) {
+        ToastMessages.error(translation("errors.password_not_match"));
+        setLoading(false);
+        return;
+      } else if (newPassword.length < 6) {
+        ToastMessages.error(translation("errors.password_length"));
+        setLoading(false);
+        return;
+      } else {
+        form.append("password", newPassword);
+      }
+    }
+    console.log(form);
+
+    const data = await userCtx.updateSetting(form);
+    if (!data.success) {
+      if (data.error === "LOGOUT_REQUIRED") {
+        ToastMessages.error(translation("errors.logout_required"));
+        setLoading(false);
+        setShowErrorModel(true);
+        return;
+      }
+      ToastMessages.error(translation("errors.server_error"));
+      setLoading(false);
       return;
     }
-
-    if (newPassword || confirmPassword) {
-      if (!currentPassword) {
-        Alert.alert(translation("g.enter_current_password"));
-        return;
-      }
-      if (newPassword !== confirmPassword) {
-        Alert.alert(translation("g.passwords_not_match"));
-        return;
-      }
-      if (newPassword.length < 6) {
-        Alert.alert(translation("g.password_length"));
-        return;
-      }
-    }
-
-    setSaving(true);
-
-    try {
-      const formData = new FormData();
-      formData.append("username", username);
-      formData.append("email", email);
-      formData.append("settings", JSON.stringify({ darkMode: isActive }));
-
-      if (newPassword && currentPassword) {
-        formData.append("currentPassword", currentPassword);
-        formData.append("newPassword", newPassword);
-      }
-
-      if (imageChanged && image) {
-        const fileName = image.split("/").pop() ?? "avatar.jpg";
-        const ext = fileName.split(".").pop()?.toLowerCase();
-        const type = ext === "png" ? "image/png" : "image/jpeg";
-
-        // @ts-ignore
-        formData.append("avatar", {
-          uri: image,
-          name: fileName,
-          type,
-        });
-      }
-
-      const token = userCtx?.token;
-
-      const res = await fetch("https://your-backend.example.com/api/users/me", {
-        method: "PUT",
-        headers: {
-          Accept: "application/json",
-          Authorization: token ? `Bearer ${token}` : "",
-        },
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => null);
-        throw new Error(err?.message || "Update failed");
-      }
-
-      const updatedUser = await res.json();
-      userCtx?.setUser?.(updatedUser);
-
-      Alert.alert(translation("g.profile_updated"));
-      setCurrentPassword("");
-      setNewPassword("");
-      setConfirmPassword("");
-      setImageChanged(false);
-    } catch (err: any) {
-      Alert.alert(translation("g.update_failed"), err.message || "");
-    } finally {
-      setSaving(false);
-      setShowModal(false);
-    }
+    ToastMessages.success(translation("profile.update_profile"));
+    setInitialData({
+      userName,
+      email,
+      image,
+    });
+    userCtx.updateUser({
+      userName,
+      email,
+      image,
+    });
+    setEditProfile(false);
+    await AsyncStorage.setItem("editMode", "false");
+    setSaving(false);
+    setLoading(false);
   };
 
   const handleLogout = async () => {
@@ -813,13 +818,13 @@ export default function Profile() {
   const handleCheckPassword = async (password) => {
     setLoading(true);
     const data = await userCtx.checkPassword(password);
-    console.log(data);
     if (data.error === "LOGOUT_REQUIRED") {
-      await handleLogout();
+      setLoading(false);
+      setShowErrorModel(true);
+      ToastMessages.error(translation("errors.logout_required"));
       return;
     }
     if (data.error === "SERVER_ERROR") {
-      // await handleLogout();
       setLoading(false);
       return;
     }
@@ -830,16 +835,14 @@ export default function Profile() {
     }
     ToastMessages.success(translation("g.verified_successfully"));
     setEditProfile(true);
+    await AsyncStorage.setItem("editMode", "true");
     setShowEditModal(false);
     setLoading(false);
+  };
 
-    // setError("wrong_password");
-    // setLoading(true);
-    // const data = await userCtx.logout(userCtx.token, userCtx.refreshToken);
-    // if (data) {
-    //   router.replace("/login");
-    // }
-    // setLoading(false);
+  const handleRemoveImage = () => {
+    setImage("");
+    setImageChanged(true);
   };
 
   return (
@@ -923,9 +926,16 @@ export default function Profile() {
                 </Pressable>
               )}
             </View>
+            {editProfile && image && (
+              <TouchableOpacity onPress={handleRemoveImage}>
+                <Text style={{ color: "red", marginTop: 8 }}>
+                  {translation("g.remove_image")}
+                </Text>
+              </TouchableOpacity>
+            )}
 
-            <Text style={[styles.username, { color: theme.primaryColor }]}>
-              {username || translation("g.user")}
+            <Text style={[styles.userName, { color: theme.primaryColor }]}>
+              {userName || translation("g.user")}
             </Text>
           </View>
 
@@ -941,6 +951,10 @@ export default function Profile() {
               style={{ width: "100%", alignItems: "center" }}
               pointerEvents={editProfile ? "auto" : "none"}
             >
+              <Text style={[styles.label, { color: theme.primaryColor }]}>
+                {translation("g.user_name")}
+              </Text>
+              <Spacer height={10} />
               <TextInput
                 style={[
                   styles.input,
@@ -950,11 +964,15 @@ export default function Profile() {
                     borderColor: theme.outlineColor,
                   },
                 ]}
-                value={username}
+                value={userName}
                 onChangeText={setUsername}
                 textAlign={isRTL ? "right" : "left"}
                 placeholder={translation("g.enter_name")}
               />
+              <Spacer height={10} />
+              <Text style={[styles.label, { color: theme.primaryColor }]}>
+                {translation("g.email")}
+              </Text>
               <Spacer height={10} />
               <TextInput
                 style={[
@@ -1085,31 +1103,20 @@ export default function Profile() {
                   theme.linearGradientColorOne,
                   theme.linearGradientColorTwo,
                 ]}
-                style={{ borderRadius: 16 }}
+                style={{ borderRadius: 16, opacity: !saving ? 0.5 : 1 }}
               >
                 <TouchableOpacity
-                  onPress={() => setShowModal(true)}
-                  disabled={saving}
+                  onPress={!saving ? null : () => setShowModal(true)}
+                  disabled={!saving}
                 >
                   <Text style={[styles.btn, { color: theme.btnTextColor }]}>
                     {saving
-                      ? translation("g.saving")
+                      ? translation("g.save")
                       : translation("g.update_profile")}
                   </Text>
                 </TouchableOpacity>
               </LinearGradient>
             </View>
-
-            <ConfirmModal
-              visible={showModal}
-              message={translation("g.sure", {
-                Action: translation("g.update_profile"),
-              })}
-              onCancel={() => setShowModal(false)}
-              onConfirm={handleUpdateProfile}
-            />
-
-            {saving && <ActivityIndicator style={{ marginTop: 12 }} />}
           </View>
         </View>
       </ScrollView>
@@ -1122,6 +1129,19 @@ export default function Profile() {
           handleCheckPassword(password);
         }}
         onCancel={() => setShowEditModal(false)}
+      />
+      <ConfirmModal
+        visible={showModal}
+        message={translation("g.sure", {
+          Action: translation("g.update_profile"),
+        })}
+        onCancel={() => setShowModal(false)}
+        onConfirm={handleUpdateProfile}
+      />
+      <ConfirmModal
+        visible={showErrorModel}
+        isLogout={true}
+        onConfirm={handleLogout}
       />
       <Loading text="GreenSight" visible={loading} />
     </SafeAreaView>
@@ -1152,7 +1172,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: -70,
   },
-  username: {
+  userName: {
     fontFamily: Colors.primaryFontBold,
     fontSize: 22,
     marginTop: 10,

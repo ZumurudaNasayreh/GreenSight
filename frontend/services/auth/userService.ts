@@ -62,6 +62,38 @@ export async function post(url: string, body: any, headers: any = {}) {
   }
 }
 
+export async function postFormData(url: string, formData: FormData, headers: any = {}) {
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        ...headers,
+      },
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    const newAccessToken = response.headers.get('x-access-token');
+    if (newAccessToken) {
+      await AsyncStorage.setItem("token", newAccessToken);
+    }
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data.message || "Something went wrong",
+      };
+    }
+
+    return { success: true, ...data };
+  } catch (err) {
+    return {
+      success: false,
+      message: translation("errors.server_error"),
+    };
+  }
+}
 
 export async function loginUser(email: string, password: string) {
   return await post(`${API_URL}/login`, { email, password }, { 'Content-Type': 'application/json' });
@@ -109,10 +141,34 @@ export async function checkPasswordToEditProfile(token: string, refreshToken: st
       ToastMessages.error(translation("errors.logout_required"));
       return { success: false, error: "LOGOUT_REQUIRED" };
     }
-
+    console.log(data.message);
     ToastMessages.error(translation("errors.server_error"));
     return { success: false, error: "SERVER_ERROR" };
   }
 
-  return {  success: data.valid, error: null };
+  return { success: data.valid, error: null };
 }
+
+export async function updateProfile(token: string, refreshToken: string, formData: FormData, userId: number) {
+  console.log(formData);
+  const data = await postFormData(
+    `${API_URL}/updateProfile/${userId}`,
+    formData,
+    {
+      Authorization: `Bearer ${token}`,
+      "x-refresh-token": refreshToken,
+    }
+  );
+
+  if (!data.success) {
+    console.log(data);
+    if (data.message === "Refresh token expired or invalid") {
+      return { success: false, error: "LOGOUT_REQUIRED" };
+    }
+    return { success: false, error: "SERVER_ERROR" };
+  }
+
+
+  return { success: true, error: null };
+}
+
