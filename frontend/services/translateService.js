@@ -11,14 +11,12 @@ export const languagesResources = {
   ar: { translation: ar },
 };
 
-// ✅ تحديد لغة الجهاز
 const locales = Localization.getLocales();
 const deviceLang = locales.length > 0 ? locales[0].languageCode : "en";
 
-// ✅ تحديد إذا اللغة عربية أو لا
+// const isRTL = false;
 const isRTL = deviceLang === "ar";
 
-// ✅ ضبط اتجاه التطبيق (مهم جداً للأجهزة الحقيقية)
 if (I18nManager.isRTL !== isRTL) {
   I18nManager.allowRTL(isRTL);
   I18nManager.forceRTL(isRTL);
@@ -27,8 +25,6 @@ if (I18nManager.isRTL !== isRTL) {
 }
 
 
-
-// ✅ تهيئة i18next
 i18next.use(initReactI18next).init({
   compatibilityJSON: "v4",
   lng: isRTL ? "ar" : "en",
@@ -62,7 +58,6 @@ export const translation = (key, params = {}) => {
   return translated;
 };
 
-// ✅ نصدّر حالة الاتجاه لتستخدمها في التصاميم
 export const isAppRTL = isRTL;
 
 export default i18next;

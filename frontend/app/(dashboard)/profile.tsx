@@ -781,6 +781,11 @@ export default function Profile() {
         setShowErrorModel(true);
         return;
       }
+      if (data.error === "EMAIL_EXISTS") {
+        ToastMessages.error(translation("errors.email_exists"));
+        setLoading(false);
+        return;
+      }
       ToastMessages.error(translation("errors.server_error"));
       setLoading(false);
       return;
@@ -967,7 +972,6 @@ export default function Profile() {
                 value={userName}
                 onChangeText={setUsername}
                 textAlign={isRTL ? "right" : "left"}
-                placeholder={translation("g.enter_name")}
               />
               <Spacer height={10} />
               <Text style={[styles.label, { color: theme.primaryColor }]}>
@@ -987,7 +991,6 @@ export default function Profile() {
                 onChangeText={setEmail}
                 keyboardType="email-address"
                 textAlign={isRTL ? "right" : "left"}
-                placeholder={translation("g.enter_email")}
               />
               <Spacer height={10} />
               {editProfile && (

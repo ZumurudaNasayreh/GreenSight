@@ -5,10 +5,10 @@
     "user_name": "Username",
     "password": "Password",
     "password_again": "Password again",
-    "title_one": "Welcome To Flora Sense",
+    "title_one": "Welcome To Green Sight",
     "about_one": "Caring for your plants has never been easier 🌱",
     "title_two": "Are you ready to learn more about our app?",
-    "about_two": "Upload a photo of your plant, and our AI will tell you:\n1) if it’s healthy,\n2) what disease it might have,\n3) its name, and\n4) how to care for it.",
+    "about_two": "Upload a photo of your plant, and our AI will tell you:\n1) if it’s healthy\n2) what disease it might have\n3) its name and\n4) how to care for it",
     "title_three": "You can also:",
     "about_three": "1) Explore different types of plants and learn about them.\n\n2) Discover fertilizers and pesticides with helpful tips.\n\n3) You can donate money, plants, or your time to help make Jordan green.",
     "next": "Next",
@@ -50,7 +50,6 @@
     "permission_needed": "Permission needed",
     "out": "Out",
     "ai_data_lost": "The results of AI will be deleted!",
-    "edit_profile": "To edit your profile, please enter your password",
     "later": "later",
     "confirm": "confirm",
     "wrong_password": "Wrong password",
@@ -180,6 +179,7 @@
     "logout_required": "The session has ended, Pleace login again",
     "password_not_match": "Password not match",
     "password_length": "Password must be 6 characters or more",
+    "email_exists": "The email already exists",
     "": ""
   },
   "noInternet": {
@@ -191,6 +191,7 @@
   },
   "profile": {
     "update_profile": "Update profile successfully",
+    "edit_profile": "To edit your profile, please enter your password",
     "": ""
   }
 }

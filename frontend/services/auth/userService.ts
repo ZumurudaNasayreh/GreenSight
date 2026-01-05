@@ -165,6 +165,9 @@ export async function updateProfile(token: string, refreshToken: string, formDat
     if (data.message === "Refresh token expired or invalid") {
       return { success: false, error: "LOGOUT_REQUIRED" };
     }
+    if (data.message === "email already exists") {
+      return { success: false, error: "EMAIL_EXISTS" };
+    }
     return { success: false, error: "SERVER_ERROR" };
   }
 

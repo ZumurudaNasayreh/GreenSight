@@ -51,6 +51,9 @@ export default function RegisterScreen() {
       if (password != passwordAgain) {
         ToastMessages.error(translation("register.password_not_match"));
         return;
+      }else if (password.length < 6) {
+        ToastMessages.error(translation("errors.password_length"));
+        return;
       }
       setLoading(true);
       const data = await userCtx.register(email, password, userName);
