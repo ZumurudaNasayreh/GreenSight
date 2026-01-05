@@ -1,4 +1,3 @@
-# trainingllmV2_final_mixup_controlled_b3_vfinal.py
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, WeightedRandomSampler
@@ -15,10 +14,6 @@ import random
 
 os.environ["NO_ALBUMENTATIONS_UPDATE"] = "1"
 
-
-# -----------------------------
-# NoiseLayer (بقي كما هو)
-# -----------------------------
 class NoiseLayer(nn.Module):
     def __init__(self, std=0.08):
         super().__init__()
@@ -29,7 +24,6 @@ class NoiseLayer(nn.Module):
             return x + torch.randn_like(x) * (self.std)
         return x
 
-
 def gradient_centralization(model):
     for p in model.parameters():
         if p.grad is None:
@@ -38,7 +32,6 @@ def gradient_centralization(model):
         if g.dim() > 1:
             g_mean = g.mean(dim=tuple(range(1, g.dim())), keepdim=True)
             p.grad.data = g - g_mean
-
 
 class EMA:
     def __init__(self, model, decay=0.9999, device=torch.device("cpu")):
@@ -62,10 +55,6 @@ class EMA:
         self.model.load_state_dict(sd)
         self.model.to(self.device)
 
-
-# =========================
-# MixUp / CutMix helpers (بقيت كما هي)
-# =========================
 def rand_bbox(size, lam):
     W, H = size[2], size[3]
     cut_rat = np.sqrt(1. - lam)
@@ -77,14 +66,12 @@ def rand_bbox(size, lam):
     bby2 = np.clip(cy + cut_h // 2, 0, H)
     return bbx1, bby1, bbx2, bby2
 
-
 def mixup_data(x, y, alpha=0.4):
     lam = np.random.beta(alpha, alpha)
     index = torch.randperm(x.size(0)).to(x.device)
     mixed_x = lam * x + (1 - lam) * x[index, :]
     y_a, y_b = y, y[index]
     return mixed_x, y_a, y_b, lam
-
 
 def cutmix_data(x, y, alpha=1.0):
     lam = np.random.beta(alpha, alpha)
@@ -95,10 +82,8 @@ def cutmix_data(x, y, alpha=1.0):
     lam = 1 - ((bbx2 - bbx1) * (bby2 - bby1) / (x.size(-1) * x.size(-2)))
     return x, y_a, y_b, lam
 
-
 def criterion_mixup_cutmix(criterion, pred, y_a, y_b, lam):
     return lam * criterion(pred, y_a) + (1 - lam) * criterion(pred, y_b)
-
 
 def compute_accuracy(preds, labels):
     """Vectorized accuracy in % (0-100)"""
@@ -106,10 +91,6 @@ def compute_accuracy(preds, labels):
     correct = (preds_max == labels).sum().item()
     return correct
 
-
-# =========================
-# Main training
-# =========================
 def main():
     seed = 42
     random.seed(seed)
@@ -129,7 +110,6 @@ def main():
     )
     num_classes = len(full_dataset.classes)
 
-    # Weighted sampler to balance classes
     targets_train = train_dataset.labels
     class_counts_train = Counter(targets_train)
     max_count = max(class_counts_train.values())
@@ -151,9 +131,6 @@ def main():
         pin_memory=True
     )
 
-    # -------------------------
-    # Model: EfficientNet-B3 + NoiseLayer
-    # -------------------------
     model = models.efficientnet_b3(weights=models.EfficientNet_B3_Weights.IMAGENET1K_V1)
     in_features = model.classifier[1].in_features
     model.classifier = nn.Sequential(
@@ -165,10 +142,8 @@ def main():
     model.to(device)
     print("✅ Loaded EfficientNet-B3 with Dropout + NoiseLayer")
 
-    # 🛑 التعديل الأول: خفض Label Smoothing لرفع Val Acc
     current_label_smoothing = 0.05
     mix_prob = 0.5
-    # 🛑 التعديل الثاني: خفض MixUp Alpha لتقليل التنظيم
     mixup_alpha = 0.2
     cutmix_alpha = 1.0
     criterion = nn.CrossEntropyLoss(label_smoothing=current_label_smoothing)
@@ -208,23 +183,18 @@ def main():
         model.train()
         total_loss, correct_train, total_train = 0.0, 0, 0
 
-        # -----------------------------
-        # Last 10 epochs adjustments
-        # -----------------------------
         if epoch >= epochs - last_epochs_no_aug:
-            # 🛑 التعديل الثالث: إزالة التجميد (Freezing)
             for name, param in model.named_parameters():
                 param.requires_grad = True
 
             grad_clip_val = 0.5
             epoch_mix_prob = 0.3
 
-            # خفض التنظيم لغرض "التصقيل" (Polishing)
             for layer in model.classifier:
                 if isinstance(layer, nn.Dropout):
-                    layer.p = 0.3  # خفض Dropout
+                    layer.p = 0.3  
                 if isinstance(layer, NoiseLayer):
-                    layer.std = 0.05  # خفض Noise
+                    layer.std = 0.05  
         else:
             for name, param in model.named_parameters():
                 param.requires_grad = True
@@ -236,7 +206,6 @@ def main():
             imgs, labels = imgs.to(device), labels.to(device)
             optimizer.zero_grad()
 
-            # 🛑 التعديل الرابع: إبقاء MixUp/CutMix نشطاً دائماً لمنع Train Acc من الوصول لـ 100%
             use_mix = True
 
             if use_mix and random.random() < epoch_mix_prob:
@@ -273,7 +242,6 @@ def main():
         train_losses.append(avg_loss)
         train_accuracies.append(train_acc)
 
-        # ===== Validation (using EMA model) =====
         ema.model.eval()
         correct_val, total_val = 0, 0
         with torch.no_grad():
@@ -288,14 +256,11 @@ def main():
 
         print(f"Epoch {epoch+1} | Loss: {avg_loss:.4f} | Train Acc: {train_acc:.2f}% | Val Acc (EMA): {val_acc:.2f}% | Time: {time.time()-epoch_start:.1f}s")
 
-        # 🛑 التعديل الخامس: التوقف الصارم عند 96%
         if val_acc >= 96.0:
             print(f"🛑 Validation Accuracy ({val_acc:.2f}%) reached the upper limit (96.0%). Stopping training.")
-            best_acc = val_acc  # تأكد من حفظها كأفضل دقة قبل التوقف
+            best_acc = val_acc  
             torch.save(ema.model.state_dict(), model_path_new)
             break
-
-        # Save best model based on validation accuracy (correct checkpoint logic)
         if val_acc > best_acc:
             best_acc = val_acc
             wait = 0
@@ -307,7 +272,6 @@ def main():
                 print(f"⏹ Early stopping at epoch {epoch+1} (no val acc improvement for {patience} epochs).")
                 break
 
-        # Adaptive adjustments (first epochs before polishing phase)
         if epoch < epochs - last_epochs_no_aug:
             target_min, target_max = 92.0, 94.0
             if train_acc > target_max:
@@ -319,10 +283,8 @@ def main():
                 current_label_smoothing = max(0.03, current_label_smoothing - 0.05)
                 mixup_alpha = max(0.2, mixup_alpha - 0.02)
 
-            # تحديث قيمة Label Smoothing في الـ Loss Function بعد التعديل التكيفي
             criterion = nn.CrossEntropyLoss(label_smoothing=current_label_smoothing)
 
-        # Save checkpoint
         torch.save({
             'epoch': epoch,
             'model_state_dict': model.state_dict(),

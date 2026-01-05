@@ -4,19 +4,10 @@ from PIL import Image
 import os
 from model_loader import load_trained_model
 
-# ============================================================
-# ⚙️ إعداد الجهاز
-# ============================================================
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-# ============================================================
-# 📂 مسار الموديل و Dataset
-# ============================================================
 data_dir = r"C:\Users\Mustafa-Sameer\Desktop\The final plant dataset-20251226T132547Z-1-001\The final plant dataset"
-
 model_path = r"..\..\theModel\plant_disease_final_master.pt"
 
-# ترتيب الكلاسات
 class_order = [
     'Apple___Apple_scab',
     'Apple___healthy',
@@ -36,17 +27,11 @@ dataset = datasets.ImageFolder(data_dir)
 class_names = dataset.classes
 print("✅ Loaded class order:", class_names)
 
-# ============================================================
-# 🧠 تحميل الموديل
-# ============================================================
 model = load_trained_model(weights_path=model_path, num_classes=len(class_names))
 model.to(device)
 model.eval()
 print("✅ Model loaded successfully!")
 
-# ============================================================
-# 🎨 التحويلات الثابتة (بدون عمليات عشوائية)
-# ============================================================
 transform_predict = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.ToTensor(),
@@ -54,12 +39,9 @@ transform_predict = transforms.Compose([
                          std=[0.229, 0.224, 0.225])
 ])
 
-# ============================================================
-# 🔮 دالة التنبؤ (مع Top-3 احتمالات + حفظ في ملف)
-# ============================================================
+
 def single_prediction(image_path, save_path=None):
     try:
-        # ✅ استخدم الصورة الأصلية بدون قص
         image = Image.open(image_path).convert("RGB")
         input_data = transform_predict(image).unsqueeze(0).to(device)
 
@@ -68,7 +50,6 @@ def single_prediction(image_path, save_path=None):
             probs = torch.nn.functional.softmax(output, dim=1)[0]
             top3 = torch.topk(probs, 3)
 
-        # طباعة النتائج
         print("─" * 60)
         print(f"📸 Image     : {os.path.basename(image_path)}")
         print(f"🏆 Predicted : {class_names[top3.indices[0]]} ({top3.values[0]*100:.2f}%)")
@@ -77,7 +58,6 @@ def single_prediction(image_path, save_path=None):
             print(f"   {i+1}. {class_names[top3.indices[i]]} — {top3.values[i]*100:.2f}%")
         print("─" * 60)
 
-        # حفظ النتائج في ملف TXT إذا حُدد save_path
         if save_path:
             with open(save_path, "a", encoding="utf-8") as f:
                 f.write(f"📸 Image     : {os.path.basename(image_path)}\n")
