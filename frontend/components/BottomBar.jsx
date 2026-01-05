@@ -9,7 +9,7 @@ import ConfirmModal from "./ConfirmModal";
 import { translation } from "../services/translateService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const BottomBar = () => {
+const BottomBar = () => {  
   const router = useRouter();
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
