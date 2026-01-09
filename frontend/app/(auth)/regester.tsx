@@ -22,6 +22,7 @@ import {
 import { ToastMessages } from "../../services/ToastService";
 import Loading from "../../components/loading";
 import { ThemeContext } from "../../services/theme/theme";
+import Spacer from "../../components/Spacer";
 
 const { width, height } = Dimensions.get("window");
 
@@ -173,6 +174,7 @@ export default function RegisterScreen() {
               }}
               textAlign={isRTL ? "right" : "left"}
             />
+            <Spacer height={height * 0.01}/>
             {emailError ? (
               <Text
                 style={{

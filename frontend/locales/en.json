@@ -181,6 +181,20 @@
     "password_length": "Password must be 6 characters or more",
     "email_exists": "The email already exists",
     "invalid_email": "Please enter a valid email address",
+    "wrong_email_or_password": "Wrong email or password",
+    "email_not_found" :"Email not found",
+    "retry_after": "You can request a new code after 2 minutes",
+    "code_expired": "Code expired",
+    "invalid_code" : "Invalid code",
+    "invalid_or_expired_token": "Invalid or expired token",
+    "user_not_found": "User not found",
+    "": ""
+  },
+  "success": {
+    "user_create": "Create user successfully",
+    "logged_out_successfully": "Logged out successfully",
+    "login_success": "Login successfully",
+    "code_sent": "Code sent successfully",
     "": ""
   },
   "noInternet": {
@@ -209,6 +223,6 @@
   },
   "update": {
     "info": "This page is currently unavailable and is intended for the near future",
-    "":""
+    "": ""
   }
 }

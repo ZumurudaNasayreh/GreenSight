@@ -181,6 +181,20 @@
     "password_length": "La contraseña debe tener 6 caracteres o más",
     "email_exists": "El correo ya existe",
     "invalid_email": "Por favor ingresa un correo válido",
+    "wrong_email_or_password": "Correo electrónico o contraseña incorrectos",
+    "email_not_found": "Correo electrónico no encontrado",
+    "retry_after": "Puedes solicitar un nuevo código después de 2 minutos",
+    "code_expired": "Código expirado",
+    "invalid_code": "Código inválido",
+    "invalid_or_expired_token": "Token inválido o vencido",
+    "user_not_found": "Usuario no encontrado",
+    "": ""
+  },
+  "success": {
+    "user_create": "Crear usuario correctamente",
+    "logged_out_successfully": "Cerrar sesión correctamente",
+    "login_success": "Inicio de sesión exitoso",
+    "code_sent": "Código enviado correctamente",
     "": ""
   },
   "noInternet": {

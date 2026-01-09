@@ -27,7 +27,7 @@ export class UsersService {
 
 
     const userFromDb = await this.usersRepository.findOne({ where: { email } });
-    if (userFromDb) throw new BadRequestException("User already exists");
+    if (userFromDb) throw new BadRequestException("email_exists");
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
@@ -56,9 +56,9 @@ export class UsersService {
 
   async login(email: string, password: string): Promise<LoginData> {
     const user = await this.usersRepository.findOne({ where: { email } });
-    if (!user) throw new UnauthorizedException('Wrong email or password');
+    if (!user) throw new UnauthorizedException('wrong_email_or_password');
     const valid = bcrypt.compareSync(password, user.password);
-    if (!valid) throw new UnauthorizedException('Wrong email or password');
+    if (!valid) throw new UnauthorizedException('wrong_email_or_password');
 
     const accessToken = await this.generateJWT({ id: user.id, email: user.email });
     const refreshToken = this.generateRefreshToken();
@@ -79,7 +79,7 @@ export class UsersService {
 
   async logout(refreshToken: string) {
     await this.refreshTokenRpository.delete({ token: refreshToken });
-    return { message: 'Logged out successfully' };
+    return { message: 'logged_out_successfully' };
   }
 
   async refresh(refreshToken: string) {
@@ -124,7 +124,7 @@ export class UsersService {
 
   public async forgotPassword(email: string): Promise<boolean> {
     const user = await this.usersRepository.findOne({ where: { email } });
-    if (!user) throw new BadRequestException('Email not found');
+    if (!user) throw new BadRequestException('email_not_found');
 
     const lastRequest = await this.resetCodeRepository.findOne({
       where: { user: { id: user.id } },
@@ -139,15 +139,9 @@ export class UsersService {
       const diffMs = now.getTime() - last.getTime();
 
       if (diffMs < TWO_MINUTES) {
-        const remainingMs = TWO_MINUTES - diffMs;
-        const remainingSec = Math.floor(remainingMs / 1000);
-        const minutes = Math.floor(remainingSec / 60);
-        const seconds = remainingSec % 60;
-
-        throw new BadRequestException(
-          `You can request a new code after ${minutes}:${seconds
-            .toString()
-            .padStart(2, '0')} minutes`,
+        throw new BadRequestException({
+          message: 'retry_after',
+        }
         );
       }
     }
@@ -189,14 +183,14 @@ export class UsersService {
 
   async verifyResetCode(email: string, code: string): Promise<{ resetToken: string }> {
     const user = await this.usersRepository.findOne({ where: { email } });
-    if (!user) throw new BadRequestException('Email not found');
+    if (!user) throw new BadRequestException('email_not_found');
 
     const record = await this.resetCodeRepository.findOne({
       where: { user: { id: user.id }, code },
     });
 
-    if (!record) throw new BadRequestException('Invalid code');
-    if (record.expiresAt < new Date()) throw new BadRequestException('Code expired');
+    if (!record) throw new BadRequestException('invalid_code');
+    if (record.expiresAt < new Date()) throw new BadRequestException('code_expired');
 
     const resetToken = this.jwtService.sign(
       { userId: user.id },
@@ -212,18 +206,16 @@ export class UsersService {
     try {
       payload = this.jwtService.verify(resetToken);
     } catch (e) {
-      throw new BadRequestException('Invalid or expired token');
+      throw new BadRequestException('invalid_or_expired_token');
     }
 
     const user = await this.usersRepository.findOne({ where: { id: payload.userId } });
-    if (!user) throw new BadRequestException('User not found');
+    if (!user) throw new BadRequestException('email_not_found');
 
-    // Hash password
     const hashed = await bcrypt.hash(newPassword, 10);
     user.password = hashed;
     await this.usersRepository.save(user);
 
-    // حذف أي كود باقٍ لهذا المستخدم
     await this.resetCodeRepository.delete({ user: { id: user.id } });
 
     return true;
@@ -236,7 +228,7 @@ export class UsersService {
     });
 
     if (!user) {
-      throw new BadRequestException('User not found');
+      throw new BadRequestException('user_not_found');
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
@@ -250,7 +242,7 @@ export class UsersService {
     });
 
     if (!user) {
-      throw new NotFoundException("User not found");
+      throw new NotFoundException("user not found");
     }
 
     const shouldDeleteOldImg =

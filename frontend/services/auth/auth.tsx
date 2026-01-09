@@ -11,6 +11,7 @@ import {
   updateProfile,
 } from "./userService";
 import { ToastMessages } from "../ToastService";
+import { translation } from "../translateService";
 
 interface UserContextType {
   user: any;
@@ -67,7 +68,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   async function login(email: string, password: string) {
     const data = await loginUser(email, password);
     if (!data.success || !data.user) {
-      ToastMessages.error(data.message);
+      ToastMessages.error(translation(`errors.${data.message}`));
       return data.success;
     }
     setUser(data.user);
@@ -76,14 +77,14 @@ export function UserProvider({ children }: { children: ReactNode }) {
     await AsyncStorage.setItem("user", JSON.stringify(data.user));
     await AsyncStorage.setItem("token", data.accessToken);
     await AsyncStorage.setItem("refreshToken", data.refreshToken);
-    ToastMessages.success("Logged in!");
+    ToastMessages.success(translation("success.login_success"));
     return data.success;
   }
 
   async function register(email: string, password: string, userName: string) {
     const data = await registerUser(email, password, userName);
     if (!data.success) {
-      ToastMessages.error(data.message);
+      ToastMessages.error(translation(`errors.${data.message}`));
       return data.success;
     }
     setUser(data.user);
@@ -92,14 +93,15 @@ export function UserProvider({ children }: { children: ReactNode }) {
     await AsyncStorage.setItem("user", JSON.stringify(data.user));
     await AsyncStorage.setItem("token", data.accessToken);
     await AsyncStorage.setItem("refreshToken", data.refreshToken);
-    ToastMessages.success("User Created!");
+    ToastMessages.success(translation("success.user_create"));
     return data.success;
   }
 
   async function sendEmail(email: string) {
     const data = await sendEmailUser(email);
     if (!data.success) {
-      ToastMessages.error(data.message);
+      console.log(data);
+      ToastMessages.error(translation(`errors.${data.message}`));
       return data.success;
     }
     return data.success;
@@ -108,7 +110,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   async function verifyResetCode(email: string, code: string) {
     const data = await verifyResetCodeUser(email, code);
     if (!data.success) {
-      ToastMessages.error(data.message);
+      ToastMessages.error(translation(`errors.${data.message}`));
       return data;
     }
     return data;
@@ -117,7 +119,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   async function resetPassword(token: string, newPassord: string) {
     const data = await resetPasswordUser(token, newPassord);
     if (!data.success) {
-      ToastMessages.error(data.message);
+      ToastMessages.error(translation(`errors.${data.message}`));
       return data.success;
     }
     return data.success;
@@ -146,7 +148,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
       "aiResult",
       "editMode",
     ]);
-    ToastMessages.success(data.message);
+    ToastMessages.success(translation(`success.${data.message}`));
     return true;
   }
 

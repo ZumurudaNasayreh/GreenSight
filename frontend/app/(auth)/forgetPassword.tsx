@@ -165,7 +165,7 @@ function forgetPassword() {
       return;
     }
     setLoading(false);
-    ToastMessages.success("Code sent");
+    ToastMessages.success(translation("success.code_sent"));
   };
 
   const handleSubmitCode = async (code) => {

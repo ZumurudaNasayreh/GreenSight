@@ -181,6 +181,20 @@
     "password_length": "يجب أن تكون كلمة المرور 6 أحرف أو أكثر",
     "email_exists": "البريد الإلكتروني موجود بالفعل",
     "invalid_email": "يرجى إدخال عنوان بريد إلكتروني صالح",
+    "wrong_email_or_password": "بريد إلكتروني أو كلمة مرور خاطئة",
+    "email_not_found": "البريد الإلكتروني غير موجود",
+    "retry_after": "يمكنك طلب رمز جديد بعد دقيقتين",
+    "code_expired": "انتهت صلاحية الرمز",
+    "invalid_code": "رمز غير صالح",
+    "invalid_or_expired_token": "رمز مميز غير صالح أو منتهي الصلاحية",
+    "user_not_found": "المستخدم غير موجود",
+    "": ""
+  },
+  "success": {
+    "user_create": "تم إنشاء المستخدم بنجاح",
+    "logged_out_successfully": "تم تسجيل الخروج بنجاح",
+    "login_success": "تم تسجيل الدخول بنجاح",
+    "code_sent": "تم إرسال الرمز بنجاح",
     "": ""
   },
   "noInternet": {

@@ -143,7 +143,7 @@ const scan = () => {
           keyboardShouldPersistTaps="always"
           style={{ flex: 1, marginTop: insets.top }}
         >
-          {!true ? (
+          {!result ? (
             <View>
               <Image
                 source={require("../../assets/ai/aiIcon.png")}
