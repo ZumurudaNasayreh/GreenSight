@@ -39,6 +39,7 @@ export default function RegisterScreen() {
   const isRTL = i18n.language === "ar";
   const [isUserNameFocused, setIsUserNameFocused] = useState(false);
   const [isEmailFocused, setIsEmailFocused] = useState(false);
+  const [emailError, setEmailError] = useState("");
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   const [isPasswordAgainFocused, setIsPasswordAgainFocused] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -46,12 +47,21 @@ export default function RegisterScreen() {
   const [showPasswordAgain, setShowPasswordAgain] = useState(false);
 
   const handleLogin = () => router.replace("/login");
+
+  const isValidEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
   const handleRegister = async () => {
     if (userCtx && email && password && passwordAgain && userName) {
+      if (!isValidEmail(email)) {
+        return;
+      }
       if (password != passwordAgain) {
         ToastMessages.error(translation("register.password_not_match"));
         return;
-      }else if (password.length < 6) {
+      } else if (password.length < 6) {
         ToastMessages.error(translation("errors.password_length"));
         return;
       }
@@ -124,7 +134,13 @@ export default function RegisterScreen() {
               source={require("../../assets/auth/userName.png")}
               style={[
                 styles.icon,
-                { height: 18, width: 14, tintColor: theme.inputImgColor },
+                {
+                  height: 18,
+                  width: 14,
+                  tintColor: theme.inputImgColor,
+                  right: isRTL ? 20 : undefined,
+                  left: isRTL ? undefined : 20,
+                },
               ]}
             />
           </View>
@@ -142,17 +158,46 @@ export default function RegisterScreen() {
               placeholder={isEmailFocused ? "" : translation("g.email")}
               placeholderTextColor={theme.inputTextColor}
               value={email}
-              onChangeText={setEmail}
+              onChangeText={(text) => {
+                setEmail(text);
+                if (emailError) setEmailError("");
+              }}
               keyboardType="email-address"
+              autoCapitalize="none"
               onFocus={() => setIsEmailFocused(true)}
-              onBlur={() => setIsEmailFocused(false)}
+              onBlur={() => {
+                setIsEmailFocused(false);
+                if (email && !isValidEmail(email)) {
+                  setEmailError(translation("errors.invalid_email"));
+                }
+              }}
               textAlign={isRTL ? "right" : "left"}
             />
+            {emailError ? (
+              <Text
+                style={{
+                  color: "red",
+                  fontSize: 12,
+                  bottom: -20,
+                  marginLeft: 10,
+                  textAlign: isRTL ? "right" : "left",
+                  position: "absolute",
+                }}
+              >
+                {emailError}
+              </Text>
+            ) : null}
+
             <Image
               source={require("../../assets/auth/email.png")}
               style={[
                 styles.icon,
-                { height: 17, tintColor: theme.inputImgColor },
+                {
+                  height: 17,
+                  tintColor: theme.inputImgColor,
+                  right: isRTL ? 20 : undefined,
+                  left: isRTL ? undefined : 20,
+                },
               ]}
             />
           </View>
@@ -178,29 +223,38 @@ export default function RegisterScreen() {
             />
             <TouchableOpacity
               onPress={() => setShowPassword((prev) => !prev)}
-              style={styles.eyeButton}
+              style={[
+                styles.eyeButton,
+                {
+                  left: isRTL ? 15 : undefined,
+                  right: isRTL ? undefined : 15,
+                },
+              ]}
             >
-              <Text style={{ fontSize: 18 }}>
-                {showPassword ? (
-                  <Image
-                    source={require("../../assets/profile/show_password.png")}
-                    resizeMode="contain"
-                    style={{ tintColor: theme.primaryColor }}
-                  />
-                ) : (
-                  <Image
-                    source={require("../../assets/profile/no_show_password.png")}
-                    style={{ tintColor: theme.primaryColor }}
-                    resizeMode="contain"
-                  />
-                )}
-              </Text>
+              <Image
+                source={
+                  showPassword
+                    ? require("../../assets/profile/show_password.png")
+                    : require("../../assets/profile/no_show_password.png")
+                }
+                resizeMode="contain"
+                style={{
+                  tintColor: theme.primaryColor,
+                  width: 50,
+                  height: 50,
+                }}
+              />
             </TouchableOpacity>
             <Image
               source={require("../../assets/auth/lockLogin.png")}
               style={[
                 styles.icon,
-                { height: 18, tintColor: theme.inputImgColor },
+                {
+                  height: 18,
+                  tintColor: theme.inputImgColor,
+                  right: isRTL ? 20 : undefined,
+                  left: isRTL ? undefined : 20,
+                },
               ]}
             />
           </View>
@@ -226,29 +280,34 @@ export default function RegisterScreen() {
             />
             <TouchableOpacity
               onPress={() => setShowPasswordAgain((prev) => !prev)}
-              style={styles.eyeButton}
+              style={[
+                styles.eyeButton,
+                {
+                  left: isRTL ? 15 : undefined,
+                  right: isRTL ? undefined : 15,
+                },
+              ]}
             >
-              <Text style={{ fontSize: 18 }}>
-                {showPasswordAgain ? (
-                  <Image
-                    source={require("../../assets/profile/show_password.png")}
-                    resizeMode="contain"
-                    style={{ tintColor: theme.primaryColor }}
-                  />
-                ) : (
-                  <Image
-                    source={require("../../assets/profile/no_show_password.png")}
-                    style={{ tintColor: theme.primaryColor }}
-                    resizeMode="contain"
-                  />
-                )}
-              </Text>
+              <Image
+                source={
+                  showPasswordAgain
+                    ? require("../../assets/profile/show_password.png")
+                    : require("../../assets/profile/no_show_password.png")
+                }
+                resizeMode="contain"
+                style={{ tintColor: theme.primaryColor, width: 50, height: 50 }}
+              />
             </TouchableOpacity>
             <Image
               source={require("../../assets/auth/lockLogin.png")}
               style={[
                 styles.icon,
-                { height: 18, tintColor: theme.inputImgColor },
+                {
+                  height: 18,
+                  tintColor: theme.inputImgColor,
+                  right: isRTL ? 20 : undefined,
+                  left: isRTL ? undefined : 20,
+                },
               ]}
             />
           </View>
@@ -353,11 +412,11 @@ const styles = StyleSheet.create({
     fontSize: width * 0.045,
     fontWeight: "600",
     borderWidth: 2,
+    position: "relative",
   },
   icon: {
     position: "absolute",
-    left: 20,
-    top: "30%",
+    top: "35%",
     width: width * 0.05,
     height: width * 0.05,
   },
@@ -408,7 +467,6 @@ const styles = StyleSheet.create({
   },
   eyeButton: {
     position: "absolute",
-    right: -25,
     height: "100%",
     justifyContent: "center",
   },

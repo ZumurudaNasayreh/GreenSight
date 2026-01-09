@@ -18,6 +18,7 @@ import Spacer from "../../components/Spacer";
 import { Colors } from "../../constants/Colors";
 import { translation } from "../../services/translateService";
 import { ThemeContext } from "../../services/theme/theme";
+import { useTranslation } from "react-i18next";
 const { width, height } = Dimensions.get("window");
 
 const Main = () => {
@@ -25,6 +26,8 @@ const Main = () => {
   const theme = Colors[colorScheme] ?? Colors.light;
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
 
   const screenHeight = Dimensions.get("window").height - 50;
 
@@ -67,6 +70,10 @@ const Main = () => {
 
   const goToPlants = () => {
     router.replace("/(dashboard)/plants");
+  };
+
+  const goToHelp = () => {
+    router.replace("/(dashboard)/help");
   };
 
   const goToFertilizers = () => {
@@ -126,63 +133,73 @@ const Main = () => {
           <Spacer height={height * 0.05} />
 
           <View style={styles.contentContainer}>
-            <Pressable onPress={goToAI}>
-              {colorScheme == "dark" ? (
+            <View
+              style={{ flexDirection: isRTL ? "row-reverse" : "row", gap: 15 }}
+            >
+              <Pressable onPress={goToAI}>
                 <Image
-                  source={require("../../assets/home/homeAIDark.png")}
-                  style={styles.img}
+                  source={
+                    colorScheme == "dark"
+                      ? isRTL
+                        ? require("../../assets/home/homeAIDark_ar.png")
+                        : require("../../assets/home/homeAIDark_en.png")
+                      : isRTL
+                      ? require("../../assets/home/homeAI_ar.png")
+                      : require("../../assets/home/homeAI_en.png")
+                  }
+                  resizeMode="contain"
                 />
-              ) : (
-                <Image
-                  source={require("../../assets/home/homeAI.png")}
-                  style={styles.img}
-                />
-              )}
-            </Pressable>
+              </Pressable>
 
-            <Pressable onPress={goToFertilizers}>
-              {colorScheme == "dark" ? (
+              <Pressable onPress={goToFertilizers}>
                 <Image
-                  source={require("../../assets/home/homeFertilizersDark.png")}
-                  style={styles.img}
+                  source={
+                    colorScheme == "dark"
+                      ? isRTL
+                        ? require("../../assets/home/homeFertilizersDark_ar.png")
+                        : require("../../assets/home/homeFertilizersDark_en.png")
+                      : isRTL
+                      ? require("../../assets/home/homeFertilizers_ar.png")
+                      : require("../../assets/home/homeFertilizers_en.png")
+                  }
+                  resizeMode="contain"
                 />
-              ) : (
-                <Image
-                  source={require("../../assets/home/homeFertilizers.png")}
-                  style={styles.img}
-                />
-              )}
-            </Pressable>
-
+              </Pressable>
+            </View>
             <Spacer height={height * 0.05} />
+            <View
+              style={{ flexDirection: isRTL ? "row-reverse" : "row", gap: 15 }}
+            >
+              <Pressable onPress={goToPlants}>
+                <Image
+                  source={
+                    colorScheme == "dark"
+                      ? isRTL
+                        ? require("../../assets/home/homeGuideDark_ar.png")
+                        : require("../../assets/home/homeGuideDark_en.png")
+                      : isRTL
+                      ? require("../../assets/home/homeGuide_ar.png")
+                      : require("../../assets/home/homeGuide_en.png")
+                  }
+                  resizeMode="contain"
+                />
+              </Pressable>
 
-            <Pressable onPress={goToPlants}>
-              {colorScheme == "dark" ? (
+              <Pressable onPress={goToHelp}>
                 <Image
-                  source={require("../../assets/home/homeGuideDark.png")}
-                  style={styles.img}
+                  source={
+                    colorScheme == "dark"
+                      ? isRTL
+                        ? require("../../assets/home/homeHelpDark_ar.png")
+                        : require("../../assets/home/homeHelpDark_en.png")
+                      : isRTL
+                      ? require("../../assets/home/homeHelp_ar.png")
+                      : require("../../assets/home/homeHelp_en.png")
+                  }
+                  resizeMode="contain"
                 />
-              ) : (
-                <Image
-                  source={require("../../assets/home/homeGuide.png")}
-                  style={styles.img}
-                />
-              )}
-            </Pressable>
-
-            <Pressable onPress={goToPlants}>
-              {colorScheme == "dark" ? (
-                <Image
-                  source={require("../../assets/home/homeHelpDark.png")}
-                  style={styles.img}
-                />
-              ) : (
-                <Image
-                  source={require("../../assets/home/homeHelp.png")}
-                  style={styles.img}
-                />
-              )}
-            </Pressable>
+              </Pressable>
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -213,8 +230,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     overflow: "hidden",
     height: "100%",
-    textAlign:"center",
-    justifyContent: 'center'
+    textAlign: "center",
+    justifyContent: "center",
   },
   tipText: {
     color: "#fff",
@@ -228,9 +245,5 @@ const styles = StyleSheet.create({
   },
   scrollContainer: {
     flexGrow: 1,
-  },
-  img: {
-    width: 160,
-    height: 160,
   },
 });

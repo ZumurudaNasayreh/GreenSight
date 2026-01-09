@@ -28,12 +28,15 @@ import { ThemeContext } from "../../services/theme/theme";
 import { addItems } from "../../services/items/itemsService";
 import { ToastMessages } from "../../services/ToastService";
 import Loading from "../../components/loading";
+import { useTranslation } from "react-i18next";
 
 const add = () => {
-  const { refreshToken, token} = useContext(UserContext);
+  const { refreshToken, token } = useContext(UserContext);
   const insets = useSafeAreaInsets();
   const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
   const [loading, setLoading] = useState(false);
   const [kindOpen, setKindOpen] = useState(false);
   const [fertilizerCatOpen, setFertilizerCatOpen] = useState(false);
@@ -75,7 +78,6 @@ const add = () => {
   const [isProfitFocused, setIsProfitFocused] = useState(false);
 
   const [image, setImage] = useState<string | null>(null);
-  // const [imageChanged, setImageChanged] = useState(false);
 
   const [kind, setKind] = useState([
     { label: "Fertilizer", value: "fertilizer" },
@@ -302,6 +304,7 @@ const add = () => {
                       color: theme.primaryColor,
                       fontFamily: Colors.primaryFontBold,
                       marginBottom: height * 0.01,
+                      textAlign: isRTL ? "right" : "left",
                     }}
                   >
                     {translation("add.fertilizer_essentials")}
@@ -709,6 +712,7 @@ const add = () => {
                   fontFamily: Colors.primaryFontBold,
                   fontSize: width * 0.05,
                   paddingBottom: height * 0.01,
+                  textAlign: isRTL? "right": "left",
                 }}
               >
                 {translation("add.media")}

@@ -199,7 +199,7 @@ export default function ConfirmModal({
                 />
               </View>
               <Text style={[styles.message, { color: theme.confirmTextColor }]}>
-                {translation("errors.logout_required")}
+                {message || translation("errors.logout_required")}
               </Text>
               <View style={{ flexDirection: "row", width: 100 }}>
                 <TouchableOpacity

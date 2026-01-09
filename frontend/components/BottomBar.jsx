@@ -8,8 +8,9 @@ import { ThemeContext } from "../services/theme/theme";
 import ConfirmModal from "./ConfirmModal";
 import { translation } from "../services/translateService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useTranslation } from "react-i18next";
 
-const BottomBar = () => {  
+const BottomBar = () => {
   const router = useRouter();
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
@@ -18,7 +19,8 @@ const BottomBar = () => {
   const { user } = useContext(UserContext);
   const [showModal, setShowModal] = useState(false);
   const [path, setPath] = useState("");
-
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
   const homeLift = useRef(new Animated.Value(0)).current;
   const scanLift = useRef(new Animated.Value(0)).current;
   const saveLift = useRef(new Animated.Value(0)).current;
@@ -112,6 +114,7 @@ const BottomBar = () => {
             paddingBottom: insets.bottom,
             borderTopColor: theme.bottomBorderTopColor,
             backgroundColor: theme.bottomBackgroundColor,
+            flexDirection: isRTL ? "row-reverse" : "row",
           },
         ]}
       >
@@ -315,7 +318,6 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     backgroundColor: Colors.primaryColor,
-    flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
     height: 100,

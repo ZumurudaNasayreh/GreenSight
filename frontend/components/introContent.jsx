@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Colors } from "../constants/Colors";
 import Spacer from "./Spacer";
-import i18n, { isAppRTL } from "../services/translateService";
+import i18n from "../services/translateService";
 import { ThemeContext } from "../services/theme/theme";
 import { useContext } from "react";
 
@@ -90,7 +90,7 @@ const IntroContent = ({
             {
               color: theme.textColor,
               fontSize: textSize,
-              textAlign: isTextLeft ? (isAppRTL ? "right" : "left") : "center",
+              textAlign: isTextLeft ? (isRTL ? "right" : "left") : "center",
             },
           ]}
         >

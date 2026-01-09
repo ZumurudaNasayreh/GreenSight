@@ -27,6 +27,7 @@ import { BlurView } from "expo-blur";
 import { ToastMessages } from "../../services/ToastService";
 import Loading from "../../components/loading";
 import { ThemeContext } from "../../services/theme/theme";
+import { useTranslation } from "react-i18next";
 const { width, height } = Dimensions.get("window");
 const CELL_COUNT = 6;
 let passwordToken = "";
@@ -36,6 +37,8 @@ function forgetPassword() {
   const { sendEmail, verifyResetCode, resetPassword } = useContext(UserContext);
   const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
   const [situation, setSituation] = useState("emailSituation");
   const [email, setEmail] = useState("");
   const [isEmailFocused, setIsEmailFocused] = useState(false);
@@ -56,6 +59,7 @@ function forgetPassword() {
   const [isComplete, setIsComplete] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [emailError, setEmailError] = useState("");
 
   const borderAnims = useRef(
     Array.from({ length: CELL_COUNT }, () => new Animated.Value(0))
@@ -86,6 +90,11 @@ function forgetPassword() {
     }
   }, [value, isValid]);
 
+  const isValidEmail = (email) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
   const resetCodeField = () => {
     setTimeout(() => {
       setValue("");
@@ -108,6 +117,9 @@ function forgetPassword() {
       ToastMessages.info("Pleace enter email");
       return;
     }
+    if (!isValidEmail(email)) {
+      return;
+    }
     setLoading(true);
     const data = await sendEmail(email);
     if (!data) {
@@ -125,6 +137,10 @@ function forgetPassword() {
     }
     if (password != confirmpassword) {
       ToastMessages.error(translation("forgetPassword.password_not_match"));
+      return;
+    }
+    if (password.length < 6) {
+      ToastMessages.error(translation("errors.password_length"));
       return;
     }
     setLoading(true);
@@ -174,21 +190,33 @@ function forgetPassword() {
         <TouchableOpacity
           onPress={handleBack}
           style={{
-            alignSelf: "flex-start",
+            alignSelf: isRTL ? "flex-end" : "flex-start",
           }}
         >
-          <Text style={[styles.back, { color: theme.primaryColor }]}>
+          <View
+            style={{
+              flexDirection: isRTL ? "row-reverse" : "row",
+              justifyContent: "center",
+              alignItems: "center",
+              marginBottom: 10,
+            }}
+          >
             {situation != "passwordSituation" && (
               <Image
-                source={require("../../assets/auth/forgetPassword/arrow_en.png")}
-                style={{ tintColor: theme.primaryColor }}
+                source={require("../../assets/auth/forgetPassword/arrow.png")}
+                style={[
+                  { tintColor: theme.primaryColor },
+                  isRTL && { transform: [{ rotate: "180deg" }] },
+                ]}
               />
             )}
-            {situation == "emailSituation" &&
-              translation("forgetPassword.forget_password")}
-            {situation == "codeSituation" &&
-              translation("forgetPassword.verify_email")}
-          </Text>
+            <Text style={[styles.back, { color: theme.primaryColor }]}>
+              {situation == "emailSituation" &&
+                translation("forgetPassword.forget_password")}
+              {situation == "codeSituation" &&
+                translation("forgetPassword.verify_email")}
+            </Text>
+          </View>
         </TouchableOpacity>
       )}
       {situation == "passwordSituation" && (
@@ -200,6 +228,7 @@ function forgetPassword() {
               justifyContent: "center",
               width: width,
               color: theme.primaryColor,
+              marginBottom: 10,
             },
           ]}
         >
@@ -245,16 +274,45 @@ function forgetPassword() {
                 placeholder={isEmailFocused ? "" : translation("g.email")}
                 placeholderTextColor={theme.inputTextColor}
                 value={email}
-                onChangeText={setEmail}
+                onChangeText={(text) => {
+                  setEmail(text);
+                  if (emailError) setEmailError("");
+                }}
                 keyboardType="email-address"
+                autoCapitalize="none"
                 onFocus={() => setIsEmailFocused(true)}
-                onBlur={() => setIsEmailFocused(false)}
+                onBlur={() => {
+                  setIsEmailFocused(false);
+                  if (email && !isValidEmail(email)) {
+                    setEmailError(translation("errors.invalid_email"));
+                  }
+                }}
+                textAlign={isRTL ? "right" : "left"}
               />
+              {emailError ? (
+                <Text
+                  style={{
+                    color: "red",
+                    fontSize: 12,
+                    bottom: -20,
+                    marginTop: 10,
+                    textAlign: isRTL ? "right" : "left",
+                    position: "absolute",
+                  }}
+                >
+                  {emailError}
+                </Text>
+              ) : null}
               <Image
                 source={require("../../assets/auth/email.png")}
                 style={[
                   styles.icon,
-                  { height: 17, tintColor: theme.inputImgColor },
+                  {
+                    height: 17,
+                    tintColor: theme.inputImgColor,
+                    right: isRTL ? 60 : undefined,
+                    left: isRTL ? undefined : 60,
+                  },
                 ]}
               />
             </View>
@@ -429,32 +487,42 @@ function forgetPassword() {
                 onChangeText={setPassword}
                 onFocus={() => setIsPasswordFocused(true)}
                 onBlur={() => setIsPasswordFocused(false)}
+                textAlign={isRTL ? "right" : "left"}
               />
               <TouchableOpacity
                 onPress={() => setShowPassword((prev) => !prev)}
-                style={styles.eyeButton}
+                style={[
+                  styles.eyeButton,
+                  {
+                    left: isRTL ? 50 : undefined,
+                    right: isRTL ? undefined : 50,
+                  },
+                ]}
               >
-                <Text style={{ fontSize: 18 }}>
-                  {showPassword ? (
-                    <Image
-                      source={require("../../assets/profile/show_password.png")}
-                      resizeMode="contain"
-                      style={{ tintColor: theme.primaryColor }}
-                    />
-                  ) : (
-                    <Image
-                      source={require("../../assets/profile/no_show_password.png")}
-                      style={{ tintColor: theme.primaryColor }}
-                      resizeMode="contain"
-                    />
-                  )}
-                </Text>
+                <Image
+                  source={
+                    showPassword
+                      ? require("../../assets/profile/show_password.png")
+                      : require("../../assets/profile/no_show_password.png")
+                  }
+                  resizeMode="contain"
+                  style={{
+                    tintColor: theme.primaryColor,
+                    width: 50,
+                    height: 50,
+                  }}
+                />
               </TouchableOpacity>
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
                 style={[
                   styles.icon,
-                  { height: 18, tintColor: theme.inputImgColor },
+                  {
+                    height: 18,
+                    tintColor: theme.inputImgColor,
+                    right: isRTL ? 60 : undefined,
+                    left: isRTL ? undefined : 60,
+                  },
                 ]}
               />
             </View>
@@ -478,32 +546,42 @@ function forgetPassword() {
                 onChangeText={setConfirmPassword}
                 onFocus={() => setIsConfirmPasswordFocused(true)}
                 onBlur={() => setIsConfirmPasswordFocused(false)}
+                textAlign={isRTL ? "right" : "left"}
               />
               <TouchableOpacity
                 onPress={() => setShowConfirmPassword((prev) => !prev)}
-                style={styles.eyeButton}
+                style={[
+                  styles.eyeButton,
+                  {
+                    left: isRTL ? 50 : undefined,
+                    right: isRTL ? undefined : 50,
+                  },
+                ]}
               >
-                <Text style={{ fontSize: 18 }}>
-                  {showConfirmPassword ? (
-                    <Image
-                      source={require("../../assets/profile/show_password.png")}
-                      resizeMode="contain"
-                      style={{ tintColor: theme.primaryColor }}
-                    />
-                  ) : (
-                    <Image
-                      source={require("../../assets/profile/no_show_password.png")}
-                      style={{ tintColor: theme.primaryColor }}
-                      resizeMode="contain"
-                    />
-                  )}
-                </Text>
+                <Image
+                  source={
+                    showConfirmPassword
+                      ? require("../../assets/profile/show_password.png")
+                      : require("../../assets/profile/no_show_password.png")
+                  }
+                  resizeMode="contain"
+                  style={{
+                    tintColor: theme.primaryColor,
+                    width: 50,
+                    height: 50,
+                  }}
+                />
               </TouchableOpacity>
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
                 style={[
                   styles.icon,
-                  { height: 18, tintColor: theme.inputImgColor },
+                  {
+                    height: 18,
+                    tintColor: theme.inputImgColor,
+                    right: isRTL ? 60 : undefined,
+                    left: isRTL ? undefined : 60,
+                  },
                 ]}
               />
             </View>
@@ -614,11 +692,12 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     width: width * 0.8,
     borderWidth: 2,
+    position: "relative",
+    marginBottom :10
   },
   icon: {
     position: "absolute",
-    left: 60,
-    top: "40%",
+    top: "35%",
     width: width * 0.05,
     height: width * 0.05,
   },
@@ -653,7 +732,6 @@ const styles = StyleSheet.create({
     color: Colors.primaryColor,
     fontFamily: Colors.primaryFontBold,
     fontSize: 20,
-    marginBottom: 10,
   },
   container: {
     marginTop: 40,
@@ -720,7 +798,6 @@ const styles = StyleSheet.create({
   },
   eyeButton: {
     position: "absolute",
-    right: 20,
     height: "100%",
     justifyContent: "center",
   },

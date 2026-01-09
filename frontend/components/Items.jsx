@@ -149,55 +149,71 @@ const Items = ({
           <View
             style={{
               justifyContent: "space-between",
-              flexDirection: "row",
-              height: height * 0.05,
+              flexDirection: isRTL ? "row-reverse" : "row",
+              height: 50,
             }}
           >
             <TouchableOpacity
               onPress={handleBack}
               style={{
-                flexDirection: isRTL ? "row-reverse" : "row",
                 height: 50,
-                alignSelf: "flex-start",
                 alignItems: "center",
-              }}
-            >
-              <Text style={[styles.back, { color: theme.primaryColor }]}>
-                <Image
-                  source={require("../assets/items/arrow_en.png")}
-                  style={{ tintColor: theme.primaryColor }}
-                />
-                {subItem.name}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {
-                setShowSaveModal(true);
+                justifyContent: "center",
               }}
             >
               <View
                 style={{
-                  width: 30,
-                  height: "100%",
-                  right: width * 0.02,
-                  bottom: -3,
+                  flexDirection: isRTL ? "row-reverse" : "row",
+                  alignItems: "center",
                 }}
               >
                 <Image
-                  source={
-                    subItem.is_saved
-                      ? require("../assets/items/saveIcon.png")
-                      : require("../assets/items/unSaveIcon.png")
-                  }
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    tintColor: theme.primaryColor,
-                  }}
-                  resizeMode="contain"
+                  source={require("../assets/items/arrow.png")}
+                  style={[
+                    { tintColor: theme.primaryColor, bottom: 0 },
+                    isRTL && { transform: [{ rotate: "180deg" }] },
+                  ]}
                 />
+                <Text style={[styles.back, { color: theme.primaryColor }]}>
+                  {subItem.name}
+                </Text>
               </View>
             </TouchableOpacity>
+            {!isDeletedItem && (
+              <TouchableOpacity
+                onPress={() => {
+                  setShowSaveModal(true);
+                }}
+              >
+                <View
+                  style={{
+                    width: 30,
+                    height: "100%",
+                    right: width * 0.02,
+                    bottom: -3,
+                  }}
+                >
+                  <Image
+                    source={
+                      subItem.is_saved
+                        ? require("../assets/items/saveIcon.png")
+                        : require("../assets/items/unSaveIcon.png")
+                    }
+                    style={[
+                      {
+                        width: "100%",
+                        height: "100%",
+                        tintColor: theme.primaryColor,
+                      },
+                      {
+                        left: isRTL ? width * 0.05 : undefined,
+                      },
+                    ]}
+                    resizeMode="contain"
+                  />
+                </View>
+              </TouchableOpacity>
+            )}
           </View>
           <View
             style={[
@@ -219,7 +235,7 @@ const Items = ({
               style={{
                 display: "flex",
                 gap: width * 0.01,
-                flexDirection: "row",
+                flexDirection: isRTL ? "row-reverse" : "row",
                 paddingLeft: width * 0.05,
                 paddingRight: width * 0.03,
                 paddingBottom: height * 0.01,
@@ -260,16 +276,26 @@ const Items = ({
               <Text
                 style={[
                   styles.overViewName,
-                  { fontSize: width * 0.08, color: theme.primaryColor },
+                  {
+                    fontSize: width * 0.08,
+                    color: theme.primaryColor,
+                    textAlign: isRTL ? "right" : "left",
+                  },
                 ]}
               >
-                {subItem.name} {translation("items.overview")}:
+                {translation("items.overview")}:
               </Text>
 
               {subItem.type == "plant" && (
                 <View style={{ marginBottom: height * 0.01 }}>
                   <Text
-                    style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                    style={[
+                      styles.detailsLabel,
+                      {
+                        color: theme.primaryColor,
+                        textAlign: isRTL ? "right" : "left",
+                      },
+                    ]}
                   >
                     {translation("items.age")}
                   </Text>
@@ -295,7 +321,13 @@ const Items = ({
               )}
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text
-                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                  style={[
+                    styles.detailsLabel,
+                    {
+                      color: theme.primaryColor,
+                      textAlign: isRTL ? "right" : "left",
+                    },
+                  ]}
                 >
                   {subItem.type === "fertilizer"
                     ? translation("items.chemical_formula")
@@ -324,7 +356,13 @@ const Items = ({
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text
-                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                  style={[
+                    styles.detailsLabel,
+                    {
+                      color: theme.primaryColor,
+                      textAlign: isRTL ? "right" : "left",
+                    },
+                  ]}
                 >
                   {subItem.type === "fertilizer"
                     ? translation("items.common_form")
@@ -353,7 +391,13 @@ const Items = ({
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text
-                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                  style={[
+                    styles.detailsLabel,
+                    {
+                      color: theme.primaryColor,
+                      textAlign: isRTL ? "right" : "left",
+                    },
+                  ]}
                 >
                   {subItem.type === "fertilizer"
                     ? translation("items.approximate_proportions")
@@ -386,12 +430,14 @@ const Items = ({
                     <Text
                       style={[
                         styles.detailsLabel,
-                        { color: theme.primaryColor },
+                        {
+                          color: theme.primaryColor,
+                          textAlign: isRTL ? "right" : "left",
+                        },
                       ]}
                     >
                       {translation("items.symptoms")}
                     </Text>
-
                     <LinearGradient
                       colors={[
                         theme.linearGradientColorOne,
@@ -419,12 +465,14 @@ const Items = ({
                     <Text
                       style={[
                         styles.detailsLabel,
-                        { color: theme.primaryColor },
+                        {
+                          color: theme.primaryColor,
+                          textAlign: isRTL ? "right" : "left",
+                        },
                       ]}
                     >
                       {translation("items.solubility")}
                     </Text>
-
                     <LinearGradient
                       colors={[
                         theme.linearGradientColorOne,
@@ -449,12 +497,14 @@ const Items = ({
                     <Text
                       style={[
                         styles.detailsLabel,
-                        { color: theme.primaryColor },
+                        {
+                          color: theme.primaryColor,
+                          textAlign: isRTL ? "right" : "left",
+                        },
                       ]}
                     >
                       {translation("items.production_time")}
                     </Text>
-
                     <LinearGradient
                       colors={[
                         theme.linearGradientColorOne,
@@ -478,7 +528,13 @@ const Items = ({
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text
-                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                  style={[
+                    styles.detailsLabel,
+                    {
+                      color: theme.primaryColor,
+                      textAlign: isRTL ? "right" : "left",
+                    },
+                  ]}
                 >
                   {subItem.type === "fertilizer"
                     ? translation("items.indications")
@@ -507,7 +563,13 @@ const Items = ({
               </View>
               <View style={{ marginBottom: height * 0.01 }}>
                 <Text
-                  style={[styles.detailsLabel, { color: theme.primaryColor }]}
+                  style={[
+                    styles.detailsLabel,
+                    {
+                      color: theme.primaryColor,
+                      textAlign: isRTL ? "right" : "left",
+                    },
+                  ]}
                 >
                   {subItem.type === "fertilizer"
                     ? translation("items.application")
@@ -564,51 +626,68 @@ const Items = ({
         <View
           style={{
             justifyContent: "space-between",
-            flexDirection: "row",
+            flexDirection: isRTL ? "row-reverse" : "row",
             height: 50,
             alignItems: "center",
             width: width,
           }}
         >
-          <TouchableOpacity onPress={handleBack}>
-            <Text style={[styles.back, { color: theme.primaryColor }]}>
-              <Image
-                source={require("../assets/items/arrow_en.png")}
-                style={{ tintColor: theme.primaryColor }}
-              />
-              {isSaveItem
-                ? translation("items.save")
-                : isDeletedItem
-                ? translation("items.deleted")
-                : filteredItems[0]?.type === "fertilizer"
-                ? translation("items.fertilizers")
-                : translation("items.plants")}
-            </Text>
-          </TouchableOpacity>
           <TouchableOpacity
-            disabled={selectedDeleteIds.length === 0}
-            onPress={() => {
-              if (selectedDeleteIds.length) setShowModal(true);
+            onPress={handleBack}
+            style={{
+              height: 50,
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            {isDeletedItem ? (
+            <View
+              style={{
+                flexDirection: isRTL ? "row-reverse" : "row",
+                alignItems: "center",
+              }}
+            >
               <Image
-                source={require("../assets/items/unDeleteIcon.png")}
+                source={require("../assets/items/arrow.png")}
                 style={[
-                  styles.deleteIcon,
-                  selectedDeleteIds.length && styles.delete,
+                  { tintColor: theme.primaryColor, bottom: 0 },
+                  isRTL && { transform: [{ rotate: "180deg" }] },
                 ]}
               />
-            ) : (
-              <Image
-                source={require("../assets/items/deleteIcon.png")}
-                style={[
-                  styles.deleteIcon,
-                  selectedDeleteIds.length && styles.delete,
-                ]}
-              />
-            )}
+              <Text style={[styles.back, { color: theme.primaryColor }]}>
+                {isSaveItem
+                  ? translation("items.save")
+                  : isDeletedItem
+                  ? translation("items.deleted")
+                  : filteredItems[0]?.type === "fertilizer"
+                  ? translation("items.fertilizers")
+                  : translation("items.plants")}
+              </Text>
+            </View>
           </TouchableOpacity>
+          {user?.isAdmin && (
+            <TouchableOpacity
+              disabled={selectedDeleteIds.length === 0}
+              onPress={() => {
+                if (selectedDeleteIds.length) setShowModal(true);
+              }}
+            >
+              <Image
+                source={
+                  isDeletedItem
+                    ? require("../assets/items/unDeleteIcon.png")
+                    : require("../assets/items/deleteIcon.png")
+                }
+                style={[
+                  styles.deleteIcon,
+                  selectedDeleteIds.length && styles.delete,
+                  {
+                    right: isRTL ? undefined : width * 0.05,
+                    left: isRTL ? width * 0.05 : undefined,
+                  },
+                ]}
+              />
+            </TouchableOpacity>
+          )}
         </View>
         <View
           style={[styles.line, { backgroundColor: theme.lineBackgroundColor }]}
@@ -658,7 +737,12 @@ const Items = ({
 
                   {user?.isAdmin && (
                     <TouchableOpacity
-                      style={styles.deleteCornerWrapper}
+                      style={[
+                        styles.deleteCornerWrapper,
+                        isRTL
+                          ? { left: 0, borderTopLeftRadius: 10 }
+                          : { right: 0, borderTopRightRadius: 10 },
+                      ]}
                       onPress={() =>
                         setSelecteDeletedIds((prev) =>
                           prev.includes(item.id)
@@ -670,28 +754,33 @@ const Items = ({
                       <View
                         style={[
                           styles.deleteCornerSquare,
+                          {
+                            transform: [{ rotate: isRTL ? "-45deg" : "45deg" }],
+                            top: -45,
+                            ...(isRTL ? { left: -45 } : { right: -45 }),
+                          },
                           selectedDeleteIds.includes(item.id) && { opacity: 1 },
                         ]}
                       >
-                        {isDeletedItem ? (
-                          <Image
-                            source={require("../assets/items/unDeleteIcon.png")}
-                            style={[
-                              styles.deleteIconImage,
-                              selectedDeleteIds.includes(item.id) &&
-                                styles.selectedItem,
-                            ]}
-                          />
-                        ) : (
-                          <Image
-                            source={require("../assets/items/deleteIcon.png")}
-                            style={[
-                              styles.deleteIconImage,
-                              selectedDeleteIds.includes(item.id) &&
-                                styles.selectedItem,
-                            ]}
-                          />
-                        )}
+                        <Image
+                          source={
+                            isDeletedItem
+                              ? require("../assets/items/unDeleteIcon.png")
+                              : require("../assets/items/deleteIcon.png")
+                          }
+                          style={[
+                            styles.deleteIconImage,
+                            {
+                              transform: [
+                                { rotate: isRTL ? "45deg" : "-45deg" },
+                              ],
+                              top: "70%",
+                              ...(isRTL ? { right: "40%" } : { left: "40%" }),
+                            },
+                            selectedDeleteIds.includes(item.id) &&
+                              styles.selectedItem,
+                          ]}
+                        />
                       </View>
                     </TouchableOpacity>
                   )}
@@ -718,19 +807,37 @@ const Items = ({
                     </Text>
 
                     <TouchableOpacity
-                      style={styles.button}
+                      style={[
+                        styles.button,
+                        {
+                          alignSelf: isRTL ? "flex-start" : "flex-end",
+                          marginBottom: 10,
+                        },
+                      ]}
                       onPress={() => setSelectedItem(item.id)}
                     >
-                      <Text
-                        style={[styles.detailsText, { color: theme.nameText }]}
+                      <View
+                        style={{
+                          flexDirection: isRTL ? "row-reverse" : "row",
+                        }}
                       >
-                        {translation("g.details")}
-                      </Text>
-                      <Image
-                        source={require("../assets/items/arrow_en_white.png")}
-                        style={[styles.arrowIcon, { tintColor: theme.arrow }]}
-                        resizeMode="contain"
-                      />
+                        <Text
+                          style={[
+                            styles.detailsText,
+                            { color: theme.nameText },
+                          ]}
+                        >
+                          {translation("g.details")}
+                        </Text>
+                        <Image
+                          source={require("../assets/items/small_arrow.png")}
+                          style={[
+                            { tintColor: theme.arrow },
+                            isRTL && { transform: [{ rotate: "180deg" }] },
+                          ]}
+                          resizeMode="contain"
+                        />
+                      </View>
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -760,19 +867,29 @@ const Items = ({
       <TouchableOpacity
         onPress={handleBack}
         style={{
-          flexDirection: isRTL ? "row-reverse" : "row",
+          alignSelf: isRTL ? "flex-end" : "flex-start",
           height: 50,
-          alignSelf: "flex-start",
           alignItems: "center",
+          justifyContent: "center",
         }}
       >
-        <Text style={[styles.back, { color: theme.primaryColor }]}>
+        <View
+          style={{
+            flexDirection: isRTL ? "row-reverse" : "row",
+            alignItems: "center",
+          }}
+        >
           <Image
-            source={require("../assets/items/arrow_en.png")}
-            style={{ tintColor: theme.primaryColor }}
+            source={require("../assets/items/arrow.png")}
+            style={[
+              { tintColor: theme.primaryColor, bottom: 0 },
+              isRTL && { transform: [{ rotate: "180deg" }] },
+            ]}
           />
-          {translation("g.home")}
-        </Text>
+          <Text style={[styles.back, { color: theme.primaryColor }]}>
+            {translation("g.home")}
+          </Text>
+        </View>
       </TouchableOpacity>
       <View
         style={[styles.line, { backgroundColor: theme.lineBackgroundColor }]}
@@ -818,19 +935,37 @@ const Items = ({
                   {translation(`items.${item.catagory}`)}
                 </Text>
                 <TouchableOpacity
-                  style={styles.button}
+                  style={[
+                    styles.button,
+                    {
+                      alignSelf: isRTL ? "flex-start" : "flex-end",
+                      marginBottom: 10,
+                    },
+                  ]}
                   onPress={() =>
                     setSelectedCategory(translation(`items.${item.catagory}`))
                   }
                 >
-                  <Text style={[styles.detailsText, { color: theme.nameText }]}>
-                    {translation("g.details")}
-                  </Text>
-                  <Image
-                    source={require("../assets/items/arrow_en_white.png")}
-                    style={[styles.arrowIcon, { tintColor: theme.arrow }]}
-                    resizeMode="contain"
-                  />
+                  <View
+                    style={{
+                      flexDirection: isRTL ? "row-reverse" : "row",
+                    }}
+                  >
+                    <Text
+                      style={[styles.detailsText, { color: theme.nameText }]}
+                    >
+                      {translation("g.details")}
+                    </Text>
+
+                    <Image
+                      source={require("../assets/items/small_arrow.png")}
+                      style={[
+                        { tintColor: theme.arrow },
+                        isRTL && { transform: [{ rotate: "180deg" }] },
+                      ]}
+                      resizeMode="contain"
+                    />
+                  </View>
                 </TouchableOpacity>
               </View>
             </View>
@@ -850,7 +985,6 @@ const styles = StyleSheet.create({
   back: {
     fontFamily: Colors.primaryFontBold,
     fontSize: 20,
-    marginBottom: 10,
   },
   header: {
     fontSize: 38,
@@ -864,15 +998,15 @@ const styles = StyleSheet.create({
   },
   imgContainer: {
     display: "flex",
-    justifyContent: "center",
+    justifyContent: "space-evenly",
     flexDirection: "row",
     flexWrap: "wrap",
     width: width,
-    gap: width * 0.05,
   },
   dataContainer: {
     position: "relative",
     marginBottom: height * 0.1,
+    alignSelf: "flex-start",
   },
   mainImage: {
     width: width * 0.45,
@@ -904,25 +1038,11 @@ const styles = StyleSheet.create({
   },
   button: {
     position: "absolute",
-    bottom: 10,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "column",
-    right: width * 0.35 * -0.1,
-    width: "100%",
-    textAlign: "right",
+    bottom: 0,
   },
   detailsText: {
-    width: "100%",
-    textAlign: "right",
-    paddingRight: width * 0.1,
     fontFamily: Colors.primaryFontBold,
-  },
-  arrowIcon: {
-    position: "absolute",
-    right: 15,
-    bottom: -4,
+    marginHorizontal: 6,
   },
   detailsNameContainer: {
     justifyContent: "center",
@@ -961,7 +1081,6 @@ const styles = StyleSheet.create({
   deleteCornerWrapper: {
     position: "absolute",
     top: 0,
-    right: 0,
     width: 90,
     height: 90,
     overflow: "hidden",
@@ -973,16 +1092,12 @@ const styles = StyleSheet.create({
     height: "100%",
     justifyContent: "flex-end",
     alignItems: "flex-end",
-    transform: [{ rotate: "45deg" }],
     position: "absolute",
-    top: -45,
-    right: -45,
     opacity: 0.8,
   },
   deleteIcon: {
     width: 30,
     height: 30,
-    right: width * 0.05,
     tintColor: Colors.primaryColor,
     opacity: 0.5,
   },
@@ -994,9 +1109,6 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     tintColor: "black",
-    transform: [{ rotate: "-45deg" }],
-    top: "70%",
-    left: "40%",
     position: "absolute",
   },
   selectedItem: {

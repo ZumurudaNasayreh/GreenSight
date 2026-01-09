@@ -152,6 +152,16 @@ export class UsersService {
       }
     }
 
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: {
+        user: "greensight2026@gmail.com",
+        pass: "njvq wttr iiax zorh",
+      },
+    });
+
     const code = Math.floor(100000 + Math.random() * 900000).toString();
     const createdAt = new Date(Date.now()); // now
     const expiresAt = new Date(Date.now() + 2 * 60 * 1000); // 2 mins
@@ -163,15 +173,6 @@ export class UsersService {
       expiresAt,
     });
 
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      auth: {
-        user: "anamstafa101@gmail.com",
-        pass: "wgoc xatp rlxu lyqj",
-      },
-    });
 
     await transporter.sendMail({
       from: '"PlantWise" <no-reply@plantwise.com>',

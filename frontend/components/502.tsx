@@ -28,7 +28,7 @@ export default function Error() {
           >
             <Text style={[styles.back, { color: theme.primaryColor }]}>
               <Image
-                source={require("../assets/items/arrow_en.png")}
+                source={require("../assets/items/arrow.png")}
                 style={{ tintColor: theme.primaryColor }}
               />
               {translation("g.home")}

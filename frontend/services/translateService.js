@@ -1,33 +1,19 @@
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
-import * as Localization from "expo-localization";
-import { I18nManager, Platform } from "react-native";
 
 import en from "../locales/en.json";
 import ar from "../locales/ar.json";
+import sp from "../locales/sp.json";
 
 export const languagesResources = {
   en: { translation: en },
   ar: { translation: ar },
+  sp: { translation: sp },
 };
-
-const locales = Localization.getLocales();
-const deviceLang = locales.length > 0 ? locales[0].languageCode : "en";
-
-// const isRTL = false;
-const isRTL = deviceLang === "ar";
-
-if (I18nManager.isRTL !== isRTL) {
-  I18nManager.allowRTL(isRTL);
-  I18nManager.forceRTL(isRTL);
-
-  
-}
-
 
 i18next.use(initReactI18next).init({
   compatibilityJSON: "v4",
-  lng: isRTL ? "ar" : "en",
+  lng: "ar",
   fallbackLng: "en",
   resources: languagesResources,
   interpolation: {
@@ -36,9 +22,7 @@ i18next.use(initReactI18next).init({
 });
 
 export const translation = (key, params = {}) => {
-  
   const translated = i18next.t(key, params);
-
 
   if (translated === key) {
     const [group, sub] = key.split(".");
@@ -48,7 +32,10 @@ export const translation = (key, params = {}) => {
     if (sub && data[group] && typeof data[group] === "object") {
       const value = data[group][sub];
       if (value) {
-        return value.replace(/{{(.*?)}}/g, (_, match) => params[match.trim()] ?? "");
+        return value.replace(
+          /{{(.*?)}}/g,
+          (_, match) => params[match.trim()] ?? ""
+        );
       }
     }
 
@@ -58,6 +45,8 @@ export const translation = (key, params = {}) => {
   return translated;
 };
 
-export const isAppRTL = isRTL;
+export const changeLan = async (lan) => {
+  await i18next.changeLanguage(lan);
+};
 
 export default i18next;

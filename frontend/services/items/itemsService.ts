@@ -10,7 +10,7 @@ const DELETEDITEMS_KEY = "deletedItems_cache";
 
 
 
-const API_URL = 'http://192.168.1.87:5000/api/items';
+const API_URL = 'http://192.168.1.121:5000/api/items';
 
 // API
 export async function fetchWithTimeout(url: string, options: any = {}, timeoutMs = 5000) {

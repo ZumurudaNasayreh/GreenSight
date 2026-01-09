@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import {
   View,
   TextInput,
@@ -94,7 +94,12 @@ export default function LoginScreen() {
                 source={require("../../assets/auth/email.png")}
                 style={[
                   styles.icon,
-                  { height: 17, tintColor: theme.inputImgColor },
+                  {
+                    height: 17,
+                    tintColor: theme.inputImgColor,
+                    right: isRTL ? 20 : undefined,
+                    left: isRTL ? undefined : 20,
+                  },
                 ]}
               />
             </View>
@@ -120,34 +125,48 @@ export default function LoginScreen() {
               />
               <TouchableOpacity
                 onPress={() => setShowPassword((prev) => !prev)}
-                style={styles.eyeButton}
+                style={[
+                  styles.eyeButton,
+                  {
+                    left: isRTL ? 15 : undefined,
+                    right: isRTL ? undefined : 15,
+                  },
+                ]}
               >
-                <Text style={{ fontSize: 18 }}>
-                  {showPassword ? (
-                    <Image
-                      source={require("../../assets/profile/show_password.png")}
-                      resizeMode="contain"
-                      style={{ tintColor: theme.primaryColor }}
-                    />
-                  ) : (
-                    <Image
-                      source={require("../../assets/profile/no_show_password.png")}
-                      style={{ tintColor: theme.primaryColor }}
-                      resizeMode="contain"
-                    />
-                  )}
-                </Text>
+                <Image
+                  source={
+                    showPassword
+                      ? require("../../assets/profile/show_password.png")
+                      : require("../../assets/profile/no_show_password.png")
+                  }
+                  resizeMode="contain"
+                  style={{
+                    tintColor: theme.primaryColor,
+                    width: 50,
+                    height: 50,
+                  }}
+                />
               </TouchableOpacity>
               <Image
                 source={require("../../assets/auth/lockLogin.png")}
                 style={[
                   styles.icon,
-                  { height: 18, tintColor: theme.inputImgColor },
+                  {
+                    height: 18,
+                    tintColor: theme.inputImgColor,
+                    right: isRTL ? 20 : undefined,
+                    left: isRTL ? undefined : 20,
+                  },
                 ]}
               />
             </View>
 
-            <View style={{ width: "100%", alignItems: "flex-end" }}>
+            <View
+              style={{
+                width: "100%",
+                alignItems: isRTL ? "flex-start" : "flex-end",
+              }}
+            >
               <TouchableOpacity onPress={handleForgetPassword}>
                 <Text
                   style={[styles.forgetPassword, { color: theme.primaryColor }]}
@@ -251,17 +270,18 @@ const styles = StyleSheet.create({
     fontSize: width * 0.045,
     fontWeight: "600",
     borderWidth: 2,
+    position: "relative",
   },
   icon: {
     position: "absolute",
-    left: 20,
-    top: "30%",
+    top: "35%",
     width: width * 0.05,
     height: width * 0.05,
   },
   forgetPassword: {
     fontWeight: "600",
     marginBottom: height * 0.03,
+    marginLeft: 10
   },
   button: {
     width: "60%",
@@ -306,7 +326,6 @@ const styles = StyleSheet.create({
   },
   eyeButton: {
     position: "absolute",
-    right: -25,
     height: "100%",
     justifyContent: "center",
   },

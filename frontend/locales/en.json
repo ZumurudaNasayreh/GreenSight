@@ -79,7 +79,7 @@
     "forget_password": "Forget Password",
     "create_new_password": "Create New Password",
     "verify_email": "Verify Your Email",
-    "emailSituationText": "Please enter your email or username to search for your account",
+    "emailSituationText": "Please enter your email to search for your account",
     "codeSituationText": "Please enter the code that sent to your email",
     "passwordSituationText": "Please enter new password",
     "send": "Send",
@@ -180,6 +180,7 @@
     "password_not_match": "Password not match",
     "password_length": "Password must be 6 characters or more",
     "email_exists": "The email already exists",
+    "invalid_email": "Please enter a valid email address",
     "": ""
   },
   "noInternet": {
@@ -193,5 +194,21 @@
     "update_profile": "Update profile successfully",
     "edit_profile": "To edit your profile, please enter your password",
     "": ""
+  },
+  "help": {
+    "header": "Be the Change",
+    "secound_header": "Volunteer Today to Grow a Greener Jordan",
+    "donation": "I want to volunteer by donating:",
+    "": ""
+  },
+  "langoues": {
+    "sp": "Spanish",
+    "ar": "Arabic",
+    "en": "English",
+    "": ""
+  },
+  "update": {
+    "info": "This page is currently unavailable and is intended for the near future",
+    "":""
   }
 }

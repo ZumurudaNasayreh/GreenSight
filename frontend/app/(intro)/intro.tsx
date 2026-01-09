@@ -9,7 +9,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useContext, useEffect, useRef, useState } from "react";
-import { isAppRTL, translation } from "../../services/translateService";
+import { translation } from "../../services/translateService";
 import IntroContent from "../../components/introContent";
 import { Colors } from "../../constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
@@ -24,6 +24,7 @@ export default function Intro() {
   const theme = Colors[colorScheme] ?? Colors.light;
   const router = useRouter();
   const { i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
   const insets = useSafeAreaInsets();
   const [dot, setDot] = useState<string>("one");
 
@@ -92,7 +93,7 @@ export default function Intro() {
       <View style={styles.content}>{renderView()}</View>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom - 10 }]}>
-        <View style={styles.dotsContainer}>
+        <View style={[styles.dotsContainer, { flexDirection: isRTL? "row-reverse": "row" }]}>
           {["one", "two", "three"].map((item, index) => (
             <View
               key={index}
@@ -113,7 +114,7 @@ export default function Intro() {
           style={[
             styles.buttonWrapper,
             {
-              alignSelf: isAppRTL ? "flex-start" : "flex-end",
+              alignSelf: isRTL ? "flex-start" : "flex-end",
             },
           ]}
         >
@@ -148,7 +149,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   dotsContainer: {
-    flexDirection: "row",
     justifyContent: "center",
     gap: 20,
     marginBottom: 20,

@@ -13,7 +13,7 @@ import {
 } from "react-native-safe-area-context";
 const { width, height } = Dimensions.get("window");
 
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Colors } from "../../constants/Colors";
 import { translation } from "../../services/translateService";
 import * as ImagePicker from "expo-image-picker";
@@ -26,16 +26,20 @@ import { UserContext } from "../../services/auth/auth";
 import { AI } from "../../services/items/itemsService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import ConfirmModal from "../../components/ConfirmModal";
+import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
 
 const scan = () => {
   const insets = useSafeAreaInsets();
-  const { refreshToken, token } = useContext(UserContext);
+  const { refreshToken, token, logout } = useContext(UserContext);
   const { colorScheme } = useContext(ThemeContext);
   const theme = Colors[colorScheme] ?? Colors.light;
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === "ar";
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Record<string, any> | null>(null);
-  const {} = useContext(UserContext);
   const [showModal, setShowModal] = useState(false);
+  const [errorModel, setErrorModel] = useState(false);
   const data = result;
 
   useEffect(() => {
@@ -79,6 +83,7 @@ const scan = () => {
 
       if (!data.success && data.error === "LOGOUT_REQUIRED") {
         ToastMessages.error(translation("errors.logout_required"));
+        setErrorModel(true);
         setLoading(false);
         return;
       }
@@ -108,6 +113,19 @@ const scan = () => {
     }, 1500);
   };
 
+  const handleLogout = async () => {
+    setErrorModel(false);
+    setLoading(true);
+    const data = await logout(token, refreshToken);
+    if (data) {
+      setLoading(false);
+      router.replace("/login");
+      return;
+    }
+    setLoading(false);
+    return;
+  };
+
   return (
     <>
       <SafeAreaView
@@ -125,7 +143,7 @@ const scan = () => {
           keyboardShouldPersistTaps="always"
           style={{ flex: 1, marginTop: insets.top }}
         >
-          {!result ? (
+          {!true ? (
             <View>
               <Image
                 source={require("../../assets/ai/aiIcon.png")}
@@ -181,7 +199,6 @@ const scan = () => {
                 <Image
                   source={{ uri: result.img }}
                   style={{ borderRadius: 28, height: "100%", width: "100%" }}
-                  // resizeMode="contain"
                 />
               </View>
               <Spacer height={height * 0.02} />
@@ -199,6 +216,7 @@ const scan = () => {
                       styles.mainText,
                       {
                         color: theme.primaryColor,
+                        textAlign: isRTL ? "right" : "left",
                       },
                     ]}
                   >
@@ -206,10 +224,22 @@ const scan = () => {
                   </Text>
                   <View style={styles.subText}>
                     <Text
-                      style={[styles.aiText, { color: theme.primaryColor }]}
+                      style={[
+                        styles.aiText,
+                        {
+                          color: theme.primaryColor,
+                          textAlign: isRTL ? "right" : "left",
+                        },
+                      ]}
                     >{`${translation("ai.plant")}: ${data?.plant}`}</Text>
                     <Text
-                      style={[styles.aiText, { color: theme.primaryColor }]}
+                      style={[
+                        styles.aiText,
+                        {
+                          color: theme.primaryColor,
+                          textAlign: isRTL ? "right" : "left",
+                        },
+                      ]}
                     >{`${translation("ai.status")}: ${data?.status}`}</Text>
                   </View>
                 </View>
@@ -227,6 +257,7 @@ const scan = () => {
                       styles.mainText,
                       {
                         color: theme.primaryColor,
+                        textAlign: isRTL ? "right" : "left",
                       },
                     ]}
                   >
@@ -236,7 +267,13 @@ const scan = () => {
                   </Text>
                   <View style={styles.subText}>
                     <Text
-                      style={[styles.aiText, { color: theme.primaryColor }]}
+                      style={[
+                        styles.aiText,
+                        {
+                          color: theme.primaryColor,
+                          textAlign: isRTL ? "right" : "left",
+                        },
+                      ]}
                     >
                       {data?.description}
                     </Text>
@@ -255,6 +292,7 @@ const scan = () => {
                       styles.mainText,
                       {
                         color: theme.primaryColor,
+                        textAlign: isRTL ? "right" : "left",
                       },
                     ]}
                   >
@@ -271,7 +309,10 @@ const scan = () => {
                                 key={index}
                                 style={[
                                   styles.aiText,
-                                  { color: theme.primaryColor },
+                                  {
+                                    color: theme.primaryColor,
+                                    textAlign: isRTL ? "right" : "left",
+                                  },
                                 ]}
                               >
                                 • {symptom as string}
@@ -284,7 +325,10 @@ const scan = () => {
                                 key={index}
                                 style={[
                                   styles.aiText,
-                                  { color: theme.primaryColor },
+                                  {
+                                    color: theme.primaryColor,
+                                    textAlign: isRTL ? "right" : "left",
+                                  },
                                 ]}
                               >
                                 • {healthSign as string}
@@ -307,6 +351,7 @@ const scan = () => {
                       styles.mainText,
                       {
                         color: theme.primaryColor,
+                        textAlign: isRTL ? "right" : "left",
                       },
                     ]}
                   >
@@ -323,7 +368,10 @@ const scan = () => {
                                 key={index}
                                 style={[
                                   styles.aiText,
-                                  { color: theme.primaryColor },
+                                  {
+                                    color: theme.primaryColor,
+                                    textAlign: isRTL ? "right" : "left",
+                                  },
                                 ]}
                               >
                                 • {teratment as string}
@@ -336,7 +384,10 @@ const scan = () => {
                                 key={index}
                                 style={[
                                   styles.aiText,
-                                  { color: theme.primaryColor },
+                                  {
+                                    color: theme.primaryColor,
+                                    textAlign: isRTL ? "right" : "left",
+                                  },
                                 ]}
                               >
                                 • {maintenance as string}
@@ -359,6 +410,7 @@ const scan = () => {
                       styles.mainText,
                       {
                         color: theme.primaryColor,
+                        textAlign: isRTL ? "right" : "left",
                       },
                     ]}
                   >
@@ -372,7 +424,10 @@ const scan = () => {
                             key={index}
                             style={[
                               styles.aiText,
-                              { color: theme.primaryColor },
+                              {
+                                color: theme.primaryColor,
+                                textAlign: isRTL ? "right" : "left",
+                              },
                             ]}
                           >
                             • {prevention as string}
@@ -395,6 +450,7 @@ const scan = () => {
                       styles.mainText,
                       {
                         color: theme.primaryColor,
+                        textAlign: isRTL ? "right" : "left",
                       },
                     ]}
                   >
@@ -403,7 +459,13 @@ const scan = () => {
                   <View style={styles.subText}>
                     <View>
                       <Text
-                        style={[styles.aiText, { color: theme.primaryColor }]}
+                        style={[
+                          styles.aiText,
+                          {
+                            color: theme.primaryColor,
+                            textAlign: isRTL ? "right" : "left",
+                          },
+                        ]}
                       >
                         • {data?.quick_note}
                       </Text>
@@ -441,6 +503,11 @@ const scan = () => {
           setShowModal(false);
           handledelete();
         }}
+      />
+      <ConfirmModal
+        visible={errorModel}
+        isLogout={true}
+        onConfirm={handleLogout}
       />
       <Loading text={"GreenSight"} visible={loading} />
     </>
