@@ -635,6 +635,7 @@ const Items = ({
           <TouchableOpacity
             onPress={handleBack}
             style={{
+              
               height: 50,
               alignItems: "center",
               justifyContent: "center",
@@ -723,7 +724,7 @@ const Items = ({
                   style={{
                     fontSize: width * 0.1,
                     fontFamily: Colors.primaryFontBold,
-                    color: Colors.primaryColor,
+                    color: theme.primaryColor,
                     opacity: 0.7,
                   }}
                 >

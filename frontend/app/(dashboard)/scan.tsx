@@ -41,6 +41,7 @@ const scan = () => {
   const [showModal, setShowModal] = useState(false);
   const [errorModel, setErrorModel] = useState(false);
   const data = result;
+  const lan = i18n.language;
 
   useEffect(() => {
     const loadAiResult = async () => {
@@ -231,7 +232,7 @@ const scan = () => {
                           textAlign: isRTL ? "right" : "left",
                         },
                       ]}
-                    >{`${translation("ai.plant")}: ${data?.plant}`}</Text>
+                    >{`${translation("ai.plant")}: ${data[lan]?.plant}`}</Text>
                     <Text
                       style={[
                         styles.aiText,
@@ -240,7 +241,7 @@ const scan = () => {
                           textAlign: isRTL ? "right" : "left",
                         },
                       ]}
-                    >{`${translation("ai.status")}: ${data?.status}`}</Text>
+                    >{`${translation("ai.status")}: ${data[lan]?.status}`}</Text>
                   </View>
                 </View>
                 <Spacer height={height * 0.02} />
@@ -261,7 +262,7 @@ const scan = () => {
                       },
                     ]}
                   >
-                    {data?.symptoms
+                    {data[lan]?.symptoms
                       ? translation("ai.disease")
                       : translation("ai.healthy")}
                   </Text>
@@ -275,7 +276,7 @@ const scan = () => {
                         },
                       ]}
                     >
-                      {data?.description}
+                      {data[lan]?.description}
                     </Text>
                   </View>
                 </View>
@@ -296,14 +297,14 @@ const scan = () => {
                       },
                     ]}
                   >
-                    {data?.symptoms
+                    {data[lan]?.symptoms
                       ? translation("ai.disease_sympotoms")
                       : translation("ai.healthy_sings")}
                   </Text>
                   <View style={styles.subText}>
                     <View>
-                      {data?.symptoms
-                        ? Object.values(data?.symptoms).map(
+                      {data[lan]?.symptoms
+                        ? Object.values(data[lan]?.symptoms).map(
                             (symptom, index) => (
                               <Text
                                 key={index}
@@ -319,7 +320,7 @@ const scan = () => {
                               </Text>
                             )
                           )
-                        : Object.values(data?.health_signs).map(
+                        : Object.values(data[lan]?.health_signs).map(
                             (healthSign, index) => (
                               <Text
                                 key={index}
@@ -355,14 +356,14 @@ const scan = () => {
                       },
                     ]}
                   >
-                    {data?.symptoms
+                    {data[lan]?.symptoms
                       ? translation("ai.disease_treat")
                       : translation("ai.healthy_care")}
                   </Text>
                   <View style={styles.subText}>
                     <View>
-                      {data?.symptoms
-                        ? Object.values(data?.treatments).map(
+                      {data[lan]?.symptoms
+                        ? Object.values(data[lan]?.treatments).map(
                             (teratment, index) => (
                               <Text
                                 key={index}
@@ -378,7 +379,7 @@ const scan = () => {
                               </Text>
                             )
                           )
-                        : Object.values(data?.maintenances).map(
+                        : Object.values(data[lan]?.maintenances).map(
                             (maintenance, index) => (
                               <Text
                                 key={index}
@@ -418,7 +419,7 @@ const scan = () => {
                   </Text>
                   <View style={styles.subText}>
                     <View>
-                      {Object.values(data?.preventions).map(
+                      {Object.values(data[lan]?.preventions).map(
                         (prevention, index) => (
                           <Text
                             key={index}
@@ -467,7 +468,7 @@ const scan = () => {
                           },
                         ]}
                       >
-                        • {data?.quick_note}
+                        • {data[lan]?.quick_note}
                       </Text>
                     </View>
                   </View>

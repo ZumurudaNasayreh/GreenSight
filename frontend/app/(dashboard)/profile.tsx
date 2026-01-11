@@ -44,7 +44,6 @@ export default function Profile() {
   const [image, setImage] = useState("");
   const [userName, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isActive, setIsActive] = useState(active);
@@ -67,14 +66,12 @@ export default function Profile() {
   const kind = [
     { label: translation("langoues.ar"), value: "ar" },
     { label: translation("langoues.en"), value: "en" },
-    { label: translation("langoues.sp"), value: "sp" },
   ];
 
   const [kindValue, setKindValue] = useState(i18next.language);
 
   const [kindOpen, setKindOpen] = useState(false);
 
-  // console.log(i18next.language);
 
   // fill data from context
   useEffect(() => {
@@ -168,7 +165,6 @@ export default function Profile() {
         form.append("password", newPassword);
       }
     }
-    console.log(form);
 
     const data = await userCtx.updateSetting(form);
     if (!data.success) {
@@ -590,7 +586,6 @@ const styles = StyleSheet.create({
     bottom: 20,
     width: width,
     position: "relative",
-    // gap: 50
   },
   title: {
     color: "white",
@@ -671,10 +666,8 @@ const styles = StyleSheet.create({
     width: 45,
     height: 35,
     borderRadius: 10,
-    // borderWidth: 2,
     position: "absolute",
     top: -15,
-    // borderColor: "transparent",
   },
   editProfileImage: {
     width: 35,

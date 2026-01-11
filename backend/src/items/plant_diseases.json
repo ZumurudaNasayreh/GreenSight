@@ -1,299 +1,607 @@
 {
   "plant_diseases": {
     "apple_scab": {
-      "plant": "🍎 Apple",
-      "status": "🍃⚠️ Infected with Apple Scab",
-      "description": "Apple Scab is a fungal disease that appears on leaves and fruits as dark brown or olive-colored spots.  It usually spreads during spring and in high humidity.",
-      "symptoms": {
-        "symptom_1": "🍂 Brown or olive spots on leaves",
-        "symptom_2": "Spots or deformities on fruits",
-        "symptom_3": "Premature leaf drop",
-        "symptom_4": "Rough or scabby texture on the fruit surface"
+      "en": {
+        "plant": "🍎 Apple",
+        "status": "🍃⚠️ Infected with Apple Scab",
+        "description": "Apple Scab is a fungal disease that appears on leaves and fruits as dark brown or olive-colored spots.  It usually spreads during spring and in high humidity.",
+        "symptoms": {
+          "symptom_1": "🍂 Brown or olive spots on leaves",
+          "symptom_2": "Spots or deformities on fruits",
+          "symptom_3": "Premature leaf drop",
+          "symptom_4": "Rough or scabby texture on the fruit surface"
+        },
+        "treatments": {
+          "treatment_1": "🧹 Remove infected leaves immediately",
+          "treatment_2": "Avoid overhead watering",
+          "treatment_3": "Use a suitable fungicide containing Sulfur or Mancozeb",
+          "treatment_4": "✨ Improve air circulation around the tree",
+          "treatment_5": "Reduce humidity as much as possible"
+        },
+        "preventions": {
+          "prevention_1": "✂️ Prune the tree properly to allow airflow",
+          "prevention_2": "Remove infected leaves every season",
+          "prevention_3": "Apply preventive spray at the beginning of spring",
+          "prevention_4": "Avoid overwatering"
+        },
+        "quick_note": "✨🌿 Apple Scab is common, but the good news? Apple trees respond very well to early treatment.Your plant will recover soon"
       },
-      "treatments": {
-        "treatment_1": "🧹 Remove infected leaves immediately",
-        "treatment_2": "Avoid overhead watering",
-        "treatment_3": "Use a suitable fungicide containing Sulfur or Mancozeb",
-        "treatment_4": "✨ Improve air circulation around the tree",
-        "treatment_5": "Reduce humidity as much as possible"
-      },
-      "preventions": {
-        "prevention_1": "✂️ Prune the tree properly to allow airflow",
-        "prevention_2": "Remove infected leaves every season",
-        "prevention_3": "Apply preventive spray at the beginning of spring",
-        "prevention_4": "Avoid overwatering"
-      },
-      "quick_note": "✨🌿 Apple Scab is common, but the good news? Apple trees respond very well to early treatment.Your plant will recover soon"
+      "ar": {
+        "plant": "🍎 تفاح",
+        "status": "🍃⚠️ مصاب بمرض التفاح القشري",
+        "description": "التفاح القشري هو مرض فطري يظهر على الأوراق والثمار على شكل بقع بنية داكنة أو زيتونية. عادةً ينتشر في فصل الربيع ومع الرطوبة العالية.",
+        "symptoms": {
+          "symptom_1": "🍂 بقع بنية أو زيتونية على الأوراق",
+          "symptom_2": "بقع أو تشوهات على الثمار",
+          "symptom_3": "تساقط الأوراق مبكرًا",
+          "symptom_4": "سطح الثمرة خشن أو متقشر"
+        },
+        "treatments": {
+          "treatment_1": "🧹 إزالة الأوراق المصابة فورًا",
+          "treatment_2": "تجنب الري من الأعلى",
+          "treatment_3": "استخدام مبيد فطري مناسب يحتوي على الكبريت أو مانكوزيب",
+          "treatment_4": "✨ تحسين التهوية حول الشجرة",
+          "treatment_5": "تقليل الرطوبة قدر الإمكان"
+        },
+        "preventions": {
+          "prevention_1": "✂️ تقليم الشجرة بشكل صحيح للسماح بتدفق الهواء",
+          "prevention_2": "إزالة الأوراق المصابة كل موسم",
+          "prevention_3": "استخدام رش وقائي في بداية الربيع",
+          "prevention_4": "تجنب الري المفرط"
+        },
+        "quick_note": "✨🌿 التفاح القشري شائع، لكن الخبر الجيد؟ أشجار التفاح تستجيب جيدًا للعلاج المبكر وستتعافى قريبًا"
+      }
     },
 
     "apple_healthy": {
-      "plant": "🍎 Apple",
-      "status": "🌱✨ Healthy and disease-free",
-      "description": "Leaves are green, clean, free of spots, and growth is natural with no fungal or structural changes.",
-      "health_signs": {
-        "Health_Signs_1": "💚 Perfect green leaf color",
-        "Health_Signs_2": "Strong branching",
-        "Health_Signs_3": "No spots or holes",
-        "Health_Signs_4": "Steady, consistent growth"
+      "en": {
+        "plant": "🍎 Apple",
+        "status": "🌱✨ Healthy and disease-free",
+        "description": "Leaves are green, clean, free of spots, and growth is natural with no fungal or structural changes.",
+        "health_signs": {
+          "Health_Signs_1": "💚 Perfect green leaf color",
+          "Health_Signs_2": "Strong branching",
+          "Health_Signs_3": "No spots or holes",
+          "Health_Signs_4": "Steady, consistent growth"
+        },
+        "maintenances": {
+          "maintenance_1": "Moderate watering, no overwatering",
+          "maintenance_2": "Daily sunlight exposure",
+          "maintenance_3": "Balanced fertilizing occasionally",
+          "maintenance_4": "Remove dry leaves"
+        },
+        "preventions": {
+          "prevention_1": "Light preventive spray in early spring",
+          "prevention_2": "Avoid excessive watering",
+          "prevention_3": "Ensure good airflow"
+        },
+        "quick_note": "✨🌿 Apple plants respond quickly to proper care. Keep the routine and it will stay in excellent condition"
       },
-      "maintenances": {
-        "maintenance_1": "Moderate watering, no overwatering",
-        "maintenance_2": "Daily sunlight exposure",
-        "maintenance_3": "Balanced fertilizing occasionally",
-        "maintenance_4": "Remove dry leaves"
-      },
-      "preventions": {
-        "prevention_1": "Light preventive spray in early spring",
-        "prevention_2": "Avoid excessive watering",
-        "prevention_3": "Ensure good airflow"
-      },
-      "quick_note": "✨🌿 Apple plants respond quickly to proper care. Keep the routine and it will stay in excellent condition"
+      "ar": {
+        "plant": "🍎 تفاح",
+        "status": "🌱✨ صحي وخالي من الأمراض",
+        "description": "الأوراق خضراء ونظيفة وخالية من البقع، والنمو طبيعي بدون أي تغييرات فطرية أو هيكلية.",
+        "health_signs": {
+          "Health_Signs_1": "💚 لون الورقة أخضر مثالي",
+          "Health_Signs_2": "تفرع قوي",
+          "Health_Signs_3": "لا توجد بقع أو ثقوب",
+          "Health_Signs_4": "نمو ثابت ومتوازن"
+        },
+        "maintenances": {
+          "maintenance_1": "الري معتدل، بدون إفراط",
+          "maintenance_2": "تعرض يومي للشمس",
+          "maintenance_3": "تسميد متوازن أحيانًا",
+          "maintenance_4": "إزالة الأوراق الجافة"
+        },
+        "preventions": {
+          "prevention_1": "رش وقائي خفيف في بداية الربيع",
+          "prevention_2": "تجنب الري المفرط",
+          "prevention_3": "ضمان تهوية جيدة"
+        },
+        "quick_note": "✨🌿 النباتات التفاح تستجيب بسرعة للعناية الصحيحة، استمر بالروتين وستبقى في حالة ممتازة"
+      }
     },
 
     "tomato_healthy": {
-      "plant": "🍅 Tomato",
-      "status": "🌱✨ Healthy and disease-free",
-      "description": " Leaves show no spots or discoloration, tissues are normal, and no signs of fungal or bacterial infections appear",
-      "health_signs": {
-        "Health_Signs_1": "💚 Natural green leaf color",
-        "Health_Signs_2": "No spots or wilting",
-        "Health_Signs_3": "Strong, crack-free stem",
-        "Health_Signs_4": "Balanced growth"
+      "en": {
+        "plant": "🍅 Tomato",
+        "status": "🌱✨ Healthy and disease-free",
+        "description": " Leaves show no spots or discoloration, tissues are normal, and no signs of fungal or bacterial infections appear",
+        "health_signs": {
+          "Health_Signs_1": "💚 Natural green leaf color",
+          "Health_Signs_2": "No spots or wilting",
+          "Health_Signs_3": "Strong, crack-free stem",
+          "Health_Signs_4": "Balanced growth"
+        },
+        "maintenances": {
+          "maintenance_1": "💧 Moderate, regular watering",
+          "maintenance_2": "Daily sunlight",
+          "maintenance_3": "Remove dry leaves",
+          "maintenance_4": "Add balanced fertilizer periodically"
+        },
+        "preventions": {
+          "prevention_1": "Avoid high humidity",
+          "prevention_2": "Check leaves weekly",
+          "prevention_3": "🌬️ Maintain good airflow",
+          "prevention_4": "Avoid overhead watering"
+        },
+        "quick_note": "🌿💚 Keeping a plant healthy is much easier than treating a sick one! 🍅✨ Great job taking care of it"
       },
-      "maintenances": {
-        "maintenance_1": "💧 Moderate, regular watering",
-        "maintenance_2": "Daily sunlight",
-        "maintenance_3": "Remove dry leaves",
-        "maintenance_4": "Add balanced fertilizer periodically"
-      },
-      "preventions": {
-        "prevention_1": "Avoid high humidity",
-        "prevention_2": "Check leaves weekly",
-        "prevention_3": "🌬️ Maintain good airflow",
-        "prevention_4": "Avoid overhead watering"
-      },
-      "quick_note": "🌿💚 Keeping a plant healthy is much easier than treating a sick one! 🍅✨ Great job taking care of it"
+      "ar": {
+        "plant": "🍅 طماطم",
+        "status": "🌱✨ صحي وخالي من الأمراض",
+        "description": "الأوراق خالية من البقع أو تغير اللون، الأنسجة طبيعية، ولا تظهر أي علامات على الفطريات أو البكتيريا.",
+        "health_signs": {
+          "Health_Signs_1": "💚 لون الورقة طبيعي أخضر",
+          "Health_Signs_2": "لا بقع أو ذبول",
+          "Health_Signs_3": "ساق قوي وخالي من التشققات",
+          "Health_Signs_4": "نمو متوازن"
+        },
+        "maintenances": {
+          "maintenance_1": "💧 ري معتدل ومنتظم",
+          "maintenance_2": "تعرض يومي للشمس",
+          "maintenance_3": "إزالة الأوراق الجافة",
+          "maintenance_4": "إضافة سماد متوازن بشكل دوري"
+        },
+        "preventions": {
+          "prevention_1": "تجنب الرطوبة العالية",
+          "prevention_2": "فحص الأوراق أسبوعيًا",
+          "prevention_3": "🌬️ الحفاظ على تهوية جيدة",
+          "prevention_4": "تجنب الري من الأعلى"
+        },
+        "quick_note": "🌿💚 الحفاظ على النبات صحي أسهل بكثير من علاج المريض! 🍅✨ أحسنت العناية به"
+      }
     },
 
     "tomato_blight": {
-      "plant": "🍅 Tomato",
-      "status": "🍃⚠️ Infected with Blight",
-      "description": "Blight is a fast-spreading fungal disease that causes dark spots on leaves and stems.It spreads most in cool or rainy weather.",
-      "symptoms": {
-        "symptom_1": "🍂 Dark brown leaf spots",
-        "symptom_2": "Yellowing around spots",
-        "symptom_3": "Dark stem lesions",
-        "symptom_4": "Weak or prematurely rotting fruits"
+      "en": {
+        "plant": "🍅 Tomato",
+        "status": "🍃⚠️ Infected with Blight",
+        "description": "Blight is a fast-spreading fungal disease that causes dark spots on leaves and stems.It spreads most in cool or rainy weather.",
+        "symptoms": {
+          "symptom_1": "🍂 Dark brown leaf spots",
+          "symptom_2": "Yellowing around spots",
+          "symptom_3": "Dark stem lesions",
+          "symptom_4": "Weak or prematurely rotting fruits"
+        },
+        "treatments": {
+          "treatment_1": "🧹 Remove infected leaves immediately",
+          "treatment_2": "Apply copper-based fungicide or Mancozeb",
+          "treatment_3": "Reduce watering",
+          "treatment_4": "Avoid wetting the leaves"
+        },
+        "preventions": {
+          "prevention_1": "🌬️ Ensure good airflow",
+          "prevention_2": "Plant with enough spacing",
+          "prevention_3": "Preventive spray at the start of the season",
+          "prevention_4": "Avoid overhead watering"
+        },
+        "quick_note": "🍅✨ Blight spreads quickly, but fast treatment gives excellent results"
       },
-      "treatments": {
-        "treatment_1": "🧹 Remove infected leaves immediately",
-        "treatment_2": "Apply copper-based fungicide or Mancozeb",
-        "treatment_3": "Reduce watering",
-        "treatment_4": "Avoid wetting the leaves"
-      },
-      "preventions": {
-        "prevention_1": "🌬️ Ensure good airflow",
-        "prevention_2": "Plant with enough spacing",
-        "prevention_3": "Preventive spray at the start of the season",
-        "prevention_4": "Avoid overhead watering"
-      },
-      "quick_note": "🍅✨ Blight spreads quickly, but fast treatment gives excellent results"
+      "ar": {
+        "plant": "🍅 طماطم",
+        "status": "🍃⚠️ مصاب باللفحة",
+        "description": "اللفحة مرض فطري سريع الانتشار يسبب بقع داكنة على الأوراق والسيقان، وينتشر أكثر في الطقس البارد أو الممطر.",
+        "symptoms": {
+          "symptom_1": "🍂 بقع بنية داكنة على الأوراق",
+          "symptom_2": "اصفرار حول البقع",
+          "symptom_3": "آفات على السيقان داكنة",
+          "symptom_4": "ثمار ضعيفة أو تتعفن مبكرًا"
+        },
+        "treatments": {
+          "treatment_1": "🧹 إزالة الأوراق المصابة فورًا",
+          "treatment_2": "استخدام مبيد فطري يحتوي على النحاس أو مانكوزيب",
+          "treatment_3": "تقليل الري",
+          "treatment_4": "تجنب بلل الأوراق"
+        },
+        "preventions": {
+          "prevention_1": "🌬️ ضمان تهوية جيدة",
+          "prevention_2": "زرع بمسافات كافية",
+          "prevention_3": "رش وقائي في بداية الموسم",
+          "prevention_4": "تجنب الري من الأعلى"
+        },
+        "quick_note": "🍅✨ اللفحة تنتشر بسرعة، لكن العلاج السريع يعطي نتائج ممتازة"
+      }
     },
 
     "tomato_bacterial_spot": {
-      "plant": "🍅 Tomato",
-      "status": "🍃⚠️ Infected with Bacterial Spot",
-      "description": "A bacterial infection that appears as tiny black spots on leaves and fruits, especially in high humidity",
-      "symptoms": {
-        "symptom_1": "🔍 Very small black spots on leaves",
-        "symptom_2": "Yellow halos around spots",
-        "symptom_3": "Dark spots on fruits",
-        "symptom_4": "Minor cracking sometimes"
+      "en": {
+        "plant": "🍅 Tomato",
+        "status": "🍃⚠️ Infected with Bacterial Spot",
+        "description": "A bacterial infection that appears as tiny black spots on leaves and fruits, especially in high humidity",
+        "symptoms": {
+          "symptom_1": "🔍 Very small black spots on leaves",
+          "symptom_2": "Yellow halos around spots",
+          "symptom_3": "Dark spots on fruits",
+          "symptom_4": "Minor cracking sometimes"
+        },
+        "treatments": {
+          "treatment_1": "🧹 Remove infected leaves",
+          "treatment_2": "Use copper antibacterial spray",
+          "treatment_3": "✂️ Reduce watering and avoid wetting leaves",
+          "treatment_4": "Improve airflow"
+        },
+        "preventions": {
+          "prevention_1": "Do not handle plants when wet",
+          "prevention_2": "Avoid overhead irrigation",
+          "prevention_3": "Always sterilize pruning tools",
+          "prevention_4": "Maintain proper spacing"
+        },
+        "quick_note": "🍅✨ Bacterial spot is annoying… but tomatoes respond well to copper treatments if used correctly"
       },
-      "treatments": {
-        "treatment_1": "🧹 Remove infected leaves",
-        "treatment_2": "Use copper antibacterial spray",
-        "treatment_3": "✂️ Reduce watering and avoid wetting leaves",
-        "treatment_4": "Improve airflow"
-      },
-      "preventions": {
-        "prevention_1": "Do not handle plants when wet",
-        "prevention_2": "Avoid overhead irrigation",
-        "prevention_3": "Always sterilize pruning tools",
-        "prevention_4": "Maintain proper spacing"
-      },
-      "quick_note": "🍅✨ Bacterial spot is annoying… but tomatoes respond well to copper treatments if used correctly"
+      "ar": {
+        "plant": "🍅 طماطم",
+        "status": "🍃⚠️ مصاب بالبقعة البكتيرية",
+        "description": "عدوى بكتيرية تظهر على شكل بقع سوداء صغيرة على الأوراق والثمار، خاصة في الرطوبة العالية.",
+        "symptoms": {
+          "symptom_1": "🔍 بقع سوداء صغيرة جدًا على الأوراق",
+          "symptom_2": "هالات صفراء حول البقع",
+          "symptom_3": "بقع داكنة على الثمار",
+          "symptom_4": "تشقق طفيف أحيانًا"
+        },
+        "treatments": {
+          "treatment_1": "🧹 إزالة الأوراق المصابة",
+          "treatment_2": "استخدام رش نحاسي مضاد للبكتيريا",
+          "treatment_3": "✂️ تقليل الري وتجنب بلل الأوراق",
+          "treatment_4": "تحسين التهوية"
+        },
+        "preventions": {
+          "prevention_1": "عدم التعامل مع النباتات عند البلل",
+          "prevention_2": "تجنب الري من الأعلى",
+          "prevention_3": "تعقيم أدوات التقليم دائمًا",
+          "prevention_4": "الحفاظ على المسافات المناسبة بين النباتات"
+        },
+        "quick_note": "🍅✨ البقعة البكتيرية مزعجة… لكن الطماطم تستجيب جيدًا للرش النحاسي إذا استخدم بشكل صحيح"
+      }
     },
 
     "grape_esca": {
-      "plant": "🍇 Grape",
-      "status": "⚠️🍃 Infected with Esca (Black Measles)",
-      "description": " A harmful fungal disease affecting the wood, causing dark leaf spots, weak growth, and uneven discoloration on fruits",
-      "symptoms": {
-        "symptom_1": "Yellow and brown patches on leaves",
-        "symptom_2": "Color patterns resembling measles",
-        "symptom_3": "Drying plant sections",
-        "symptom_4": "Weak or deformed fruits"
+      "en": {
+        "plant": "🍇 Grape",
+        "status": "⚠️🍃 Infected with Esca (Black Measles)",
+        "description": " A harmful fungal disease affecting the wood, causing dark leaf spots, weak growth, and uneven discoloration on fruits",
+        "symptoms": {
+          "symptom_1": "Yellow and brown patches on leaves",
+          "symptom_2": "Color patterns resembling measles",
+          "symptom_3": "Drying plant sections",
+          "symptom_4": "Weak or deformed fruits"
+        },
+        "treatments": {
+          "treatment_1": "✂️ Prune affected branches",
+          "treatment_2": "Disinfect pruning wounds",
+          "treatment_3": "Use wood-targeting fungicides",
+          "treatment_4": "Improve airflow and reduce humidity"
+        },
+        "preventions": {
+          "prevention_1": "Avoid causing wounds during pruning",
+          "prevention_2": "Monitor spots regularly",
+          "prevention_3": "Avoid overwatering",
+          "prevention_4": "Fertilize consistently"
+        },
+        "quick_note": "🍇✨ Early detection is crucial. With proper care, grapevines can recover"
       },
-      "treatments": {
-        "treatment_1": "✂️ Prune affected branches",
-        "treatment_2": "Disinfect pruning wounds",
-        "treatment_3": "Use wood-targeting fungicides",
-        "treatment_4": "Improve airflow and reduce humidity"
-      },
-      "preventions": {
-        "prevention_1": "Avoid causing wounds during pruning",
-        "prevention_2": "Monitor spots regularly",
-        "prevention_3": "Avoid overwatering",
-        "prevention_4": "Fertilize consistently"
-      },
-      "quick_note": "🍇✨ Early detection is crucial. With proper care, grapevines can recover"
+      "ar": {
+        "plant": "🍇 عنب",
+        "status": "⚠️🍃 مصاب بمرض إيسكا (الحصبة السوداء)",
+        "description": "مرض فطري ضار يؤثر على خشب النبات، يسبب بقع داكنة على الأوراق، نمو ضعيف، وتلون غير متساوٍ على الثمار.",
+        "symptoms": {
+          "symptom_1": "بقع صفراء وبنية على الأوراق",
+          "symptom_2": "نقوش على الأوراق تشبه الحصبة",
+          "symptom_3": "جفاف أجزاء من النبات",
+          "symptom_4": "ثمار ضعيفة أو مشوهة"
+        },
+        "treatments": {
+          "treatment_1": "✂️ تقليم الفروع المصابة",
+          "treatment_2": "تعقيم جروح التقليم",
+          "treatment_3": "استخدام مبيدات فطرية تستهدف الخشب",
+          "treatment_4": "تحسين التهوية وتقليل الرطوبة"
+        },
+        "preventions": {
+          "prevention_1": "تجنب التسبب في جروح أثناء التقليم",
+          "prevention_2": "مراقبة البقع بانتظام",
+          "prevention_3": "تجنب الري المفرط",
+          "prevention_4": "التسميد المنتظم"
+        },
+        "quick_note": "🍇✨ الكشف المبكر مهم جدًا. مع الرعاية الصحيحة، يمكن لعنب العناقيد التعافي"
+      }
     },
 
     "grape_healthy": {
-      "plant": "🍇 Grape",
-      "status": "🌱💚 Healthy and very strong",
-      "description": "There is no fungus, no spots, and no fading. The leaves are firm and clean",
-      "health_signs": {
-        "Health_Signs_1": "Strong green color",
-        "Health_Signs_2": "No spots or discoloration",
-        "Health_Signs_3": "Normal growth",
-        "Health_Signs_4": "Clear, healthy veins"
+      "en": {
+        "plant": "🍇 Grape",
+        "status": "🌱💚 Healthy and very strong",
+        "description": "There is no fungus, no spots, and no fading. The leaves are firm and clean",
+        "health_signs": {
+          "Health_Signs_1": "Strong green color",
+          "Health_Signs_2": "No spots or discoloration",
+          "Health_Signs_3": "Normal growth",
+          "Health_Signs_4": "Clear, healthy veins"
+        },
+        "maintenances": {
+          "maintenance_1": "Balanced watering",
+          "maintenance_2": "Good sunlight",
+          "maintenance_3": "Remove old leaves",
+          "maintenance_4": "Light organic fertilizer"
+        },
+        "preventions": {
+          "prevention_1": "Weekly leaf inspection",
+          "prevention_2": "Avoid excessive humidity",
+          "prevention_3": "Ensure airflow"
+        },
+        "quick_note": "🍇✨ Grapes are sensitive to humidity; keep leaves dry to maintain great health"
       },
-      "maintenances": {
-        "maintenance_1": "Balanced watering",
-        "maintenance_2": "Good sunlight",
-        "maintenance_3": "Remove old leaves",
-        "maintenance_4": "Light organic fertilizer"
-      },
-      "preventions": {
-        "prevention_1": "Weekly leaf inspection",
-        "prevention_2": "Avoid excessive humidity",
-        "prevention_3": "Ensure airflow"
-      },
-      "quick_note": "🍇✨ Grapes are sensitive to humidity; keep leaves dry to maintain great health"
+      "ar": {
+        "plant": "🍇 عنب",
+        "status": "🌱💚 صحي وقوي جدًا",
+        "description": "لا توجد فطريات، لا بقع، ولا بهتان. الأوراق صلبة ونظيفة.",
+        "health_signs": {
+          "Health_Signs_1": "لون أخضر قوي",
+          "Health_Signs_2": "لا بقع أو تغير اللون",
+          "Health_Signs_3": "نمو طبيعي",
+          "Health_Signs_4": "أوردة واضحة وصحية"
+        },
+        "maintenances": {
+          "maintenance_1": "ري متوازن",
+          "maintenance_2": "تعرض جيد للشمس",
+          "maintenance_3": "إزالة الأوراق القديمة",
+          "maintenance_4": "سماد عضوي خفيف"
+        },
+        "preventions": {
+          "prevention_1": "فحص الأوراق أسبوعيًا",
+          "prevention_2": "تجنب الرطوبة المفرطة",
+          "prevention_3": "ضمان تهوية جيدة"
+        },
+        "quick_note": "🍇✨ العنب حساس للرطوبة؛ حافظ على جفاف الأوراق للحفاظ على صحته"
+      }
     },
 
     "cucumber_healthy": {
-      "plant": "🥒 Cucumber",
-      "status": "🌱✨ Healthy and in excellent condition",
-      "description": "Spotless leaves, visible growth, no fungi, and no sign of infection",
-      "health_signs": {
-        "Health_Signs_1": "Strong, open leaves",
-        "Health_Signs_2": "Fresh green color",
-        "Health_Signs_3": "No yellow or brown spots",
-        "Health_Signs_4": "Regular growth"
+      "en": {
+        "plant": "🥒 Cucumber",
+        "status": "🌱✨ Healthy and in excellent condition",
+        "description": "Spotless leaves, visible growth, no fungi, and no sign of infection",
+        "health_signs": {
+          "Health_Signs_1": "Strong, open leaves",
+          "Health_Signs_2": "Fresh green color",
+          "Health_Signs_3": "No yellow or brown spots",
+          "Health_Signs_4": "Regular growth"
+        },
+        "maintenances": {
+          "maintenance_1": "💧 Balanced watering",
+          "maintenance_2": "Sunlight",
+          "maintenance_3": "Suitable fertilizer",
+          "maintenance_4": "Good ventilation"
+        },
+        "preventions": {
+          "prevention_1": "Avoid wetting the leaves",
+          "prevention_2": "Frequent inspection",
+          "prevention_3": "Remove old leaves"
+        },
+        "quick_note": "💚🥒 Cucumber is highly sensitive to humidity, so keep watering balanced and your plant will stay strong"
       },
-      "maintenances": {
-        "maintenance_1": "💧 Balanced watering",
-        "maintenance_2": "Sunlight",
-        "maintenance_3": "Suitable fertilizer",
-        "maintenance_4": "Good ventilation"
-      },
-      "preventions": {
-        "prevention_1": "Avoid wetting the leaves",
-        "prevention_2": "Frequent inspection",
-        "prevention_3": "Remove old leaves"
-      },
-      "quick_note": "💚🥒 Cucumber is highly sensitive to humidity, so keep watering balanced and your plant will stay strong"
+      "ar": {
+        "plant": "🥒 خيار",
+        "status": "🌱✨ صحي وفي حالة ممتازة",
+        "description": "أوراق خالية من البقع، نمو واضح، لا فطريات أو علامات عدوى",
+        "health_signs": {
+          "Health_Signs_1": "أوراق قوية ومنتفخة",
+          "Health_Signs_2": "لون أخضر طازج",
+          "Health_Signs_3": "لا بقع صفراء أو بنية",
+          "Health_Signs_4": "نمو منتظم"
+        },
+        "maintenances": {
+          "maintenance_1": "💧 ري متوازن",
+          "maintenance_2": "تعرض للشمس",
+          "maintenance_3": "استخدام سماد مناسب",
+          "maintenance_4": "تهوية جيدة"
+        },
+        "preventions": {
+          "prevention_1": "تجنب بلل الأوراق",
+          "prevention_2": "الفحص المتكرر",
+          "prevention_3": "إزالة الأوراق القديمة"
+        },
+        "quick_note": "💚🥒 الخيار حساس جدًا للرطوبة، حافظ على الري المتوازن وسيبقى النبات قويًا"
+      }
     },
 
     "cucumber_downy_mildew": {
-      "plant": "🥒 Cucumber",
-      "status": "🍃⚠️ Infected with Downy Mildew",
-      "description": " A fungal disease showing yellow spots on upper leaf surfaces and grey fuzzy growth underneath. Spreads rapidly in very high humidity",
-      "symptoms": {
-        "symptom_1": "🌕 Scattered yellow spots",
-        "symptom_2": "Grey layer on leaf underside",
-        "symptom_3": "Gradual wilting",
-        "symptom_4": "Stunted growth"
+      "en": {
+        "plant": "🥒 Cucumber",
+        "status": "🍃⚠️ Infected with Downy Mildew",
+        "description": " A fungal disease showing yellow spots on upper leaf surfaces and grey fuzzy growth underneath. Spreads rapidly in very high humidity",
+        "symptoms": {
+          "symptom_1": "🌕 Scattered yellow spots",
+          "symptom_2": "Grey layer on leaf underside",
+          "symptom_3": "Gradual wilting",
+          "symptom_4": "Stunted growth"
+        },
+        "treatments": {
+          "treatment_1": "🧹 Remove infected leaves",
+          "treatment_2": "🌬️ Improve airflow",
+          "treatment_3": "Use fungicide specific for downy mildew",
+          "treatment_4": "Water soil only, avoid wetting leaves"
+        },
+        "preventions": {
+          "prevention_1": "No overhead watering",
+          "prevention_2": "Reduce humidity",
+          "prevention_3": "Weekly preventive spray during humid seasons",
+          "prevention_4": "Strong ventilation"
+        },
+        "quick_note": "🥒✨ Downy mildew spreads fast, but responds very well to early treatment"
       },
-      "treatments": {
-        "treatment_1": "🧹 Remove infected leaves",
-        "treatment_2": "🌬️ Improve airflow",
-        "treatment_3": "Use fungicide specific for downy mildew",
-        "treatment_4": "Water soil only, avoid wetting leaves"
-      },
-      "preventions": {
-        "prevention_1": "No overhead watering",
-        "prevention_2": "Reduce humidity",
-        "prevention_3": "Weekly preventive spray during humid seasons",
-        "prevention_4": "Strong ventilation"
-      },
-      "quick_note": "🥒✨ Downy mildew spreads fast, but responds very well to early treatment"
+      "ar": {
+        "plant": "🥒 خيار",
+        "status": "🍃⚠️ مصاب بالعفن الناعم",
+        "description": "مرض فطري يظهر على الأوراق العليا على شكل بقع صفراء وغطاء رمادي رقيق أسفل الورقة. ينتشر بسرعة في الرطوبة العالية جدًا.",
+        "symptoms": {
+          "symptom_1": "🌕 بقع صفراء متفرقة",
+          "symptom_2": "طبقة رمادية أسفل الورقة",
+          "symptom_3": "ذبول تدريجي",
+          "symptom_4": "نمو متوقف"
+        },
+        "treatments": {
+          "treatment_1": "🧹 إزالة الأوراق المصابة",
+          "treatment_2": "🌬️ تحسين التهوية",
+          "treatment_3": "استخدام مبيد فطري مخصص للعفن الناعم",
+          "treatment_4": "الري على التربة فقط، تجنب بلل الأوراق"
+        },
+        "preventions": {
+          "prevention_1": "عدم الري من الأعلى",
+          "prevention_2": "تقليل الرطوبة",
+          "prevention_3": "رش وقائي أسبوعي خلال المواسم الرطبة",
+          "prevention_4": "تهوية قوية"
+        },
+        "quick_note": "🥒✨ العفن الناعم ينتشر بسرعة، لكنه يستجيب جيد جدًا للعلاج المبكر"
+      }
     },
 
     "cabbage_healthy": {
-      "plant": "🥬 Cabbage",
-      "status": "🌱✨ Healthy and symptom-free",
-      "description": "The leaves are firm, of a natural colour, and do not contain any holes, spots or wilting",
-      "health_signs": {
-        "Health_Signs_1": "💚 Strong green color",
-        "Health_Signs_2": "Thick, firm leaves",
-        "Health_Signs_3": "No yellowing or spots",
-        "Health_Signs_4": "Excellent growth"
+      "en": {
+        "plant": "🥬 Cabbage",
+        "status": "🌱✨ Healthy and symptom-free",
+        "description": "The leaves are firm, of a natural colour, and do not contain any holes, spots or wilting",
+        "health_signs": {
+          "Health_Signs_1": "💚 Strong green color",
+          "Health_Signs_2": "Thick, firm leaves",
+          "Health_Signs_3": "No yellowing or spots",
+          "Health_Signs_4": "Excellent growth"
+        },
+        "maintenances": {
+          "maintenance_1": "Moderate watering",
+          "maintenance_2": "Remove wilted leaves",
+          "maintenance_3": "Good sunlight",
+          "maintenance_4": "Suitable organic fertilizer"
+        },
+        "preventions": {
+          "prevention_1": "Check underside of leaves",
+          "prevention_2": "Avoid overwatering",
+          "prevention_3": "Keep soil clean"
+        },
+        "quick_note": "🥬✨ Cabbage is naturally strong—clean soil and proper watering keep it in great health"
       },
-      "maintenances": {
-        "maintenance_1": "Moderate watering",
-        "maintenance_2": "Remove wilted leaves",
-        "maintenance_3": "Good sunlight",
-        "maintenance_4": "Suitable organic fertilizer"
-      },
-      "preventions": {
-        "prevention_1": "Check underside of leaves",
-        "prevention_2": "Avoid overwatering",
-        "prevention_3": "Keep soil clean"
-      },
-      "quick_note": "🥬✨ Cabbage is naturally strong—clean soil and proper watering keep it in great health"
+      "ar": {
+        "plant": "🥬 ملفوف",
+        "status": "🌱✨ صحي وخالي من الأعراض",
+        "description": "الأوراق صلبة، طبيعية اللون، ولا تحتوي على ثقوب أو بقع أو ذبول",
+        "health_signs": {
+          "Health_Signs_1": "💚 لون أخضر قوي",
+          "Health_Signs_2": "أوراق سميكة وصلبة",
+          "Health_Signs_3": "لا اصفرار أو بقع",
+          "Health_Signs_4": "نمو ممتاز"
+        },
+        "maintenances": {
+          "maintenance_1": "ري معتدل",
+          "maintenance_2": "إزالة الأوراق الذابلة",
+          "maintenance_3": "تعرض جيد للشمس",
+          "maintenance_4": "سماد عضوي مناسب"
+        },
+        "preventions": {
+          "prevention_1": "فحص أسفل الأوراق",
+          "prevention_2": "تجنب الري المفرط",
+          "prevention_3": "الحفاظ على نظافة التربة"
+        },
+        "quick_note": "🥬✨ الملفوف قوي طبيعيًا—التربة النظيفة والري الصحيح يحافظان عليه بصحة ممتازة"
+      }
     },
 
     "lettuce_healthy": {
-      "plant": "🥬 Lettuce",
-      "status": "🌱✨ Very healthy",
-      "description": "There are no spots, no yellowing, the leaves are soft and clean, and there are no fungi on them",
-      "health_signs": {
-        "Health_Signs_1": "💚 Soft, green leaves",
-        "Health_Signs_2": "No holes or insects",
-        "Health_Signs_3": "Balanced growth",
-        "Health_Signs_4": "Clean leaf edges"
+      "en": {
+        "plant": "🥬 Lettuce",
+        "status": "🌱✨ Very healthy",
+        "description": "There are no spots, no yellowing, the leaves are soft and clean, and there are no fungi on them",
+        "health_signs": {
+          "Health_Signs_1": "💚 Soft, green leaves",
+          "Health_Signs_2": "No holes or insects",
+          "Health_Signs_3": "Balanced growth",
+          "Health_Signs_4": "Clean leaf edges"
+        },
+        "maintenances": {
+          "maintenance_1": "Light, regular watering",
+          "maintenance_2": "Avoid harsh sunlight",
+          "maintenance_3": "Good ventilation",
+          "maintenance_4": "Light fertilizer"
+        },
+        "preventions": {
+          "prevention_1": "Watch for insects",
+          "prevention_2": "Avoid wetting leaves",
+          "prevention_3": "Remove old leaves"
+        },
+        "quick_note": "🌿✨ Lettuce is sensitive—keep moisture balanced, not excessive, and it will stay perfect"
       },
-      "maintenances": {
-        "maintenance_1": "Light, regular watering",
-        "maintenance_2": "Avoid harsh sunlight",
-        "maintenance_3": "Good ventilation",
-        "maintenance_4": "Light fertilizer"
-      },
-      "preventions": {
-        "prevention_1": "Watch for insects",
-        "prevention_2": "Avoid wetting leaves",
-        "prevention_3": "Remove old leaves"
-      },
-      "quick_note": "🌿✨ Lettuce is sensitive—keep moisture balanced, not excessive, and it will stay perfect"
+      "ar": {
+        "plant": "🥬 خس",
+        "status": "🌱✨ صحي جدًا",
+        "description": "لا بقع، لا اصفرار، الأوراق نظيفة وناعمة، ولا توجد فطريات",
+        "health_signs": {
+          "Health_Signs_1": "💚 أوراق خضراء وناعمة",
+          "Health_Signs_2": "لا ثقوب أو حشرات",
+          "Health_Signs_3": "نمو متوازن",
+          "Health_Signs_4": "حواف الأوراق نظيفة"
+        },
+        "maintenances": {
+          "maintenance_1": "ري خفيف ومنتظم",
+          "maintenance_2": "تجنب الشمس القاسية",
+          "maintenance_3": "تهوية جيدة",
+          "maintenance_4": "سماد خفيف"
+        },
+        "preventions": {
+          "prevention_1": "مراقبة الحشرات",
+          "prevention_2": "تجنب بلل الأوراق",
+          "prevention_3": "إزالة الأوراق القديمة"
+        },
+        "quick_note": "🌿✨ الخس حساس—حافظ على رطوبة معتدلة وسيبقى مثاليًا"
+      }
     },
 
     "lettuce_leaf_miners": {
-      "plant": "🥬 Lettuce",
-      "status": "🍃⚠️ Infected with Leaf Miners",
-      "description": "Small larvae burrow inside leaves, leaving clear white trails",
-      "symptoms": {
-        "symptom_1": "White tunnel-like lines",
-        "symptom_2": "Pale spots where larvae passed",
-        "symptom_3": "Light leaf weakening",
-        "symptom_4": "Small holes sometime"
+      "en": {
+        "plant": "🥬 Lettuce",
+        "status": "🍃⚠️ Infected with Leaf Miners",
+        "description": "Small larvae burrow inside leaves, leaving clear white trails",
+        "symptoms": {
+          "symptom_1": "White tunnel-like lines",
+          "symptom_2": "Pale spots where larvae passed",
+          "symptom_3": "Light leaf weakening",
+          "symptom_4": "Small holes sometime"
+        },
+        "treatments": {
+          "treatment_1": "🧹 Remove damaged leaves",
+          "treatment_2": "Use organic Neem oil",
+          "treatment_3": "Encourage beneficial insects like ladybugs",
+          "treatment_4": "Avoid high humidity"
+        },
+        "preventions": {
+          "prevention_1": "Cover plant with light netting",
+          "prevention_2": "Weekly leaf checks",
+          "prevention_3": "Regular Neem oil spray",
+          "prevention_4": "Clear plant debris from soil"
+        },
+        "quick_note": "🌿✨ Leaf miners spread easily, but removing infected leaves early makes recovery very simple"
       },
-      "treatments": {
-        "treatment_1": "🧹 Remove damaged leaves",
-        "treatment_2": "Use organic Neem oil",
-        "treatment_3": "Encourage beneficial insects like ladybugs",
-        "treatment_4": "Avoid high humidity"
-      },
-      "preventions": {
-        "prevention_1": "Cover plant with light netting",
-        "prevention_2": "Weekly leaf checks",
-        "prevention_3": "Regular Neem oil spray",
-        "prevention_4": "Clear plant debris from soil"
-      },
-      "quick_note": "🌿✨ Leaf miners spread easily, but removing infected leaves early makes recovery very simple"
+      "ar": {
+        "plant": "🥬 خس",
+        "status": "🍃⚠️ مصاب بديدان الأوراق",
+        "description": "يرق صغير يحفر داخل الأوراق تاركًا خطوط بيضاء واضحة",
+        "symptoms": {
+          "symptom_1": "خطوط بيضاء على شكل أنفاق",
+          "symptom_2": "بقع شاحبة حيث مرت اليرقات",
+          "symptom_3": "ضعف خفيف للأوراق",
+          "symptom_4": "ثقوب صغيرة أحيانًا"
+        },
+        "treatments": {
+          "treatment_1": "🧹 إزالة الأوراق التالفة",
+          "treatment_2": "استخدام زيت النيم العضوي",
+          "treatment_3": "تشجيع الحشرات المفيدة مثل دعسوقة",
+          "treatment_4": "تجنب الرطوبة العالية"
+        },
+        "preventions": {
+          "prevention_1": "تغطية النبات بشبكة خفيفة",
+          "prevention_2": "فحص الأوراق أسبوعيًا",
+          "prevention_3": "رش زيت النيم بانتظام",
+          "prevention_4": "إزالة بقايا النباتات من التربة"
+        },
+        "quick_note": "🌿✨ ديدان الأوراق تنتشر بسهولة، لكن إزالة الأوراق المصابة مبكرًا يجعل التعافي سهل جدًا"
+      }
     }
   }
 }
