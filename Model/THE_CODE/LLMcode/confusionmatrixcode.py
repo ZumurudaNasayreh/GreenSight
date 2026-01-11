@@ -8,7 +8,6 @@ import seaborn as sns
 import numpy as np
 
 from model_loader import load_trained_model
-
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Using:", device)
 
@@ -25,7 +24,6 @@ transform = transforms.Compose([
 
 test_dataset = datasets.ImageFolder(test_dir, transform=transform)
 test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False)
-
 class_names = test_dataset.classes
 num_classes = len(class_names)
 
@@ -36,10 +34,8 @@ with torch.no_grad():
     for images, labels in test_loader:
         images = images.to(device)
         labels = labels.to(device)
-
         outputs = model(images)
         _, preds = torch.max(outputs, 1)
-
         y_true.extend(labels.cpu().numpy())
         y_pred.extend(preds.cpu().numpy())
 
@@ -63,8 +59,8 @@ worst_class_idx = np.argmax(errors_per_class)
 worst_class_name = class_names[worst_class_idx]
 
 print("\n===== More Wrong Class =====")
-print(f"أكثر كلاس فيه أخطاء: {worst_class_name}")
-print(f"عدد الأخطاء: {errors_per_class[worst_class_idx]}")
+print(f"The class with the most mistakes:{worst_class_name}")
+print(f"num of mistakes: {errors_per_class[worst_class_idx]}")
 
 class_accuracy = np.diag(cm) / cm.sum(axis=1)
 
@@ -92,14 +88,14 @@ plt.tight_layout()
 plt.savefig(cm_save_path)
 plt.close()
 
-print(f"\n✅ Confusion Matrix تم حفظها في: {cm_save_path}")
+print(f"\n✅it's saved as a Confusion Matrix  :{cm_save_path}")
 
 report_save_path = r"C:\Users\user\Desktop\newPro\Planet_project\Model\ReportAndPlots\classificationReportCanDel.txt"
 with open(report_save_path, "w") as f:
     f.write("===== Classification Report =====\n")
     f.write(report_text)
 
-print(f"✅ Classification Report تم حفظه في: {report_save_path}")
+print(f"✅ Classification Report Saved in: {report_save_path}")
 
 per_class_acc_path = r"C:\Users\user\Desktop\newPro\Planet_project\Model\ReportAndPlots\per_class_accuracy.txt"
 with open(per_class_acc_path, "w") as f:
@@ -107,13 +103,13 @@ with open(per_class_acc_path, "w") as f:
     for i, acc in enumerate(class_accuracy):
         f.write(f"{class_names[i]}: {acc*100:.2f}%\n")
 
-print(f"✅ Per-Class Accuracy تم حفظه في: {per_class_acc_path}")
+print(f"✅ Per-Class Accuracy Saved to: {per_class_acc_path}")
 
 worst_class_path = r"C:\Users\user\Desktop\newPro\Planet_project\Model\ReportAndPlots\worst_class.txt"
 
 with open(worst_class_path, "w", encoding="utf-8") as f:
     f.write("===== More Wrong Class =====\n")
-    f.write(f"أكثر كلاس فيه أخطاء: {worst_class_name}\n")
-    f.write(f"عدد الأخطاء: {errors_per_class[worst_class_idx]}\n")
+    f.write(f"The class with the most mistakes: {worst_class_name}\n")
+    f.write(f"num of mistakes: {errors_per_class[worst_class_idx]}\n")
 
-print(f"✅ معلومات الكلاس الأكثر أخطاء تم حفظها في: {worst_class_path}")
+print(f"✅ The most frequently errored class information is saved in: {worst_class_path}")

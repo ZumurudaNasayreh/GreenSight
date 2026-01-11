@@ -38,13 +38,10 @@ transform_predict = transforms.Compose([
     transforms.Normalize(mean=[0.485, 0.456, 0.406],
                          std=[0.229, 0.224, 0.225])
 ])
-
-
 def single_prediction(image_path, save_path=None):
     try:
         image = Image.open(image_path).convert("RGB")
         input_data = transform_predict(image).unsqueeze(0).to(device)
-
         with torch.no_grad():
             output = model(input_data)
             probs = torch.nn.functional.softmax(output, dim=1)[0]
@@ -66,8 +63,6 @@ def single_prediction(image_path, save_path=None):
                 for i in range(3):
                     f.write(f"   {i+1}. {class_names[top3.indices[i]]} — {top3.values[i]*100:.2f}%\n")
                 f.write("─" * 60 + "\n\n")
-
         return class_names[top3.indices[0]]
-
     except Exception as e:
         print(f"❌ Error with {image_path}: {e}")
