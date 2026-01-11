@@ -42,6 +42,20 @@ const scan = () => {
   const [errorModel, setErrorModel] = useState(false);
   const data = result;
   const lan = i18n.language;
+  const SECTION_CONFIG = {
+    symptoms: "ai.disease_sympotoms",
+    health_signs: "ai.healthy_sings",
+    treatments: "ai.disease_treat",
+    maintenances: "ai.healthy_care",
+    preventions: "ai.prevention",
+  };
+
+  const TEXT_FIELDS = {
+    plant: "ai.plant",
+    status: "ai.status",
+    description: "ai.disease",
+    quick_note: "ai.quick_note",
+  };
 
   useEffect(() => {
     const loadAiResult = async () => {
@@ -183,6 +197,10 @@ const scan = () => {
                     </Text>
                   </TouchableOpacity>
                 </LinearGradient>
+                <Spacer height={height * 0.03} />
+                <Text style={{ color: "red" }}>
+                  {translation("ai.warning")}
+                </Text>
               </View>
             </View>
           ) : (
@@ -209,256 +227,24 @@ const scan = () => {
                   { backgroundColor: theme.lineBackgroundColor },
                 ]}
               ></View>
-              <Spacer height={height * 0.02} />
-              <View>
-                <View style={styles.margin}>
-                  <Text
-                    style={[
-                      styles.mainText,
-                      {
-                        color: theme.primaryColor,
-                        textAlign: isRTL ? "right" : "left",
-                      },
-                    ]}
-                  >
-                    {translation("ai.analysis_result")}
-                  </Text>
-                  <View style={styles.subText}>
+              {Object.entries(TEXT_FIELDS).map(([key, label]) => {
+                if (!data[lan]?.[key]) return null;
+
+                return (
+                  <View key={key}>
                     <Text
                       style={[
-                        styles.aiText,
-                        {
-                          color: theme.primaryColor,
-                          textAlign: isRTL ? "right" : "left",
-                        },
-                      ]}
-                    >{`${translation("ai.plant")}: ${data[lan]?.plant}`}</Text>
-                    <Text
-                      style={[
-                        styles.aiText,
-                        {
-                          color: theme.primaryColor,
-                          textAlign: isRTL ? "right" : "left",
-                        },
-                      ]}
-                    >{`${translation("ai.status")}: ${data[lan]?.status}`}</Text>
-                  </View>
-                </View>
-                <Spacer height={height * 0.02} />
-                <View
-                  style={[
-                    styles.line,
-                    { backgroundColor: theme.lineBackgroundColor },
-                  ]}
-                ></View>
-                <Spacer height={height * 0.02} />
-                <View style={styles.margin}>
-                  <Text
-                    style={[
-                      styles.mainText,
-                      {
-                        color: theme.primaryColor,
-                        textAlign: isRTL ? "right" : "left",
-                      },
-                    ]}
-                  >
-                    {data[lan]?.symptoms
-                      ? translation("ai.disease")
-                      : translation("ai.healthy")}
-                  </Text>
-                  <View style={styles.subText}>
-                    <Text
-                      style={[
-                        styles.aiText,
+                        styles.mainText,
                         {
                           color: theme.primaryColor,
                           textAlign: isRTL ? "right" : "left",
                         },
                       ]}
                     >
-                      {data[lan]?.description}
+                      {translation(label)}
                     </Text>
-                  </View>
-                </View>
-                <Spacer height={height * 0.02} />
-                <View
-                  style={[
-                    styles.line,
-                    { backgroundColor: theme.lineBackgroundColor },
-                  ]}
-                ></View>
-                <View style={styles.margin}>
-                  <Text
-                    style={[
-                      styles.mainText,
-                      {
-                        color: theme.primaryColor,
-                        textAlign: isRTL ? "right" : "left",
-                      },
-                    ]}
-                  >
-                    {data[lan]?.symptoms
-                      ? translation("ai.disease_sympotoms")
-                      : translation("ai.healthy_sings")}
-                  </Text>
-                  <View style={styles.subText}>
-                    <View>
-                      {data[lan]?.symptoms
-                        ? Object.values(data[lan]?.symptoms).map(
-                            (symptom, index) => (
-                              <Text
-                                key={index}
-                                style={[
-                                  styles.aiText,
-                                  {
-                                    color: theme.primaryColor,
-                                    textAlign: isRTL ? "right" : "left",
-                                  },
-                                ]}
-                              >
-                                • {symptom as string}
-                              </Text>
-                            )
-                          )
-                        : Object.values(data[lan]?.health_signs).map(
-                            (healthSign, index) => (
-                              <Text
-                                key={index}
-                                style={[
-                                  styles.aiText,
-                                  {
-                                    color: theme.primaryColor,
-                                    textAlign: isRTL ? "right" : "left",
-                                  },
-                                ]}
-                              >
-                                • {healthSign as string}
-                              </Text>
-                            )
-                          )}
-                    </View>
-                  </View>
-                </View>
-                <Spacer height={height * 0.02} />
-                <View
-                  style={[
-                    styles.line,
-                    { backgroundColor: theme.lineBackgroundColor },
-                  ]}
-                ></View>
-                <View style={styles.margin}>
-                  <Text
-                    style={[
-                      styles.mainText,
-                      {
-                        color: theme.primaryColor,
-                        textAlign: isRTL ? "right" : "left",
-                      },
-                    ]}
-                  >
-                    {data[lan]?.symptoms
-                      ? translation("ai.disease_treat")
-                      : translation("ai.healthy_care")}
-                  </Text>
-                  <View style={styles.subText}>
-                    <View>
-                      {data[lan]?.symptoms
-                        ? Object.values(data[lan]?.treatments).map(
-                            (teratment, index) => (
-                              <Text
-                                key={index}
-                                style={[
-                                  styles.aiText,
-                                  {
-                                    color: theme.primaryColor,
-                                    textAlign: isRTL ? "right" : "left",
-                                  },
-                                ]}
-                              >
-                                • {teratment as string}
-                              </Text>
-                            )
-                          )
-                        : Object.values(data[lan]?.maintenances).map(
-                            (maintenance, index) => (
-                              <Text
-                                key={index}
-                                style={[
-                                  styles.aiText,
-                                  {
-                                    color: theme.primaryColor,
-                                    textAlign: isRTL ? "right" : "left",
-                                  },
-                                ]}
-                              >
-                                • {maintenance as string}
-                              </Text>
-                            )
-                          )}
-                    </View>
-                  </View>
-                </View>
-                <Spacer height={height * 0.02} />
-                <View
-                  style={[
-                    styles.line,
-                    { backgroundColor: theme.lineBackgroundColor },
-                  ]}
-                ></View>
-                <View style={styles.margin}>
-                  <Text
-                    style={[
-                      styles.mainText,
-                      {
-                        color: theme.primaryColor,
-                        textAlign: isRTL ? "right" : "left",
-                      },
-                    ]}
-                  >
-                    {translation("ai.prevention")}
-                  </Text>
-                  <View style={styles.subText}>
-                    <View>
-                      {Object.values(data[lan]?.preventions).map(
-                        (prevention, index) => (
-                          <Text
-                            key={index}
-                            style={[
-                              styles.aiText,
-                              {
-                                color: theme.primaryColor,
-                                textAlign: isRTL ? "right" : "left",
-                              },
-                            ]}
-                          >
-                            • {prevention as string}
-                          </Text>
-                        )
-                      )}
-                    </View>
-                  </View>
-                </View>
-                <Spacer height={height * 0.02} />
-                <View
-                  style={[
-                    styles.line,
-                    { backgroundColor: theme.lineBackgroundColor },
-                  ]}
-                ></View>
-                <View style={styles.margin}>
-                  <Text
-                    style={[
-                      styles.mainText,
-                      {
-                        color: theme.primaryColor,
-                        textAlign: isRTL ? "right" : "left",
-                      },
-                    ]}
-                  >
-                    {translation("ai.quick_note")}
-                  </Text>
-                  <View style={styles.subText}>
-                    <View>
+
+                    <View style={styles.subText}>
                       <Text
                         style={[
                           styles.aiText,
@@ -468,13 +254,64 @@ const scan = () => {
                           },
                         ]}
                       >
-                        • {data[lan]?.quick_note}
+                        {data[lan][key]}
                       </Text>
                     </View>
+
+                    <Spacer height={height * 0.02} />
+                    <View
+                      style={[
+                        styles.line,
+                        { backgroundColor: theme.lineBackgroundColor },
+                      ]}
+                    />
                   </View>
-                </View>
-              </View>
-              <Spacer height={height * 0.02} />
+                );
+              })}
+              {Object.entries(SECTION_CONFIG).map(([key, title]) => {
+                if (!data[lan]?.[key]) return null;
+
+                return (
+                  <View key={key}>
+                    <Text
+                      style={[
+                        styles.mainText,
+                        {
+                          color: theme.primaryColor,
+                          textAlign: isRTL ? "right" : "left",
+                        },
+                      ]}
+                    >
+                      {translation(title)}
+                    </Text>
+
+                    <View style={styles.subText}>
+                      {Object.values(data[lan][key]).map((item, index) => (
+                        <Text
+                          key={index}
+                          style={[
+                            styles.aiText,
+                            {
+                              color: theme.primaryColor,
+                              textAlign: isRTL ? "right" : "left",
+                            },
+                          ]}
+                        >
+                          • {item as string}
+                        </Text>
+                      ))}
+                    </View>
+
+                    <Spacer height={height * 0.02} />
+                    <View
+                      style={[
+                        styles.line,
+                        { backgroundColor: theme.lineBackgroundColor },
+                      ]}
+                    />
+                  </View>
+                );
+              })}
               <TouchableOpacity
                 onPress={() => setShowModal(true)}
                 style={{
@@ -484,6 +321,7 @@ const scan = () => {
                   height: height * 0.05,
                   justifyContent: "center",
                   borderRadius: 10,
+                  marginTop: width * 0.03,
                 }}
               >
                 <Text style={[styles.btnText, { color: "black" }]}>
@@ -554,12 +392,12 @@ const styles = StyleSheet.create({
   mainText: {
     fontSize: width * 0.05,
     fontFamily: Colors.primaryFontBold,
+    marginLeft: width * 0.03,
+    marginRight: width * 0.03,
+    marginTop: width * 0.02,
   },
   subText: {
-    marginLeft: width * 0.02,
-  },
-  margin: {
-    marginLeft: width * 0.05,
-    marginRight: width * 0.05,
+    marginLeft: width * 0.07,
+    marginRight: width * 0.07,
   },
 });

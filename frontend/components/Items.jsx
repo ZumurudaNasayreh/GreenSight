@@ -144,6 +144,84 @@ const Items = ({
         return null;
       }
 
+      const detailsConfig = [
+        {
+          show: subItem.type === "plant",
+          label: "items.age",
+          value: subItem.age,
+        },
+        {
+          show: true,
+          label:
+            subItem.type === "fertilizer"
+              ? "items.chemical_formula"
+              : "items.climate",
+          value:
+            subItem.type === "fertilizer"
+              ? subItem.chemical_formula
+              : subItem.climate,
+        },
+        {
+          show: true,
+          label:
+            subItem.type === "fertilizer"
+              ? "items.common_form"
+              : "items.substrate",
+          value:
+            subItem.type === "fertilizer"
+              ? subItem.common_form
+              : subItem.substrate,
+        },
+        {
+          show: true,
+          label:
+            subItem.type === "fertilizer"
+              ? "items.approximate_proportions"
+              : "items.temperatures",
+          value:
+            subItem.type === "fertilizer"
+              ? subItem.approximate_proportions
+              : subItem.temperatures,
+        },
+        {
+          show: subItem.type === "fertilizer",
+          label: "items.symptoms",
+          value: subItem.symptoms,
+        },
+        {
+          show: subItem.type === "fertilizer" && subItem.solubility,
+          label: "items.solubility",
+          value: subItem.solubility,
+        },
+        {
+          show: subItem.type !== "fertilizer",
+          label: "items.production_time",
+          value: subItem.productiontime,
+        },
+        {
+          show: true,
+          label:
+            subItem.type === "fertilizer"
+              ? "items.indications"
+              : "items.humidity",
+          value:
+            subItem.type === "fertilizer"
+              ? subItem.indications
+              : subItem.humidity,
+        },
+        {
+          show: true,
+          label:
+            subItem.type === "fertilizer"
+              ? "items.application"
+              : "items.profit",
+          value:
+            subItem.type === "fertilizer"
+              ? subItem.application
+              : subItem.profit,
+        },
+      ];
+
       return (
         <>
           <View
@@ -285,317 +363,43 @@ const Items = ({
               >
                 {translation("items.overview")}:
               </Text>
+              {detailsConfig.map(
+                (item, index) =>
+                  item.show && (
+                    <View key={index} style={{ marginBottom: height * 0.01 }}>
+                      <Text
+                        style={[
+                          styles.detailsLabel,
+                          {
+                            color: theme.primaryColor,
+                            textAlign: isRTL ? "right" : "left",
+                          },
+                        ]}
+                      >
+                        {translation(item.label)}
+                      </Text>
 
-              {subItem.type == "plant" && (
-                <View style={{ marginBottom: height * 0.01 }}>
-                  <Text
-                    style={[
-                      styles.detailsLabel,
-                      {
-                        color: theme.primaryColor,
-                        textAlign: isRTL ? "right" : "left",
-                      },
-                    ]}
-                  >
-                    {translation("items.age")}
-                  </Text>
-                  <LinearGradient
-                    colors={[
-                      theme.linearGradientColorOne,
-                      theme.linearGradientColorTwo,
-                    ]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={styles.detailsFeild}
-                  >
-                    <Text
-                      style={[
-                        styles.detailsButtonText,
-                        { color: theme.valueTextColor },
-                      ]}
-                    >
-                      {subItem.age}
-                    </Text>
-                  </LinearGradient>
-                </View>
+                      <LinearGradient
+                        colors={[
+                          theme.linearGradientColorOne,
+                          theme.linearGradientColorTwo,
+                        ]}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                        style={styles.detailsFeild}
+                      >
+                        <Text
+                          style={[
+                            styles.detailsButtonText,
+                            { color: theme.valueTextColor },
+                          ]}
+                        >
+                          {item.value}
+                        </Text>
+                      </LinearGradient>
+                    </View>
+                  )
               )}
-              <View style={{ marginBottom: height * 0.01 }}>
-                <Text
-                  style={[
-                    styles.detailsLabel,
-                    {
-                      color: theme.primaryColor,
-                      textAlign: isRTL ? "right" : "left",
-                    },
-                  ]}
-                >
-                  {subItem.type === "fertilizer"
-                    ? translation("items.chemical_formula")
-                    : translation("items.climate")}
-                </Text>
-                <LinearGradient
-                  colors={[
-                    theme.linearGradientColorOne,
-                    theme.linearGradientColorTwo,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.detailsFeild}
-                >
-                  <Text
-                    style={[
-                      styles.detailsButtonText,
-                      { color: theme.valueTextColor },
-                    ]}
-                  >
-                    {subItem.type === "fertilizer"
-                      ? subItem.chemical_formula
-                      : subItem.climate}
-                  </Text>
-                </LinearGradient>
-              </View>
-              <View style={{ marginBottom: height * 0.01 }}>
-                <Text
-                  style={[
-                    styles.detailsLabel,
-                    {
-                      color: theme.primaryColor,
-                      textAlign: isRTL ? "right" : "left",
-                    },
-                  ]}
-                >
-                  {subItem.type === "fertilizer"
-                    ? translation("items.common_form")
-                    : translation("items.substrate")}
-                </Text>
-                <LinearGradient
-                  colors={[
-                    theme.linearGradientColorOne,
-                    theme.linearGradientColorTwo,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.detailsFeild}
-                >
-                  <Text
-                    style={[
-                      styles.detailsButtonText,
-                      { color: theme.valueTextColor },
-                    ]}
-                  >
-                    {subItem.type === "fertilizer"
-                      ? subItem.common_form
-                      : subItem.substrate}
-                  </Text>
-                </LinearGradient>
-              </View>
-              <View style={{ marginBottom: height * 0.01 }}>
-                <Text
-                  style={[
-                    styles.detailsLabel,
-                    {
-                      color: theme.primaryColor,
-                      textAlign: isRTL ? "right" : "left",
-                    },
-                  ]}
-                >
-                  {subItem.type === "fertilizer"
-                    ? translation("items.approximate_proportions")
-                    : translation("items.temperatures")}
-                </Text>
-                <LinearGradient
-                  colors={[
-                    theme.linearGradientColorOne,
-                    theme.linearGradientColorTwo,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.detailsFeild}
-                >
-                  <Text
-                    style={[
-                      styles.detailsButtonText,
-                      { color: theme.valueTextColor },
-                    ]}
-                  >
-                    {subItem.type === "fertilizer"
-                      ? subItem.approximate_proportions
-                      : subItem.temperatures}
-                  </Text>
-                </LinearGradient>
-              </View>
-              <View style={{ marginBottom: height * 0.01 }}>
-                {subItem.type === "fertilizer" && (
-                  <>
-                    <Text
-                      style={[
-                        styles.detailsLabel,
-                        {
-                          color: theme.primaryColor,
-                          textAlign: isRTL ? "right" : "left",
-                        },
-                      ]}
-                    >
-                      {translation("items.symptoms")}
-                    </Text>
-                    <LinearGradient
-                      colors={[
-                        theme.linearGradientColorOne,
-                        theme.linearGradientColorTwo,
-                      ]}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 1 }}
-                      style={styles.detailsFeild}
-                    >
-                      <Text
-                        style={[
-                          styles.detailsButtonText,
-                          { color: theme.valueTextColor },
-                        ]}
-                      >
-                        {subItem.symptoms}
-                      </Text>
-                    </LinearGradient>
-                  </>
-                )}
-              </View>
-              <View style={{ marginBottom: height * 0.01 }}>
-                {subItem.type === "fertilizer" && subItem.solubility ? (
-                  <>
-                    <Text
-                      style={[
-                        styles.detailsLabel,
-                        {
-                          color: theme.primaryColor,
-                          textAlign: isRTL ? "right" : "left",
-                        },
-                      ]}
-                    >
-                      {translation("items.solubility")}
-                    </Text>
-                    <LinearGradient
-                      colors={[
-                        theme.linearGradientColorOne,
-                        theme.linearGradientColorTwo,
-                      ]}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 1 }}
-                      style={styles.detailsFeild}
-                    >
-                      <Text
-                        style={[
-                          styles.detailsButtonText,
-                          { color: theme.valueTextColor },
-                        ]}
-                      >
-                        {subItem.solubility}
-                      </Text>
-                    </LinearGradient>
-                  </>
-                ) : subItem.type !== "fertilizer" ? (
-                  <>
-                    <Text
-                      style={[
-                        styles.detailsLabel,
-                        {
-                          color: theme.primaryColor,
-                          textAlign: isRTL ? "right" : "left",
-                        },
-                      ]}
-                    >
-                      {translation("items.production_time")}
-                    </Text>
-                    <LinearGradient
-                      colors={[
-                        theme.linearGradientColorOne,
-                        theme.linearGradientColorTwo,
-                      ]}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 1 }}
-                      style={styles.detailsFeild}
-                    >
-                      <Text
-                        style={[
-                          styles.detailsButtonText,
-                          { color: theme.valueTextColor },
-                        ]}
-                      >
-                        {subItem.productiontime}
-                      </Text>
-                    </LinearGradient>
-                  </>
-                ) : null}
-              </View>
-              <View style={{ marginBottom: height * 0.01 }}>
-                <Text
-                  style={[
-                    styles.detailsLabel,
-                    {
-                      color: theme.primaryColor,
-                      textAlign: isRTL ? "right" : "left",
-                    },
-                  ]}
-                >
-                  {subItem.type === "fertilizer"
-                    ? translation("items.indications")
-                    : translation("items.humidity")}
-                </Text>
-                <LinearGradient
-                  colors={[
-                    theme.linearGradientColorOne,
-                    theme.linearGradientColorTwo,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.detailsFeild}
-                >
-                  <Text
-                    style={[
-                      styles.detailsButtonText,
-                      { color: theme.valueTextColor },
-                    ]}
-                  >
-                    {subItem.type === "fertilizer"
-                      ? subItem.indications
-                      : subItem.humidity}
-                  </Text>
-                </LinearGradient>
-              </View>
-              <View style={{ marginBottom: height * 0.01 }}>
-                <Text
-                  style={[
-                    styles.detailsLabel,
-                    {
-                      color: theme.primaryColor,
-                      textAlign: isRTL ? "right" : "left",
-                    },
-                  ]}
-                >
-                  {subItem.type === "fertilizer"
-                    ? translation("items.application")
-                    : translation("items.profit")}
-                </Text>
-                <LinearGradient
-                  colors={[
-                    theme.linearGradientColorOne,
-                    theme.linearGradientColorTwo,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.detailsFeild}
-                >
-                  <Text
-                    style={[
-                      styles.detailsButtonText,
-                      { color: theme.valueTextColor },
-                    ]}
-                  >
-                    {subItem.type === "fertilizer"
-                      ? subItem.application
-                      : subItem.profit}
-                  </Text>
-                </LinearGradient>
-              </View>
             </View>
             <ConfirmModal
               visible={showSaveModal}
@@ -635,7 +439,6 @@ const Items = ({
           <TouchableOpacity
             onPress={handleBack}
             style={{
-              
               height: 50,
               alignItems: "center",
               justifyContent: "center",

@@ -172,6 +172,7 @@
     "prevention": "🛡️ Prevention methods for the future",
     "quick_note": "📌 Quick Note",
     "delete": "Delete",
+    "warning": "Please uplode only plant image!",
     "": ""
   },
   "errors": {
@@ -182,10 +183,10 @@
     "email_exists": "The email already exists",
     "invalid_email": "Please enter a valid email address",
     "wrong_email_or_password": "Wrong email or password",
-    "email_not_found" :"Email not found",
+    "email_not_found": "Email not found",
     "retry_after": "You can request a new code after 2 minutes",
     "code_expired": "Code expired",
-    "invalid_code" : "Invalid code",
+    "invalid_code": "Invalid code",
     "invalid_or_expired_token": "Invalid or expired token",
     "user_not_found": "User not found",
     "": ""
