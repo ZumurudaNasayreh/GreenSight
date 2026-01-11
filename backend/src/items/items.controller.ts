@@ -59,7 +59,7 @@ export class ItemsController {
 
     fs.writeFileSync(filePath, file.buffer);
 
-    const imageUrl = `http://localhost:5000/assets/${type}/${fileName}`;
+    const imageUrl = `http://192.168.1.121/assets/${type}/${fileName}`;
 
     const data = { ...formData, img: imageUrl };
 
